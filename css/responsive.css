@@ -1,0 +1,10 @@
+/* Ajustes para telas estreitas e preferência por menos movimento. */
+@media (max-width:860px){
+ .rail{inset:auto 0 0 0;width:auto;flex-direction:row;gap:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+ .brand{display:none}.nv{display:flex;width:100%;justify-content:space-around}
+ .nv button{flex-direction:column;gap:2px;font-size:11px;padding:6px 12px;text-align:center}
+ main{margin-left:0;padding:20px max(16px,env(safe-area-inset-right,0px)) 96px max(16px,env(safe-area-inset-left,0px))}
+ .split,.split.frm,.grid2{grid-template-columns:1fr}
+ .top h1{font-size:22px}.sum{position:static}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

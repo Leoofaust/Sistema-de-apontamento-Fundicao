@@ -1,0 +1,10 @@
+/* Barra de filtros, desenho da página e troca de visões. */
+function barHtml(){return `<div class="card bar"><label>Data<input type="date" id="f_d" value="${flt.d}"></label><label>Processo<select id="f_p">${opt(Object.keys(MACH),flt.p,'Todos os processos')}</select></label><label>Máquina<select id="f_m">${opt(MS.filter(x=>!flt.p||x.p==flt.p).map(x=>x.m),flt.m,'Todas as máquinas')}</select></label><label>Turno<select id="f_s">${opt(SH,flt.s,'Todos os turnos')}</select></label>${pg=='rep'?`<label class="grow">Buscar<input id="f_q" value="${esc(flt.q)}" placeholder="Operador ou ocorrência"></label>`:''}<button class="navy" data-act="clear">Remover filtros</button></div>`}
+function draw(){
+ const cur=pg=='det'||(pg=='form'&&edit)?'list':pg;
+ document.querySelectorAll('.rail [data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p==cur));
+ const r=sel?recs.find(x=>x.id==sel):null;
+ $('h1').textContent={list:flt.p||'Todos os processos',det:r?r.mach:'',form:edit?'Editar apontamento':'Novo apontamento',rep:'Registros',est:'Estoque de tarugos'}[pg];
+ $('tabt').textContent={list:'Relatório de turno',det:'Detalhe do apontamento',form:edit?'Editar relatório':'Enviar relatório',rep:'Registros',est:'Atualizar estoque'}[pg];
+ $('bar').innerHTML=pg=='list'||pg=='rep'?barHtml():'';$('sendbtn').hidden=!canNew();view();window.scrollTo(0,0)}
+function view(){({list:vHome,det:vDet,form:vForm,rep:vReg,est:vEst})[pg]()}

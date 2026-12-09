@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relatório de turno</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Press+Start+2P&display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/views.css">
+<link rel="stylesheet" href="css/auth.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div class="auth" id="auth">
+ <aside class="aside">
+  <div class="scene">
+   <svg viewBox="0 0 48 40" shape-rendering="crispEdges" role="img" aria-label="Panela vazando metal fundido nas lingoteiras">
+    <rect width="48" height="40" fill="#14193a"/>
+    <g fill="#5d68a8"><rect x="6" y="9" width="1" height="1"/><rect x="42" y="5" width="1" height="1"/><rect x="30" y="7" width="1" height="1"/><rect x="3" y="20" width="1" height="1"/></g>
+    <rect y="3" width="48" height="1" fill="#4c558c"/>
+    <rect x="38" y="8" width="4" height="8" fill="#2f365f"/><rect x="36" y="16" width="10" height="12" fill="#3b4270"/><rect x="37" y="17" width="8" height="2" fill="#4c558c"/><rect x="38" y="20" width="6" height="8" fill="#10142e"/>
+    <g class="fire"><rect x="39" y="24" width="4" height="4" fill="#ff7a1a"/><rect x="40" y="22" width="2" height="3" fill="#ffc23d"/></g>
+    <rect y="28" width="48" height="12" fill="#232a55"/><rect y="28" width="48" height="1" fill="#3a447f"/>
+    <rect x="9" y="28" width="26" height="6" fill="#2a3163"/>
+    <g fill="#0f1330"><rect x="11" y="29" width="6" height="3"/><rect x="19" y="29" width="6" height="3"/><rect x="27" y="29" width="6" height="3"/></g>
+    <rect class="i1" x="11" y="29" width="6" height="3"/><rect class="i2" x="19" y="29" width="6" height="3"/><rect class="i3" x="27" y="29" width="6" height="3"/>
+    <g class="lx">
+     <rect x="-1" y="-5" width="1" height="5" fill="#6b7399"/><rect x="-3" y="-6" width="5" height="2" fill="#6b7399"/>
+     <g class="ladle"><rect x="-5" y="-1" width="1" height="3" fill="#5c6499"/><rect x="-4" y="0" width="9" height="4" fill="#8c94c4"/><rect x="-4" y="3" width="9" height="1" fill="#6b7399"/><rect x="5" y="0" width="1" height="1" fill="#8c94c4"/><rect x="-3" y="0" width="7" height="1" fill="#ffb02e"/></g>
+     <rect class="stream" x="3" y="4" width="1" height="17" fill="#ffb02e"/>
+    </g>
+    <g fill="#ffd36b"><rect class="sp" x="13" y="26" width="1" height="1"/><rect class="sp" style="animation-delay:-.4s" x="16" y="25" width="1" height="1"/><rect class="sp" style="animation-delay:-.8s" x="22" y="26" width="1" height="1"/><rect class="sp" style="animation-delay:-1.2s" x="29" y="25" width="1" height="1"/></g>
+   </svg>
+  </div>
+  <h2>Fundição</h2>
+  <p>Relatório de turno: registre cada máquina e acompanhe o ritmo da produção em um só lugar.</p>
+ </aside>
+ <div class="panel">
+  <div class="box">
+   <form id="f-login">
+    <h1>Entrar</h1>
+    <label for="le">E-mail</label><input id="le" type="email" autocomplete="email" required>
+    <label for="lp">Senha</label><input id="lp" type="password" autocomplete="current-password" required>
+    <button class="pri full">Entrar</button>
+    <p><button type="button" class="lnk" data-v="reset">Esqueci minha senha</button></p>
+    <p>Ainda não tem conta? <button type="button" class="lnk" data-v="signup">Criar conta</button></p>
+   </form>
+   <form id="f-signup" hidden>
+    <h1>Criar conta</h1>
+    <label for="sn">Nome completo</label><input id="sn" autocomplete="name" required>
+    <label for="se">E-mail</label><input id="se" type="email" autocomplete="email" required>
+    <label for="sp">Senha (mínimo 6 caracteres)</label><input id="sp" type="password" minlength="6" autocomplete="new-password" required>
+    <label for="sp2">Repita a senha</label><input id="sp2" type="password" minlength="6" autocomplete="new-password" required>
+    <button class="pri full">Criar conta</button>
+    <p>Já tem conta? <button type="button" class="lnk" data-v="login">Entrar</button></p>
+   </form>
+   <form id="f-reset" hidden>
+    <h1>Recuperar senha</h1>
+    <label for="re">E-mail da conta</label><input id="re" type="email" autocomplete="email" required>
+    <button class="pri full">Enviar link</button>
+    <p><button type="button" class="lnk" data-v="login">Voltar para entrar</button></p>
+   </form>
+   <div id="amsg" class="amsg" role="alert"></div>
+  </div>
+  <div class="demo">Protótipo: use uma conta de demonstração (senha demo123).
+   <div class="row"><button type="button" class="sec" data-demo="carlos.mendes@demo.com">Operador</button><button type="button" class="sec" data-demo="marta.souza@demo.com">Usuário mestre</button><button type="button" class="sec" data-demo="rafael.lima@demo.com">Gestor</button></div>
+  </div>
+ </div>
+</div>
+<nav class="rail" id="rail" hidden aria-label="Navegação">
+ <div class="brand"><div class="mk" aria-hidden="true">F</div><div><b>Fundição</b><span>Relatório de turno</span></div></div>
+ <div class="nv">
+  <button data-act="nav" data-p="list"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"/></svg><span>Painel do dia</span></button>
+  <button data-act="nav" data-p="rep"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Registros</span></button>
+  <button id="sendbtn" data-act="nav" data-p="form"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 11l7 3 3 7zM10 14L21 3"/></svg><span>Enviar relatório</span></button>
+ </div>
+</nav>
+<main id="app" hidden>
+ <div class="top"><div><div class="crumb" id="tabt"></div><h1 id="h1"></h1></div><div class="tools"><span class="pill">Protótipo com dados de exemplo</span><div class="usr"><div class="who2"><b id="uname"></b><span id="urole"></span></div><button class="sec" id="logout" type="button">Sair</button></div></div></div>
+ <div id="bar"></div>
+ <div id="view"></div>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/schema.js"></script>
+<script src="js/domain.js"></script>
+<script src="js/data.js"></script>
+<script src="js/state.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/router.js"></script>
+<script src="js/views/records.js"></script>
+<script src="js/views/detail.js"></script>
+<script src="js/views/form.js"></script>
+<script src="js/views/report.js"></script>
+<script src="js/views/home.js"></script>
+<script src="js/views/stock.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

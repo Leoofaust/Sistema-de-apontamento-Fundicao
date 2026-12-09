@@ -1,0 +1,16 @@
+/* Eventos globais e inicialização. */
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const t=a.dataset;
+ if(t.act=='nav'){if(t.p=='form'&&!canNew())return toast('Seu perfil é somente de consulta.');go(t.p)}
+ else if(t.act=='open')go('det',{sel:+t.id});
+ else if(t.act=='new'){if(!canNew())return toast('Seu perfil é somente de consulta.');const k=t.k.split('|');go('form',{pre:{date:k[0],shift:k[1],mach:k[2]}})}
+ else if(t.act=='back')edit?go('det',{sel:edit}):go('list');
+ else if(t.act=='edit')go('form',{edit:+t.id});
+ else if(t.act=='save')save();
+ else if(t.act=='rd'){flt.r=t.d;view()}
+ else if(t.act=='est'){if(!canNew())return toast('Seu perfil é somente de consulta.');go('est')}
+ else if(t.act=='savest')saveEst();
+ else if(t.act=='clear'){Object.assign(flt,{d:'',r:'',p:'',m:'',s:'',q:''});draw()}});
+$('bar').addEventListener('input',e=>{if(!e.target.id.startsWith('f_'))return;const k=e.target.id.slice(2);flt[k]=e.target.value;if(k=='d')flt.r='';if(k=='p'){flt.m='';draw()}else view()});
+$('view').addEventListener('input',e=>{if(pg!='form')return;if(e.target.id=='f_proc'){const m=$('f_mach');m.innerHTML='<option value="" disabled selected>Selecione a máquina</option>'+MACH[e.target.value].map(x=>`<option>${x}</option>`).join('');m.disabled=false}live()});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.matches('tr[data-act]'))e.target.click();if(e.key=='Escape'&&pg=='det')go('list')});
+authView('login');
