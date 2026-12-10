@@ -3,7 +3,7 @@
 .aside{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:40px;text-align:center;color:#fff;background:linear-gradient(160deg,#0f1b4d,#2b49d4)}
 .aside h2{font-family:"Press Start 2P",ui-monospace,monospace;font-weight:400;font-size:clamp(14px,2.2vw,20px);line-height:1.5;margin:0}
 .aside p{max-width:36ch;margin:0;font-size:16px;opacity:.92}
-.panel{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:linear-gradient(160deg,rgba(15,27,77,.9),rgba(43,73,212,.78)),url(../assets/fundicao.jpg) center/cover no-repeat #0f1b4d;padding:28px max(20px,env(safe-area-inset-right,0px)) 28px max(20px,env(safe-area-inset-left,0px))}
+.panel{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;position:relative;isolation:isolate;background:#0a1238;padding:28px max(20px,env(safe-area-inset-right,0px)) 28px max(20px,env(safe-area-inset-left,0px))}
 .box{width:100%;max-width:400px;padding:28px;border-radius:20px;background:var(--card);box-shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.08)}
 .box h1{margin:0 0 6px;font:600 24px var(--b)}
 .box label{display:block;margin:16px 0 6px;font-size:14px;font-weight:600}
@@ -35,3 +35,8 @@
 @keyframes spark{0%,17%{opacity:0}18%,21%{opacity:1}22%,50%{opacity:0}51%,54%{opacity:1}55%,68%{opacity:0}69%,72%{opacity:1}73%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.scene *{animation:none!important}.scene .i1,.scene .i2,.scene .i3{opacity:1;fill:#8d96cc}.scene .lx{transform:translate(18.5px,8px)}}
 @media (max-width:760px){.auth{grid-template-columns:1fr}.aside{padding:24px 20px 20px;gap:14px}.aside p{display:none}.scene{width:min(320px,100%)}.usr .who2{display:none}}
+
+/* Fundo do painel do formulário: foto escurecida com camada azul-marinho */
+.panel::before{content:"";position:absolute;inset:0;z-index:-2;background:url(../assets/fundicao.jpg) center/cover no-repeat;filter:saturate(.55) brightness(.5) contrast(1.1)}
+.panel::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 80% at 50% 0%,rgba(30,64,200,.38),transparent 60%),linear-gradient(180deg,rgba(8,14,44,.78),rgba(8,14,44,.92))}
+.box{box-shadow:0 24px 60px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.25)}
