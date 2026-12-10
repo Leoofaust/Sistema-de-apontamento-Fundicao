@@ -1,0 +1,50 @@
+# Banco de dados (Supabase)
+
+Projeto Supabase: **Sistema de Apontamentos - Fundição** (`sshaouvgedbgiayfkkyi`, Postgres 17).
+O front-end (`js/db.js`, `js/auth.js`) fala com ele pela chave **pública** (publishable) de `js/supabase-config.js`.
+A proteção dos dados é feita pelo próprio banco (RLS, restrições e gatilhos), não pela chave.
+
+## Tabelas (schema `public`)
+
+| Tabela | Para que serve |
+|---|---|
+| `maquinas` | As 6 máquinas e o processo de cada uma (Lingote, Tarugo, Vergalhão). |
+| `perfis` | Um perfil por conta de login: nome, e-mail e papel (`op`, `mestre`, `gestor`). Criado automaticamente. |
+| `apontamentos` | Um apontamento por data + turno + máquina (único). Colunas com os mesmos nomes das chaves do JS (`cp`, `pp`, `l1020`…). |
+| `historico_alteracoes` | Quem alterou, quando e o que mudou (campo, antes, depois). Gravado por gatilho, o app não escreve nela. |
+| `estoque_tarugos` | Estoque por dia, 8 boxes (chave `dia + box`). |
+| `perfil_inicial` | E-mails que já nascem com um papel (hoje: o usuário mestre). Sem acesso pela API. |
+| `dominios_permitidos` | Domínios de e-mail que podem criar conta (hoje: `cba.com.br`). Sem acesso pela API. |
+
+## Segurança
+
+- **RLS ligado em todas as tabelas.** `anon` (sem login) não lê nem grava nada.
+- **Criar conta:** só e-mails de `dominios_permitidos` ou de `perfil_inicial`. Toda conta nova é `op`, exceto a de `perfil_inicial`.
+- **Operador:** cria apontamentos e edita só os próprios em até 24 h. **Mestre:** edita qualquer um e altera papéis em `perfis`. **Gestor:** só consulta.
+- **Ninguém apaga apontamentos** (não existe permissão de DELETE).
+- Operador, nome, e-mail e horário do apontamento vêm do login (gatilho): o app não consegue falsificar.
+- Data, turno, máquina, processo e operador de um apontamento não mudam depois de criados.
+- Regras de dados no banco: planejado > 0, números não negativos, observação obrigatória (forno "Não", fusão/empilhadeira "Irregular"), limites de tamanho de texto, máquina compatível com o processo.
+- Funções internas ficam no schema `private` e não são chamáveis pela API.
+- Nenhuma senha é guardada no código ou no banco (o Supabase Auth guarda só o hash).
+
+## Como o usuário mestre é criado
+
+1. Abra o sistema, clique em **Criar conta** e use `leonardo.faustino@cba.com.br` com uma senha nova.
+2. Confirme o e-mail pelo link recebido e entre. O banco dá o papel **mestre** porque o e-mail está em `perfil_inicial`.
+
+Para promover outra pessoa: no Supabase, **Table Editor → perfis**, troque `papel` para `mestre` ou `gestor`
+(ou use SQL: `update public.perfis set papel='gestor' where email='fulano@cba.com.br';`).
+Para liberar outro domínio: `insert into public.dominios_permitidos values ('outro.com.br');`.
+
+## Ajustes no painel do Supabase (não dá para fazer pelo código)
+
+- **Authentication → URL Configuration:** Site URL e Redirect URLs = endereço onde o sistema está publicado
+  (ex.: `https://leoofaust.github.io/Sistema-de-apontamento-Fundicao/`). Sem isso os links dos e-mails não voltam para o sistema.
+- **Authentication → Providers → Email:** manter "Confirm email" ligado e senha mínima de 8 caracteres.
+- **Authentication → Attack Protection:** ligar "Prevent use of leaked passwords" (plano Pro) e CAPTCHA se houver abuso.
+- **Backups:** conferir a política do plano em Database → Backups.
+
+## Modo demonstração
+
+Com `SUPABASE_URL` vazio em `js/supabase-config.js`, o sistema roda com dados de exemplo em memória e contas de demonstração.

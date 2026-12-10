@@ -1,23 +1,168 @@
-/* Base: reset, controles de formulário, menu lateral, cabeçalho da página. */
-[hidden]{display:none!important}
-body{margin:0}
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font:400 14px/1.5 var(--b);font-variant-numeric:tabular-nums}
-button,input,select,textarea{font:inherit;color:inherit}
-input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px;width:100%;min-width:0}
-input:disabled,select:disabled,textarea:disabled{background:var(--sunk);color:var(--mut)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.rail{position:fixed;inset:0 auto 0 0;width:224px;background:var(--side);display:flex;flex-direction:column;gap:28px;padding:22px 12px;z-index:5}
-.brand{display:flex;gap:10px;align-items:center;padding:0 8px;color:#fff}
-.brand .mk{width:36px;height:36px;border-radius:9px;background:#3b5bff;display:grid;place-items:center;font:600 18px var(--b)}
-.brand b{display:block;font-size:15px;line-height:1.2}.brand span{font-size:12px;color:var(--sidemut)}
-.nv{display:grid;gap:4px}
-.nv button{display:flex;gap:10px;align-items:center;background:transparent;border:0;color:var(--sidemut);padding:10px 12px;border-radius:8px;cursor:pointer;font-weight:500;text-align:left}
-.nv button:hover{background:rgba(255,255,255,.06);color:#fff}.nv button.on{background:rgba(255,255,255,.12);color:#fff}
-main{margin-left:224px;padding:28px max(32px,env(safe-area-inset-right,0px)) 56px max(32px,env(safe-area-inset-left,0px))}
-main>*{max-width:1240px}
-.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-.crumb{color:var(--mut);font-size:13px}.top h1{font:600 26px/1.25 var(--b);margin:0}
-.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.pill{background:var(--accentbg);color:var(--accent);padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600}
-.rl{display:flex;gap:8px;align-items:center;color:var(--mut);font-size:13px}.rl select{width:auto;padding:6px 10px}
+/* ==========================================================================
+   base.css — Base da página
+   Reset, campos de formulário, menu lateral (.rail), conteúdo principal (main)
+   e o cabeçalho de cada tela (.top).
+   ========================================================================== */
+
+/* Elementos com o atributo hidden sempre somem. */
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+}
+/* Padroniza o cálculo de largura dos elementos. */
+* {
+  box-sizing: border-box;
+}
+/* Corpo da página: fundo, cor do texto, fonte e números alinhados em colunas. */
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 14px/1.5 var(--b);
+  font-variant-numeric: tabular-nums;
+}
+/* Campos de formulário (input, select, textarea) e botões herdam a fonte do sistema. */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+/* Visual dos campos e o estado desabilitado. */
+input,
+select,
+textarea {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 12px;
+  width: 100%;
+  min-width: 0;
+}
+input:disabled,
+select:disabled,
+textarea:disabled {
+  background: var(--sunk);
+  color: var(--mut);
+}
+/* Contorno visível ao navegar pelo teclado. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* Menu lateral (no celular vira uma barra fixa embaixo; ver responsive.css). */
+.rail {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 224px;
+  background: var(--side);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 22px 12px;
+  z-index: 5;
+}
+/* Logotipo e nome no topo do menu. */
+.brand {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 0 8px;
+  color: #fff;
+}
+.brand .mk {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: #3b5bff;
+  display: grid;
+  place-items: center;
+  font: 600 18px var(--b);
+}
+.brand b {
+  display: block;
+  font-size: 15px;
+  line-height: 1.2;
+}
+.brand span {
+  font-size: 12px;
+  color: var(--sidemut);
+}
+/* Botões do menu (Painel do dia, Registros, Enviar relatório). */
+.nv {
+  display: grid;
+  gap: 4px;
+}
+.nv button {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: var(--sidemut);
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  text-align: left;
+}
+.nv button:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+.nv button.on {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+/* Área principal, ao lado do menu. */
+main {
+  margin-left: 224px;
+  padding: 28px max(32px, env(safe-area-inset-right, 0px)) 56px max(32px, env(safe-area-inset-left, 0px));
+}
+main > * {
+  max-width: 1240px;
+}
+/* Cabeçalho de cada tela: caminho (crumb), título (h1), selo de protótipo e usuário. */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.crumb {
+  color: var(--mut);
+  font-size: 13px;
+}
+.top h1 {
+  font: 600 26px/1.25 var(--b);
+  margin: 0;
+}
+.tools {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.pill {
+  background: var(--accentbg);
+  color: var(--accent);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.rl {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--mut);
+  font-size: 13px;
+}
+.rl select {
+  width: auto;
+  padding: 6px 10px;
+}
