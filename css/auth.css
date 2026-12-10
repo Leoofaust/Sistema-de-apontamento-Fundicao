@@ -1,9 +1,9 @@
 /* Tela de login (entrar, criar conta, recuperar senha) e área do usuário no cabeçalho. */
 .auth{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:1.1fr 1fr}
-.aside{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding:40px 40px 56px;text-align:center;color:#fff;background:linear-gradient(160deg,#0f1b4d,#2b49d4)}
+.aside{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:40px;text-align:center;color:#fff;background:linear-gradient(160deg,#0f1b4d,#2b49d4)}
 .aside h2{font-family:"Press Start 2P",ui-monospace,monospace;font-weight:400;font-size:clamp(14px,2.2vw,20px);line-height:1.5;margin:0}
 .aside p{max-width:36ch;margin:0;font-size:16px;opacity:.92}
-.panel{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;position:relative;isolation:isolate;background:#0a1238;padding:28px max(20px,env(safe-area-inset-right,0px)) 28px max(20px,env(safe-area-inset-left,0px))}
+.panel{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px max(20px,env(safe-area-inset-right,0px)) 28px max(20px,env(safe-area-inset-left,0px))}
 .box{width:100%;max-width:400px;padding:28px;border-radius:20px;background:var(--card);box-shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.08)}
 .box h1{margin:0 0 6px;font:600 24px var(--b)}
 .box label{display:block;margin:16px 0 6px;font-size:14px;font-weight:600}
@@ -12,14 +12,11 @@
 .box p{margin:14px 0 0;font-size:14px}
 .lnk{background:none;border:0;padding:0;color:var(--accent);font-size:14px;font-weight:600;text-decoration:underline;cursor:pointer}
 .amsg{min-height:22px;margin-top:12px;font-weight:600;color:var(--bad)}.amsg.ok{color:var(--ok)}
-.demo{width:100%;max-width:400px;font-size:13px;color:#e6ebff}.demo .sec{color:var(--ink)}
+.demo{width:100%;max-width:400px;font-size:13px;color:var(--mut)}
 .demo .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.demo button{padding:6px 12px;font-size:13px}
 .usr{display:flex;align-items:center;gap:12px}.usr .who2{text-align:right;line-height:1.25}.usr b{display:block;font-weight:600}.usr span{color:var(--mut);font-size:12.5px}
-.scene{position:absolute;inset:0;overflow:hidden;background:#14193a}
-.scene svg{display:block;width:100%;height:100%;overflow:visible}
-.aside h2,.aside p{position:relative;z-index:1}
-.aside::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(180deg,transparent,rgba(10,14,44,.65));pointer-events:none}
-.aside h2,.aside p{z-index:2}
+.scene{width:min(460px,100%);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.28);overflow:hidden;background:#14193a}
+.scene svg{display:block;width:100%;height:auto}
 .scene .lx{animation:lx 10s linear infinite,fade 10s linear infinite}
 .scene .ladle{animation:lr 10s linear infinite}
 .scene .stream{transform:scaleY(0);transform-box:fill-box;transform-origin:50% 0;animation:st 10s linear infinite;filter:drop-shadow(0 0 1px #ffb02e)}
@@ -37,9 +34,4 @@
 @keyframes fl{50%{transform:translateY(-1px)}}
 @keyframes spark{0%,17%{opacity:0}18%,21%{opacity:1}22%,50%{opacity:0}51%,54%{opacity:1}55%,68%{opacity:0}69%,72%{opacity:1}73%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.scene *{animation:none!important}.scene .i1,.scene .i2,.scene .i3{opacity:1;fill:#8d96cc}.scene .lx{transform:translate(18.5px,8px)}}
-@media (max-width:760px){.auth{grid-template-columns:1fr}.aside{aspect-ratio:48/36;padding:20px;gap:14px}.aside p{display:none}.usr .who2{display:none}}
-
-/* Fundo do painel do formulário: foto escurecida com camada azul-marinho */
-.panel::before{content:"";position:absolute;inset:0;z-index:-2;background:url(../assets/fundicao.jpg) center/cover no-repeat;filter:saturate(.55) brightness(.5) contrast(1.1)}
-.panel::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 80% at 50% 0%,rgba(30,64,200,.38),transparent 60%),linear-gradient(180deg,rgba(8,14,44,.78),rgba(8,14,44,.92))}
-.box{box-shadow:0 24px 60px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.25)}
+@media (max-width:760px){.auth{grid-template-columns:1fr}.aside{padding:24px 20px 20px;gap:14px}.aside p{display:none}.scene{width:min(320px,100%)}.usr .who2{display:none}}
