@@ -1,20 +1,11 @@
-/* Relatório do dia: resumo da máquina, ritmo por turno e detalhes de cada turno (pensado para celular). */
-function repHtml(){const d=repDay(),f=(v,n)=>v==null?'–':n1(v,n),pc=(b,p)=>p>0?b/p*100:null;
- const kv=(k,v)=>v===''||v==null?'':`<div class="kv"><span>${k}</span><b>${esc(v)}</b></div>`;
- const out=scope().map(x=>{
-  const col=SH.map(s=>recs.find(r=>r.date==d&&r.shift==s&&r.mach==x.m)),Tr=x.p==T,n=Tr?0:1,u=Tr?'cargas':'t',
-  P=col.map(r=>r?plan(r):null),B=col.map(r=>r?bruta(r):null),sp=P.reduce((a,b)=>a+b,0),sb=B.reduce((a,b)=>a+b,0),rm=pc(sb,sp);
-  const rows=SH.map((s,i)=>`<tr><td><b>${s}</b></td><td>${col[i]?f(P[i],n):'–'}</td><td>${col[i]?f(B[i],n):'–'}</td><td>${col[i]?rchip(pc(B[i],P[i])):'<span class="note">Sem registro</span>'}</td></tr>`).join('');
-  const det=SH.map((s,i)=>{const r=col[i];if(!r)return '';
-   let h='';
-   if(Tr)h+=[1,2,3].map(k=>kv('Carga '+k,[r['c'+k+'c'],r['c'+k+'l'],r['c'+k+'t']].filter(Boolean).join(' · '))).join('');
-   if(x.p==LI)h+=kv('P1010',r.l1010)+kv('P1020',r.l1020)+kv('P1520',r.l1520)+kv('Concessões',r.lc);
-   if(x.p!=V)h+=['20.1','36.5'].map((o,k)=>kv('Forno '+o,(r['f'+k+'s']||'')+(r['f'+k+'q']?' ('+r['f'+k+'q']+')':'')+(r['f'+k+'o']?' · '+r['f'+k+'o']:''))).join('');
-   h+=kv('Fusão',(r.fu||'')+(r.fuo?' · '+r.fuo:''))+kv('Empilhadeira',(r.em||'')+(r.emo?' · '+r.emo:''));
-   if(x.p!=V)h+=kv('Sucata plan. (t)',r.sp)+kv('Sucata bruta (t)',r.sb);
-   h+=kv('Operador',r.op)+kv('Ocorrências',r.ocpv);
-   return `<details class="dt"><summary><b>${s}</b><span>Detalhes do turno</span></summary><div class="kvs">${h}</div></details>`}).join('');
-  return `<div class="card rp"><div class="ch blue">${x.m} · ${x.p}</div>
-   <div class="sumr"><div><span>Planejado (${u})</span><b>${f(sp,n)}</b></div><div><span>Realizado (${u})</span><b>${f(sb,n)}</b></div><div><span>Ritmo do dia</span><b>${sp?rchip(rm):'–'}</b></div></div>
-   <table class="hdc rt"><thead><tr><th>Turno</th><th>Plan.</th><th>Real.</th><th>Ritmo</th></tr></thead><tbody>${rows}</tbody></table>${det}</div>`}).join('');
- return `<div class="rep">${out}</div><p class="note">Relatório de ${fmt(d)}/${d.slice(0,4)}. Ritmo = realizado ÷ planejado. Verde: 100% ou mais. Vermelho: abaixo de 100%.</p>`}
+/* Relatório do dia (tabelas e gráficos por máquina, no modelo do PDF). */
+function repHtml(){const d=repDay(),f=(v,n)=>v==null?'':n1(v,n),pc=(b,p)=>p>0?b/p*100:0,cl=v=>v>=100?'g':'r';
+ const out=scope().map(x=>{const col=SH.map(s=>recs.find(r=>r.date==d&&r.shift==s&&r.mach==x.m)),Tr=x.p==T,n=Tr?0:1,P=col.map(r=>r?plan(r):null),B=col.map(r=>r?(bruta(r)||null):null),sp=P.reduce((a,b)=>a+b,0),sb=B.reduce((a,b)=>a+b,0),mx=Math.max(1,...P.filter(v=>v!=null),...B.filter(v=>v!=null)),
+  row=(l,fn)=>`<tr><td>${l}</td>${col.map(r=>`<td>${r?esc(fn(r)??''):''}</td>`).join('')}<td></td></tr>`;let det='';
+  if(Tr)det=[1,2,3].map(i=>row('Carga '+i,r=>[r['c'+i+'c'],r['c'+i+'l'],r['c'+i+'t']].filter(Boolean).join(' · '))).join('');
+  if(x.p==LI)det=[['P1010','l1010'],['P1020','l1020'],['P1520','l1520'],['Concessões','lc']].map(([a,k])=>row(a+' (t)',r=>r[k])).join('');
+  if(x.p!=V)det+=['20.1','36.5'].map((o,i)=>row('Forno '+o,r=>(r['f'+i+'s']||'')+(r['f'+i+'q']?' ('+r['f'+i+'q']+')':'')+(r['f'+i+'o']?' · '+r['f'+i+'o']:''))).join('');
+  det+=row('Fusão',r=>(r.fu||'')+(r.fuo?' · '+r.fuo:''))+row('Empilhadeira',r=>(r.em||'')+(r.emo?' · '+r.emo:''))+(x.p!=V?row('Sucata plan. (t)',r=>r.sp)+row('Sucata bruta (t)',r=>r.sb):'');
+  const oc=col.map((r,i)=>r&&r.ocpv?`<p class="note"><b>${SH[i]}</b> · ${esc(r.op)}: ${esc(r.ocpv)}</p>`:'').join('')||'<p class="note">Sem ocorrências registradas neste dia.</p>';
+  return `<div class="card"><div class="ch">${x.m} · ${x.p}</div><div class="tw"><table><thead><tr><th>Turno</th>${SH.map(s=>`<th>${s}</th>`).join('')}<th>Resumo diário</th></tr></thead><tbody><tr><td>${Tr?'Carga planejada':'Produção planejada (t)'}</td>${P.map(v=>`<td>${f(v,n)}</td>`).join('')}<td class="s">${f(sp,n)}</td></tr><tr><td>${Tr?'Carga bruta':'Produção bruta (t)'}</td>${B.map(v=>`<td>${f(v,n)}</td>`).join('')}<td class="s">${f(sb,n)}</td></tr><tr><td>Média ritmo (%)</td>${P.map((p,i)=>B[i]==null?'<td>0,0%</td>':`<td><span class="chip ${cl(pc(B[i],p))}">${f(pc(B[i],p),1)}%</span></td>`).join('')}<td class="s">${sp?`<span class="chip ${cl(pc(sb,sp))}">${f(pc(sb,sp),1)}%</span>`:'–'}</td></tr>${det}</tbody></table></div><div class="cg">${SH.map((s,i)=>`<div class="sh"><div class="cap">${s}</div>${bar('Plan.',P[i]||0,mx,'p',f(P[i]||0,n))}${bar('Bruto',B[i]||0,mx,'b',f(B[i]||0,n))}</div>`).join('')}</div>${oc}</div>`}).join('');
+ return `<div class="rep">${out}</div><p class="note">Data do relatório: ${fmt(d)}/${d.slice(0,4)}. Ritmo = bruta ÷ planejada. Verde: igual ou acima de 100%. Vermelho: abaixo de 100%.</p>`}
