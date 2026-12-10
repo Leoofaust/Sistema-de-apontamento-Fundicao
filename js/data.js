@@ -80,11 +80,11 @@ if (!SB) {
     ch: [['Liga P1020 (t)', '76', '80']]
   });
 }
-// Estoque de tarugos de exemplo: [identidade, liga, cliente, observação].
+// Estoque de tarugos de exemplo: [identidade, liga, peças vazadas].
 const STK = [
-  ['6 T7 1256', '6063/02', 'mi', 'Inteira'],
-  ['6 T7 1254', '6060/95', 'EXP', 'Meia carga'],
-  ['6 T7 1255', '6063/14', 'mi', 'Inteira']
+  ['6 T7 1256', '6063/02', 84],
+  ['6 T7 1254', '6060/95', 42],
+  ['6 T7 1255', '6063/14', 84]
 ];
 // Estoque por dia: stock['AAAA-MM-DD'] = lista de 8 boxes (os não usados ficam vazios).
 const stock = {};
@@ -92,8 +92,6 @@ if (!SB)
   [0, 1].forEach(n => {
     stock[iso(day(n))] = Array.from({length: 8}, (_, i) => {
       const a = STK[i];
-      return a
-        ? {id: a[0], liga: a[1], ent: iso(day(-2)), cli: a[2], obs: a[3]}
-        : {id: '', liga: '', ent: '', cli: '', obs: ''};
+      return a ? {id: a[0], liga: a[1], vaz: iso(day(2)), pv: a[2]} : {id: '', liga: '', vaz: '', pv: ''};
     });
   });

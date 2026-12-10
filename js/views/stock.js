@@ -3,24 +3,26 @@
    Só existe para o processo Tarugo. stkHtml() mostra o estoque no Painel do dia,
    vEst() é a tela de edição e saveEst() grava as alterações.
    ========================================================================== */
+// O estoque só aparece com o processo Tarugo filtrado ou com todos os processos, e sem máquina específica.
+const stkVisivel = () => !flt.m && (!flt.p || flt.p == T);
 // Bloco do estoque exibido abaixo do Relatório do dia (somente leitura + botão Atualizar).
 function stkHtml() {
   const d = repDay(),
     S = stock[d] || [],
     has = S.some(x => x.id);
-  return `<div class="card" style="margin-top:16px"><div class="ch">Estoque de tarugos</div>${has ? `<div class="tw"><table ><thead><tr><th>Box</th><th>Identidade</th><th>Liga</th><th>Data entrega</th><th>Cliente</th><th>Observação</th></tr></thead><tbody>${S.map((x, i) => (x.id ? `<tr><td>${i + 1}</td><td>${esc(x.id)}</td><td>${esc(x.liga)}</td><td>${x.ent ? fmt(x.ent) + '/' + x.ent.slice(0, 4) : ''}</td><td>${esc(x.cli)}</td><td>${esc(x.obs)}</td></tr>` : '')).join('')}</tbody></table></div>` : '<p class="note">Nenhum estoque lançado para este dia.</p>'}${canNew() ? '<div class="acts"><button class="sec" data-act="est">Atualizar estoque</button></div>' : ''}</div>`;
+  return `<div class="card" style="margin-top:16px"><div class="ch">Estoque de tarugos</div>${has ? `<div class="tw"><table ><thead><tr><th>Box</th><th>Identidade</th><th>Liga</th><th>Data vazamento</th><th>Peças vazadas</th></tr></thead><tbody>${S.map((x, i) => (x.id ? `<tr><td>${i + 1}</td><td>${esc(x.id)}</td><td>${esc(x.liga)}</td><td>${x.vaz ? fmt(x.vaz) + '/' + x.vaz.slice(0, 4) : ''}</td><td>${esc(x.pv)}</td></tr>` : '')).join('')}</tbody></table></div>` : '<p class="note">Nenhum estoque lançado para este dia.</p>'}${canNew() ? '<div class="acts"><button class="sec" data-act="est">Atualizar estoque</button></div>' : ''}</div>`;
 }
-// Tela de edição do estoque: 8 boxes com identidade, liga, data de entrega, cliente e observação.
+// Tela de edição do estoque: 8 boxes com identidade, liga, data de vazamento e peças vazadas.
 function vEst() {
   const d = repDay(),
     S = stock[d] || [];
   $('view').innerHTML =
-    `<div class="card"><div class="ch">Estoque de tarugos · ${fmt(d)}</div><div class="tw"><table class="stk"><thead><tr><th>Box</th><th>Identidade</th><th>Liga</th><th>Data entrega</th><th>Cliente</th><th>Observação</th></tr></thead><tbody>${[
+    `<div class="card"><div class="ch">Estoque de tarugos · ${fmt(d)}</div><div class="tw"><table class="stk"><thead><tr><th>Box</th><th>Identidade</th><th>Liga</th><th>Data vazamento</th><th>Peças vazadas</th></tr></thead><tbody>${[
       0, 1, 2, 3, 4, 5, 6, 7
     ]
       .map(i => {
         const x = S[i] || {};
-        return `<tr><td>${i + 1}</td><td><input id="s${i}_id" value="${esc(x.id)}"></td><td><input id="s${i}_liga" value="${esc(x.liga)}"></td><td><input type="date" id="s${i}_ent" value="${esc(x.ent)}"></td><td><input id="s${i}_cli" value="${esc(x.cli)}"></td><td><input id="s${i}_obs" value="${esc(x.obs)}"></td></tr>`;
+        return `<tr><td>${i + 1}</td><td><input id="s${i}_id" value="${esc(x.id)}"></td><td><input id="s${i}_liga" value="${esc(x.liga)}"></td><td><input type="date" id="s${i}_vaz" value="${esc(x.vaz)}"></td><td><input type="number" min="0" step="1" id="s${i}_pv" value="${esc(x.pv)}"></td></tr>`;
       })
       .join(
         ''
@@ -33,9 +35,8 @@ async function saveEst() {
   const boxes = Array.from({length: 8}, (_, i) => ({
     id: g(i, 'id'),
     liga: g(i, 'liga'),
-    ent: g(i, 'ent'),
-    cli: g(i, 'cli'),
-    obs: g(i, 'obs')
+    vaz: g(i, 'vaz'),
+    pv: g(i, 'pv')
   }));
   // Com Supabase grava no banco antes de atualizar a tela.
   if (SB) {

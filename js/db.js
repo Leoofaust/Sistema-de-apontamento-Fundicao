@@ -91,13 +91,12 @@ async function dbLoad() {
   Object.keys(stock).forEach(k => delete stock[k]);
   es.forEach(x => {
     const L = (stock[x.dia] =
-      stock[x.dia] || Array.from({length: 8}, () => ({id: '', liga: '', ent: '', cli: '', obs: ''})));
+      stock[x.dia] || Array.from({length: 8}, () => ({id: '', liga: '', vaz: '', pv: ''})));
     L[x.box - 1] = {
       id: x.identidade,
       liga: x.liga || '',
-      ent: x.data_entrega || '',
-      cli: x.cliente || '',
-      obs: x.observacao || ''
+      vaz: x.data_vazamento || '',
+      pv: x.pecas_vazadas == null ? '' : x.pecas_vazadas
     };
   });
   dbAt = Date.now();
@@ -143,9 +142,8 @@ async function dbSaveStock(dia, boxes) {
           box: i + 1,
           identidade: b.id,
           liga: b.liga || null,
-          data_entrega: b.ent || null,
-          cliente: b.cli || null,
-          observacao: b.obs || null
+          data_vazamento: b.vaz || null,
+          pecas_vazadas: b.pv === '' ? null : Number(b.pv)
         })
       : empty.push(i + 1)
   );
