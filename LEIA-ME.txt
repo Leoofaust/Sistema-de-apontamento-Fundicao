@@ -4,5 +4,6 @@ Como abrir: dê dois cliques em index.html (abre no navegador, sem instalar nada
 Os dados são de exemplo e ficam só na memória da página: ao recarregar, voltam ao padrão.
 A fonte IBM Plex Sans é carregada da internet; sem conexão o navegador usa a fonte padrão.
 
-Conteúdo: um único arquivo (index.html) com HTML, CSS e JavaScript.
+Para entender o código: leia o README.md (mapa das telas, pastas, fluxo e onde mudar cada coisa).
+Cada arquivo de js/ e css/ começa com um comentário explicando o que ele faz.
 Próxima etapa prevista: Supabase (login e banco PostgreSQL) e Power BI.

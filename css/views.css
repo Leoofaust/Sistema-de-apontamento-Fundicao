@@ -1,46 +1,283 @@
-/* Estilos das páginas: detalhe, formulário, painel, relatório, gráficos. */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
-.split.frm{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
-.pr.full,.wide{grid-column:1/-1}
-.lb{color:var(--mut);font-size:12.5px;font-weight:500}
-.vl{padding:2px 0 8px;border-bottom:1px solid var(--line2);min-height:30px;font-weight:500;overflow-wrap:anywhere}
-.hist{list-style:none;margin:0;padding:0;font-size:13px}.hist li{border-left:2px solid var(--accent);padding:2px 0 2px 12px;margin-bottom:10px}
-.who{text-align:left}
-.big{font:600 46px/1.1 var(--b);margin:4px 0 6px}.big.g{background:none;color:var(--ok)}.big.r{background:none;color:var(--bad)}
-.br{display:grid;grid-template-columns:62px 1fr 64px;gap:10px;align-items:center;font-size:13px;margin:6px 0}
-.br b{text-align:right;font-weight:600}
-.tk{background:var(--line2);height:8px;border-radius:4px;position:relative}
-.tk i{display:block;height:100%;border-radius:4px}.tk u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.7}
-i.p{background:var(--plan)}i.b{background:var(--accent)}i.gd{background:var(--ok)}i.rd{background:var(--bad)}
-.sh{padding:8px 10px;border-radius:8px;margin-bottom:4px}.sh.cur{background:var(--sunk);box-shadow:inset 0 0 0 1px var(--line)}.cap{font-weight:600;font-size:13px}
-.fg.hd h3{font:600 15px var(--b);margin:26px 0 2px;padding-bottom:10px;border-bottom:1px solid var(--line2)}
-.acts{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
-.sum{position:sticky;top:20px}
-.sum dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;font-size:13.5px}.sum dt{color:var(--mut)}.sum dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}
-.sum .big{font-size:40px}
-.ck{list-style:none;margin:0;padding:0;font-size:13.5px}.ck li{color:var(--mut);padding:2px 0}.ck li.ok{color:var(--ok)}
-.rep{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:18px}
-.rep .tw{overflow-x:auto}
-.gr{display:grid;grid-template-columns:70px repeat(3,minmax(78px,1fr));gap:8px;min-width:340px;align-items:center;padding:16px 20px}
-.gl{color:var(--mut);font-size:13px;font-weight:500}
-.gh{background:transparent;border:0;border-bottom:2px solid transparent;font:600 13.5px var(--b);color:var(--mut);cursor:pointer;padding:4px}.gh.on{color:var(--ink);border-color:var(--accent)}
-.cell{border:0;border-radius:8px;padding:10px 4px;font-size:12.5px;font-weight:600;cursor:pointer;min-height:42px}
-.cell.ok{background:var(--okbg);color:var(--ok)}.cell.alt{background:var(--altbg);color:var(--alt)}.cell.pend{background:var(--pdbg);color:var(--pd)}.cell.fut{border:1px dashed var(--line);color:var(--mut);display:grid;place-items:center;cursor:default}
-.doc{background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:13px;color:var(--mut);box-shadow:none}.doc b{color:var(--ink)}
-.cg{padding:8px 0 2px}.stk input{padding:6px 8px}
-/* Cabeçalhos do relatório do dia */
-:root{--hd:#113CEA}
-.ch.blue{background:var(--hd);color:#fff;margin:-20px -20px 14px;padding:12px 20px;border-radius:9px 9px 0 0;border-bottom:0}
-.hdc th{background:var(--hd);color:#fff;border-color:var(--hd)}
+/* ==========================================================================
+   views.css — Telas
+   Estilos específicos de cada tela: detalhe, formulário, gráficos de barras,
+   grade de turnos do Painel e Relatório do dia.
+   ========================================================================== */
 
-/* Relatório do dia (compacto) */
-.rp{padding:16px}.rp .ch.blue{margin:-16px -16px 12px;padding:11px 16px}
-.sumr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-.sumr div{background:var(--sunk);border-radius:8px;padding:8px 10px;min-width:0}.sumr span{display:block;font-size:11.5px;color:var(--mut)}.sumr b{display:block;font:600 18px/1.3 var(--b)}
-.rt{width:100%;min-width:0;table-layout:fixed}.rt th,.rt td{padding:8px 8px;text-align:center}.rt th:first-child,.rt td:first-child{text-align:left;width:22%}.rt td{border-bottom:1px solid var(--line2)}.rt .note{font-size:11.5px;margin:0}
-.dt{border-top:1px solid var(--line2);margin-top:2px}.dt:first-of-type{margin-top:10px}.dt summary{display:flex;justify-content:space-between;gap:8px;padding:10px 0;cursor:pointer;font-size:13px}.dt summary span{color:var(--accent);font-weight:500}
-.kvs{padding:0 0 10px}.kv{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:13px;border-bottom:1px dashed var(--line2)}.kv span{color:var(--mut);flex:none}.kv b{font-weight:500;text-align:right;overflow-wrap:anywhere}
+/* Layout de duas colunas (detalhe e formulário) e grade de campos (.grid2). */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+.split.frm {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+}
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 18px;
+}
+.pr.full,
+.wide {
+  grid-column: 1/-1;
+}
+/* Detalhe: rótulo (.lb) e valor (.vl) de cada informação; histórico de alterações (.hist). */
+.lb {
+  color: var(--mut);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.vl {
+  padding: 2px 0 8px;
+  border-bottom: 1px solid var(--line2);
+  min-height: 30px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.hist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+}
+.hist li {
+  border-left: 2px solid var(--accent);
+  padding: 2px 0 2px 12px;
+  margin-bottom: 10px;
+}
+/* Ritmo em destaque (.big): verde quando >= 100%, vermelho abaixo. */
+.who {
+  text-align: left;
+}
+.big {
+  font: 600 46px/1.1 var(--b);
+  margin: 4px 0 6px;
+}
+.big.g {
+  background: none;
+  color: var(--ok);
+}
+.big.r {
+  background: none;
+  color: var(--bad);
+}
+/* Barras de gráfico: .br (linha), .tk (trilho), .tk i (barra) e .tk u (marcador de meta).
+   Cores da barra: p = planejado, b = bruto, gd = bom (verde), rd = ruim (vermelho). */
+.br {
+  display: grid;
+  grid-template-columns: 62px 1fr 64px;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+  margin: 6px 0;
+}
+.br b {
+  text-align: right;
+  font-weight: 600;
+}
+.tk {
+  background: var(--line2);
+  height: 8px;
+  border-radius: 4px;
+  position: relative;
+}
+.tk i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+}
+.tk u {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  background: var(--ink);
+  opacity: 0.7;
+}
+i.p {
+  background: var(--plan);
+}
+i.b {
+  background: var(--accent);
+}
+i.gd {
+  background: var(--ok);
+}
+i.rd {
+  background: var(--bad);
+}
+/* Bloco de um turno nos gráficos (.sh), com o turno aberto destacado (.cur) e o nome (.cap). */
+.sh {
+  padding: 8px 10px;
+  border-radius: 8px;
+  margin-bottom: 4px;
+}
+.sh.cur {
+  background: var(--sunk);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.cap {
+  font-weight: 600;
+  font-size: 13px;
+}
+/* Formulário: título de seção. */
+.fg.hd h3 {
+  font: 600 15px var(--b);
+  margin: 26px 0 2px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line2);
+}
+/* Linha de botões de ação. */
+.acts {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+/* Resumo lateral do formulário: dados, ritmo previsto e lista de pendências (.ck). */
+.sum {
+  position: sticky;
+  top: 20px;
+}
+.sum dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 14px;
+  margin: 0;
+  font-size: 13.5px;
+}
+.sum dt {
+  color: var(--mut);
+}
+.sum dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.sum .big {
+  font-size: 40px;
+}
+.ck {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13.5px;
+}
+.ck li {
+  color: var(--mut);
+  padding: 2px 0;
+}
+.ck li.ok {
+  color: var(--ok);
+}
+/* Relatório do dia: tabelas por máquina (ver também o final deste arquivo). */
+.rep {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
+  gap: 18px;
+}
+.rep .tw {
+  overflow-x: auto;
+}
+/* Grade de turnos do Painel: .gr (grade), .gl (turno), .gh (data), .cell (célula de status).
+   Estados da célula: ok = realizado, alt = alterado, pend = pendente, fut = futuro. */
+.gr {
+  display: grid;
+  grid-template-columns: 70px repeat(3, minmax(78px, 1fr));
+  gap: 8px;
+  min-width: 340px;
+  align-items: center;
+  padding: 16px 20px;
+}
+.gl {
+  color: var(--mut);
+  font-size: 13px;
+  font-weight: 500;
+}
+.gh {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  font: 600 13.5px var(--b);
+  color: var(--mut);
+  cursor: pointer;
+  padding: 4px;
+}
+.gh.on {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+.cell {
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 42px;
+}
+.cell.ok {
+  background: var(--okbg);
+  color: var(--ok);
+}
+.cell.alt {
+  background: var(--altbg);
+  color: var(--alt);
+}
+.cell.pend {
+  background: var(--pdbg);
+  color: var(--pd);
+}
+.cell.fut {
+  border: 1px dashed var(--line);
+  color: var(--mut);
+  display: grid;
+  place-items: center;
+  cursor: default;
+}
+/* Faixa com o código e a revisão do formulário (FGQ-CBA-AL-FUN-0013). */
+.doc {
+  background: var(--sunk);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: var(--mut);
+  box-shadow: none;
+}
+.doc b {
+  color: var(--ink);
+}
+/* Espaço dos gráficos dentro do relatório do dia (.cg) e campos do estoque (.stk). */
+.cg {
+  padding: 8px 0 2px;
+}
+.stk input {
+  padding: 6px 8px;
+}
 
 /* Relatório do dia: tabela clássica */
-.rep .tw{overflow-x:auto}.rep table{min-width:420px}.rep td,.rep th{text-align:center}.rep td:first-child,.rep th:first-child{text-align:left}.rep td:first-child{font-weight:500}.rep .s{font-weight:700}
+.rep .tw {
+  overflow-x: auto;
+}
+.rep table {
+  min-width: 420px;
+}
+.rep td,
+.rep th {
+  text-align: center;
+}
+.rep td:first-child,
+.rep th:first-child {
+  text-align: left;
+}
+.rep td:first-child {
+  font-weight: 500;
+}
+.rep .s {
+  font-weight: 700;
+}

@@ -1,4 +1,34 @@
-/* Estado da aplicação, filtros e permissões por perfil. */
-let SESSION=null;const role=()=>SESSION?SESSION.role:'op',canEdit=r=>role()=='mestre'||(role()=='op'&&r.op==ME&&Date.now()-r.created<WIN),canNew=()=>role()!='gestor';
-let pg='list',sel=null,edit=null,pre=null;const flt={d:'',r:'',p:'',m:'',s:'',q:''},repDay=()=>flt.r||flt.d||iso(day(0));
-const scope=()=>MS.filter(x=>(!flt.p||x.p==flt.p)&&(!flt.m||x.m==flt.m));
+/* ==========================================================================
+   state.js — Estado da aplicação
+   Guarda quem está logado, qual tela está aberta e os filtros ativos.
+   ========================================================================== */
+
+// Usuário logado ({email, nome, role}) ou null se ninguém entrou. Definido em auth.js.
+let SESSION = null;
+
+// Perfil atual: 'op' (operador), 'mestre' (usuário mestre) ou 'gestor' (somente consulta).
+const role = () => (SESSION ? SESSION.role : 'op');
+
+// Quem pode editar um apontamento: o mestre sempre; o operador só os próprios, em até 24h.
+const canEdit = r => role() == 'mestre' || (role() == 'op' && r.op == ME && Date.now() - r.created < WIN);
+
+// Quem pode criar apontamento: todos, menos o gestor.
+const canNew = () => role() != 'gestor';
+
+// Tela atual: 'list' (Painel do dia), 'rep' (Registros), 'ins' (Insights),
+// 'det' (detalhe), 'form' (formulário) ou 'est' (estoque de tarugos).
+let pg = 'list';
+let sel = null; // id do apontamento aberto na tela de detalhe
+let edit = null; // id do apontamento em edição (null = novo apontamento)
+let pre = null; // dados pré-preenchidos ao abrir o formulário (data, turno, máquina)
+
+// Filtros da barra superior:
+//   d = data, p = processo, m = máquina, s = turno, q = texto de busca,
+//   r = dia do relatório escolhido ao clicar numa data da grade (não muda a janela de 3 dias).
+const flt = {d: '', r: '', p: '', m: '', s: '', q: ''};
+
+// Dia mostrado no "Relatório do dia": o clicado na grade, senão o filtro de data, senão hoje.
+const repDay = () => flt.r || flt.d || iso(day(0));
+
+// Máquinas que passam pelos filtros de processo e máquina (base de todas as telas).
+const scope = () => MS.filter(x => (!flt.p || x.p == flt.p) && (!flt.m || x.m == flt.m));

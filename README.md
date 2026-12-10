@@ -2,49 +2,110 @@
 
 Aplicação web para substituir o envio de relatórios de turno em PDF por e-mail. Os operadores registram o apontamento de cada máquina e a liderança consulta, abre o detalhe e acompanha os indicadores.
 
-Processos e máquinas: **Lingote** (Lingoteira 1 e 2), **Tarugo** (Poço 5, 6 e 7) e **Vergalhão** (Properzi 3).
-Turnos: 22x06, 06x14 e 14x22. Ritmo = realizado (bruta) ÷ planejado.
+- **Processos e máquinas:** Lingote (Lingoteira 1 e 2), Tarugo (Poço 5, 6 e 7) e Vergalhão (Properzi 3).
+- **Turnos:** 22x06, 06x14 e 14x22.
+- **Ritmo:** realizado (bruta) ÷ planejado, em %. Verde a partir de 100%, vermelho abaixo.
 
 ## Como abrir
 
-Dê dois cliques em `index.html`. Não precisa instalar nada nem usar servidor. Os dados são de exemplo e ficam na memória da página (ao recarregar, voltam ao padrão).
+Dê dois cliques em `index.html`. Não precisa instalar nada nem usar servidor. Os dados são de exemplo e ficam na memória da página: ao recarregar, voltam ao padrão.
 
-## Estrutura
+## Telas do sistema
+
+| Tela | O que mostra | Arquivo |
+|---|---|---|
+| Login | Entrar, criar conta e recuperar senha, com a cena animada | `index.html`, `js/auth.js`, `css/auth.css` |
+| Painel do dia | Indicadores, grade dos últimos 3 dias, Relatório do dia e estoque de tarugos | `js/views/home.js`, `report.js`, `stock.js` |
+| Insights | Dashboard só de visualização: Planejado vs Realizado por turno, ritmo por máquina, turno e processo | `js/views/insights.js` |
+| Registros | Tabela de apontamentos e pendências (o operador vê só os dele) | `js/views/records.js` |
+| Detalhe | Informações do apontamento, gráficos do turno e histórico de alterações | `js/views/detail.js` |
+| Enviar relatório | Formulário de novo apontamento ou edição | `js/views/form.js` |
+| Estoque de tarugos | Edição do estoque (só aparece para Tarugo) | `js/views/stock.js` |
+
+## Estrutura de pastas
 
 ```
-relatorio-turno-fundicao/
-├─ index.html            Estrutura da página e ordem de carregamento
-├─ css/
-│  ├─ tokens.css         Cores e fontes (tema claro e escuro)
-│  ├─ base.css           Reset, controles, menu lateral, cabeçalho
-│  ├─ components.css     Cartões, botões, tabelas, chips, campos
-│  ├─ views.css          Estilos de cada página
-│  ├─ auth.css           Tela de login e área do usuário
-│  └─ responsive.css     Telas estreitas
-├─ js/
-│  ├─ config.js          Turnos, processos e máquinas
-│  ├─ utils.js           Datas, formatação, escape de HTML
-│  ├─ schema.js          Campos do formulário por processo
-│  ├─ domain.js          Cálculo de cargas, produção e ritmo
-│  ├─ data.js            Dados de exemplo (trocar pelo Supabase)
-│  ├─ state.js           Estado, filtros e permissões
-│  ├─ auth.js            Login, cadastro e sessão (contas de demonstração)
-│  ├─ ui.js              Aviso, navegação, chip de ritmo, barra de gráfico
-│  ├─ router.js          Filtros, desenho da página, troca de visão
-│  ├─ views/
-│  │  ├─ home.js         Painel do dia
-│  │  ├─ records.js      Registros (tabela e busca)
-│  │  ├─ detail.js       Detalhe com painel de gráficos
-│  │  ├─ form.js         Formulário de envio e edição
-│  │  ├─ report.js       Relatório do dia (modelo do PDF)
-│  │  └─ stock.js        Estoque de tarugos
-│  └─ main.js            Eventos e inicialização
-└─ docs/
-   ├─ ficha-do-projeto.md
-   └─ modelo-relatorio-fundicao.pdf
+index.html            Estrutura da página e ordem de carregamento
+css/
+├─ tokens.css         Cores e fonte (tema claro e escuro)
+├─ base.css           Reset, campos, menu lateral, cabeçalho
+├─ components.css     Cartões, botões, tabelas, chips, indicadores
+├─ views.css          Estilos de cada tela
+├─ auth.css           Login, cena animada e área do usuário
+└─ responsive.css     Tablet e celular
+js/
+├─ config.js          Turnos, processos e máquinas
+├─ utils.js           Datas, números e proteção de HTML
+├─ schema.js          Campos do formulário por processo
+├─ domain.js          Cálculo de planejado, realizado e ritmo
+├─ data.js            Dados de exemplo (trocar pelo Supabase)
+├─ state.js           Estado, filtros e permissões
+├─ ui.js              Aviso, navegação, chip de ritmo, barra de gráfico
+├─ router.js          Barra de filtros e troca de telas
+├─ views/             Uma função por tela (veja a tabela acima)
+├─ auth.js            Login, cadastro e sessão
+└─ main.js            Eventos (cliques, filtros, teclado) e início
+docs/
+├─ ficha-do-projeto.md
+└─ modelo-relatorio-fundicao.pdf
 ```
 
-Os scripts são carregados em sequência no `index.html`, sem módulos ES, para funcionar ao abrir o arquivo direto do disco. A ordem importa: configuração, utilitários, regras, dados, estado, interface, visões e, por fim, `main.js`.
+Os scripts são carregados em sequência no `index.html`, sem módulos ES, para funcionar ao abrir o arquivo direto do disco. **A ordem importa**: o que vem depois usa o que vem antes (configuração, utilitários, campos, cálculos, dados, estado, interface, roteador, telas, login e `main.js`).
+
+## Como o código funciona (visão geral)
+
+1. `main.js` termina abrindo o login (`authView('login')`).
+2. Ao entrar (`enter()` em `auth.js`), a sessão é guardada em `SESSION` e o Painel do dia abre com `go('list')`.
+3. `go(tela)` (em `ui.js`) muda a variável `pg` (tela atual, em `state.js`) e chama `draw()` (em `router.js`).
+4. `draw()` atualiza títulos e a barra de filtros e chama `view()`, que executa a função da tela atual (`vHome`, `vReg`, `vIns`, `vDet`, `vForm` ou `vEst`).
+5. Cada função de tela monta um texto HTML e o coloca em `<div id="view">`.
+6. Os botões usam `data-act="..."`. Um único ouvinte de clique em `main.js` lê o `data-act` e executa a ação (abrir detalhe, salvar, voltar, escolher o dia do relatório etc.).
+7. Os filtros da barra superior ficam em `flt` (`state.js`). Mudou um filtro, a tela é redesenhada.
+
+### Palavras que aparecem muito no código
+
+| Nome | Significado |
+|---|---|
+| `recs` | Lista de todos os apontamentos (em `data.js`) |
+| `r` | Um apontamento (registro) |
+| `flt` | Filtros ativos: `d` data, `p` processo, `m` máquina, `s` turno, `q` busca, `r` dia do relatório |
+| `scope()` | Máquinas que passam pelos filtros de processo e máquina |
+| `SH` | Os três turnos |
+| `T`, `LI`, `V` | Tarugo, Lingote e Vergalhão |
+| `plan(r)` / `bruta(r)` / `rit(r)` | Planejado, realizado e ritmo (%) de um apontamento |
+| `repDay()` | Dia mostrado no Relatório do dia |
+| `esc(texto)` | Protege texto digitado antes de colocá-lo em HTML |
+
+### Como é um apontamento
+
+Cada registro em `recs` é um objeto com estas chaves principais:
+
+| Chave | Conteúdo |
+|---|---|
+| `id`, `date`, `shift`, `mach`, `proc` | Número, data (AAAA-MM-DD), turno, máquina e processo |
+| `op`, `email`, `created` | Operador, e-mail e momento do envio |
+| `cp`, `pp` | Carga planejada (Tarugo) e produção planejada (Lingote e Vergalhão) |
+| `c1c`, `c1l`, `c1t` … `c3t` | Cargas 1 a 3: corrida, liga e tarugos liberados |
+| `l1010`, `l1020`, `l1520`, `lc` | Ligas do Lingote e concessões (t) |
+| `vb` | Produção realizada do Vergalhão (t) |
+| `f0s`, `f0q`, `f0o`, `f1s`… | Limpeza dos fornos 20.1 e 36.5: situação, quantidade e observação |
+| `fu`, `fuo`, `em`, `emo` | Fusão e empilhadeira: situação e observação |
+| `sp`, `sb` | Sucata planejada e bruta (t) |
+| `ocpv` | Ocorrências do turno |
+| `hist` | Histórico de alterações: quem, quando e o que mudou |
+
+## Como fazer mudanças comuns
+
+| Quero… | Onde mexer |
+|---|---|
+| Incluir uma máquina | `MACH` em `js/config.js` |
+| Incluir um campo no formulário | Lista `F` em `js/schema.js` (e, se aparecer no detalhe ou no relatório, `detail.js` e `report.js`) |
+| Mudar a regra de ritmo ou de realizado | `js/domain.js` |
+| Mudar cores | `css/tokens.css` |
+| Mudar quem pode editar | `canEdit` e `canNew` em `js/state.js` |
+| Mudar a janela de 24 horas de edição | `WIN` em `js/config.js` |
+| Mudar o texto de um aviso | Procure o texto no arquivo da tela correspondente |
+| Ajustar o celular | `css/responsive.css` |
 
 ## Acesso (protótipo)
 

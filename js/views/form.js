@@ -1,24 +1,174 @@
-/* Formulário de envio e edição, resumo ao vivo e gravação. */
-function vForm(){const r=edit?recs.find(x=>x.id==edit):null,m0=r?r.mach:(pre&&pre.mach)||flt.m||'',p0=m0?MS.find(x=>x.m==m0).p:(flt.p||''),v=r||{date:pre?pre.date:iso(day(0)),shift:pre?pre.shift:'',f0s:'Sim',f1s:'Sim',fu:'Conforme',em:'Conforme'},dis=r?'disabled':'';
- const nm=r?r.op:role()=='mestre'?'Usuário mestre':ME,lab=l=>l.replace(' *',' <span class="req">*</span>'),em=r&&r.email||(USERS.find(u=>u.nome==nm)||SESSION||{}).email||'';
- const fields=F.map(([k,l,t,p])=>`<div class="fg ${t=='h'||t=='textarea'?'wide':''}" data-p="${p}">`+(t=='h'?`<h3>${l}</h3>`:`<label class="fl">${lab(l)}`+(t=='calc'?`<input id="f_${k}" disabled placeholder="Calculado automaticamente">`:t=='sel'||t=='sel2'?`<select id="f_${k}">${(t=='sel'?['','Sim','Não']:['','Conforme','Irregular']).map(o=>`<option ${o==(v[k]||'')?'selected':''}>${o}</option>`).join('')}</select>`:t=='textarea'?`<textarea id="f_${k}" rows="4">${esc(v[k])}</textarea>`:`<input id="f_${k}" type="${t}" ${t=='number'?'step="any" min="0"':''} value="${esc(v[k])}">`)+`</label>`)+`</div>`).join('');
- $('view').innerHTML=`<div class="split frm"><div class="card"><h3 class="stt">Identificação</h3><div class="grid2"><label class="fl">Operador<input value="${esc(nm)}" disabled></label><label class="fl">E-mail<input type="email" value="${esc(em)}" disabled></label><label class="fl">Data <span class="req">*</span><input type="date" id="f_date" value="${v.date}" ${dis}></label><label class="fl">Turno <span class="req">*</span><select id="f_shift" ${dis}>${opt(SH,v.shift,'Selecione').replace('value=""','value="" disabled')}</select></label><label class="fl">Processo <span class="req">*</span><select id="f_proc" ${dis}><option value="" disabled ${p0?'':'selected'}>Selecione o processo</option>${Object.keys(MACH).map(x=>`<option ${x==p0?'selected':''}>${x}</option>`).join('')}</select></label><label class="fl">Máquina <span class="req">*</span><select id="f_mach" ${r||!p0?'disabled':''}><option value="" disabled ${m0?'':'selected'}>Selecione a máquina</option>${(MACH[p0]||[]).map(x=>`<option ${x==m0?'selected':''}>${x}</option>`).join('')}</select></label><p id="hint" class="note wide">Selecione o processo e a máquina para ver os campos do apontamento.</p>${fields}</div></div>
- <aside class="card sum"><div class="ch">Resumo do apontamento</div><dl id="sm" data-op="${esc(nm)}"></dl><h3>Ritmo previsto</h3><div id="lv"></div><h3>Pendências</h3><ul class="ck" id="ck"></ul><div class="acts"><button class="sec" data-act="back">Voltar</button><button class="pri" data-act="save">${r?'Salvar alterações':'Enviar relatório'}</button></div></aside></div>`;live()}
-function live(){const pr=$('f_proc');if(!pr)return;const p=pr.value,m=$('f_mach').value,sh=$('f_shift').value,dt=$('f_date').value,val=k=>$('f_'+k).value.trim();
- document.querySelectorAll('#view .fg').forEach(e=>{const a=e.dataset.p;e.hidden=!p||!(!a||a.split(',').includes(p))});$('hint').hidden=!!p;
- const t={proc:p};FF.forEach(([k])=>t[k]=$('f_'+k).value);
- if($('f_rlT'))$('f_rlT').value=String(cb(t));if($('f_rlL'))$('f_rlL').value=n1(pb(t),1);
- const x=p?rit(t):null,n=p==T?0:1,u=p==T?'cargas':'t';
- $('sm').innerHTML=[['Processo',p],['Máquina',m],['Turno',sh],['Data',dt?fmt(dt)+'/'+dt.slice(0,4):''],['Operador',$('sm').dataset.op]].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)||'–'}</dd>`).join('');
- $('lv').innerHTML=x==null?'<p class="note">Informe o planejado e o realizado para calcular o ritmo.</p>':`<div class="big ${x>=100?'g':'r'}">${n1(x)}%</div>`+bar('Ritmo',x,140,x>=100?'gd':'rd','',100/140*100)+`<p class="note">${n1(bruta(t),n)} de ${n1(plan(t),n)} ${u}. ${x>=100?'Igual ou acima de 100%: executou mais que o planejado.':'Abaixo de 100%: executou abaixo do planejado.'}</p>`;
- const obsOk=!(p!=V&&[0,1].some(i=>val('f'+i+'s')=='Não'&&!val('f'+i+'o')))&&!['fu','em'].some(k=>val(k)=='Irregular'&&!val(k+'o'));
- $('ck').innerHTML=[['Processo e máquina',!!(p&&m)],['Data e turno',!!(dt&&sh)],[p==T?'Carga planejada':'Produção planejada',plan(t)>0],['Observações obrigatórias',obsOk]].map(([a,ok])=>`<li class="${ok?'ok':''}">${ok?'✓':'○'} ${a}</li>`).join('')}
-function save(){const val=k=>$('f_'+k).value.trim(),by=role()=='mestre'?'Usuário mestre':ME,r=edit?recs.find(x=>x.id==edit):null,mach=r?r.mach:val('mach'),proc=(MS.find(x=>x.m==mach)||{}).p,date=r?r.date:val('date'),shift=r?r.shift:val('shift');
- if(!proc)return toast('Selecione o processo e a máquina.');if(!date)return toast('Informe a data do turno.');if(!shift)return toast('Selecione o turno.');
- if(!(+val(proc==T?'cp':'pp')>0))return toast(proc==T?'Informe a carga planejada.':'Informe a produção planejada.');
- if(proc!=V&&[0,1].some(i=>val('f'+i+'s')=='Não'&&!val('f'+i+'o')))return toast('Informe a observação da limpeza não realizada.');
- if(['fu','em'].some(k=>val(k)=='Irregular'&&!val(k+'o')))return toast('Informe a observação do equipamento irregular.');
- if(!r){if(recs.some(x=>x.date==date&&x.shift==shift&&x.mach==mach))return toast('Já existe apontamento desta máquina neste turno.');
-  const n={id:id++,date,shift,mach,proc,op:by=='Usuário mestre'?by:ME,email:SESSION?SESSION.email:'',created:Date.now(),hist:[]};FF.forEach(([k])=>n[k]=val(k));recs.push(n);toast('Apontamento enviado.');return go('det',{sel:n.id})}
- const ch=[];FF.filter(f=>has(f,proc)).forEach(([k,l])=>{if(String(r[k]??'')!==val(k)){ch.push([l.replace(' *','').replace(' (obrigatória se não realizada)',''),r[k]||'vazio',val(k)||'vazio']);r[k]=val(k)}});
- if(!ch.length)return toast('Nenhuma alteração para salvar.');r.hist.push({by,at:Date.now(),ch});toast('Alterações salvas.');go('det',{sel:r.id})}
+/* ==========================================================================
+   views/form.js — Formulário de apontamento
+   vForm() desenha o formulário (novo ou edição), live() atualiza o resumo ao lado
+   enquanto o usuário digita e save() valida e grava o apontamento.
+   Os campos vêm de schema.js e só aparecem para os processos a que pertencem.
+   ========================================================================== */
+// Desenha o formulário. Novo apontamento: edit = null. Edição: edit = id do registro.
+function vForm() {
+  // r = registro em edição (ou null); m0/p0 = máquina e processo iniciais (vindos do registro,
+  // de um turno pendente clicado, ou do filtro); v = valores iniciais dos campos;
+  // dis = na edição, data/turno/processo/máquina ficam bloqueados.
+  const r = edit ? recs.find(x => x.id == edit) : null,
+    m0 = r ? r.mach : (pre && pre.mach) || flt.m || '',
+    p0 = m0 ? MS.find(x => x.m == m0).p : flt.p || '',
+    v = r || {
+      date: pre ? pre.date : iso(day(0)),
+      shift: pre ? pre.shift : '',
+      f0s: 'Sim',
+      f1s: 'Sim',
+      fu: 'Conforme',
+      em: 'Conforme'
+    },
+    dis = r ? 'disabled' : '';
+  // nm = nome do operador mostrado; lab = marca o asterisco de obrigatório; em = e-mail do operador.
+  const nm = r ? r.op : role() == 'mestre' ? 'Usuário mestre' : ME,
+    lab = l => l.replace(' *', ' <span class="req">*</span>'),
+    em = (r && r.email) || (USERS.find(u => u.nome == nm) || SESSION || {}).email || '';
+  // Monta todos os campos de F (schema.js). Cada bloco tem data-p com os processos em que aparece;
+  // live() esconde os que não valem para o processo escolhido.
+  // Tipos: h = título, calc = calculado, sel/sel2 = lista (Sim/Não ou Conforme/Irregular),
+  // textarea = texto longo, demais = <input>.
+  const fields = F.map(
+    ([k, l, t, p]) =>
+      `<div class="fg ${t == 'h' || t == 'textarea' ? 'wide' : ''}" data-p="${p}">` +
+      (t == 'h'
+        ? `<h3>${l}</h3>`
+        : `<label class="fl">${lab(l)}` +
+          (t == 'calc'
+            ? `<input id="f_${k}" disabled placeholder="Calculado automaticamente">`
+            : t == 'sel' || t == 'sel2'
+              ? `<select id="f_${k}">${(t == 'sel' ? ['', 'Sim', 'Não'] : ['', 'Conforme', 'Irregular']).map(o => `<option ${o == (v[k] || '') ? 'selected' : ''}>${o}</option>`).join('')}</select>`
+              : t == 'textarea'
+                ? `<textarea id="f_${k}" rows="4">${esc(v[k])}</textarea>`
+                : `<input id="f_${k}" type="${t}" ${t == 'number' ? 'step="any" min="0"' : ''} value="${esc(v[k])}">`) +
+          `</label>`) +
+      `</div>`
+  ).join('');
+  // Tela: à esquerda o cartão "Identificação" (operador, e-mail, data, turno, processo, máquina) + campos;
+  // à direita o resumo (processo, ritmo previsto, pendências e botões).
+  $('view').innerHTML =
+    `<div class="split frm"><div class="card"><h3 class="stt">Identificação</h3><div class="grid2"><label class="fl">Operador<input value="${esc(nm)}" disabled></label><label class="fl">E-mail<input type="email" value="${esc(em)}" disabled></label><label class="fl">Data <span class="req">*</span><input type="date" id="f_date" value="${v.date}" ${dis}></label><label class="fl">Turno <span class="req">*</span><select id="f_shift" ${dis}>${opt(SH, v.shift, 'Selecione').replace('value=""', 'value="" disabled')}</select></label><label class="fl">Processo <span class="req">*</span><select id="f_proc" ${dis}><option value="" disabled ${p0 ? '' : 'selected'}>Selecione o processo</option>${Object.keys(
+      MACH
+    )
+      .map(x => `<option ${x == p0 ? 'selected' : ''}>${x}</option>`)
+      .join(
+        ''
+      )}</select></label><label class="fl">Máquina <span class="req">*</span><select id="f_mach" ${r || !p0 ? 'disabled' : ''}><option value="" disabled ${m0 ? '' : 'selected'}>Selecione a máquina</option>${(MACH[p0] || []).map(x => `<option ${x == m0 ? 'selected' : ''}>${x}</option>`).join('')}</select></label><p id="hint" class="note wide">Selecione o processo e a máquina para ver os campos do apontamento.</p>${fields}</div></div>
+ <aside class="card sum"><div class="ch">Resumo do apontamento</div><dl id="sm" data-op="${esc(nm)}"></dl><h3>Ritmo previsto</h3><div id="lv"></div><h3>Pendências</h3><ul class="ck" id="ck"></ul><div class="acts"><button class="sec" data-act="back">Voltar</button><button class="pri" data-act="save">${r ? 'Salvar alterações' : 'Enviar relatório'}</button></div></aside></div>`;
+  live();
+}
+function live() {
+  live();
+}
+function live() {
+  const pr = $('f_proc');
+  if (!pr) return;
+  // p = processo; m = máquina; sh = turno; dt = data; val(k) = valor digitado do campo k.
+  const p = pr.value,
+    m = $('f_mach').value,
+    sh = $('f_shift').value,
+    dt = $('f_date').value,
+    val = k => $('f_' + k).value.trim();
+  // Mostra só os campos do processo escolhido.
+  document.querySelectorAll('#view .fg').forEach(e => {
+    const a = e.dataset.p;
+    e.hidden = !p || !(!a || a.split(',').includes(p));
+  });
+  $('hint').hidden = !!p;
+  // t = registro "de teste" com o que foi digitado, usado para calcular realizado e ritmo.
+  const t = {proc: p};
+  FF.forEach(([k]) => (t[k] = $('f_' + k).value));
+  // Campos calculados: Realizado (Tarugo = nº de cargas; Lingote = soma das ligas).
+  if ($('f_rlT')) $('f_rlT').value = String(cb(t));
+  if ($('f_rlL')) $('f_rlL').value = n1(pb(t), 1);
+  const x = p ? rit(t) : null,
+    n = p == T ? 0 : 1,
+    u = p == T ? 'cargas' : 't';
+  // Resumo: processo, máquina, turno, data e operador.
+  $('sm').innerHTML = [
+    ['Processo', p],
+    ['Máquina', m],
+    ['Turno', sh],
+    ['Data', dt ? fmt(dt) + '/' + dt.slice(0, 4) : ''],
+    ['Operador', $('sm').dataset.op]
+  ]
+    .map(([a, b]) => `<dt>${a}</dt><dd>${esc(b) || '–'}</dd>`)
+    .join('');
+  // Ritmo previsto: percentual grande, barra e explicação.
+  $('lv').innerHTML =
+    x == null
+      ? '<p class="note">Informe o planejado e o realizado para calcular o ritmo.</p>'
+      : `<div class="big ${x >= 100 ? 'g' : 'r'}">${n1(x)}%</div>` +
+        bar('Ritmo', x, 140, x >= 100 ? 'gd' : 'rd', '', (100 / 140) * 100) +
+        `<p class="note">${n1(bruta(t), n)} de ${n1(plan(t), n)} ${u}. ${x >= 100 ? 'Igual ou acima de 100%: executou mais que o planejado.' : 'Abaixo de 100%: executou abaixo do planejado.'}</p>`;
+  // obsOk = observações obrigatórias preenchidas (forno não limpo ou equipamento irregular exigem observação).
+  const obsOk =
+    !(p != V && [0, 1].some(i => val('f' + i + 's') == 'Não' && !val('f' + i + 'o'))) &&
+    !['fu', 'em'].some(k => val(k) == 'Irregular' && !val(k + 'o'));
+  // Lista de pendências (✓ = ok, ○ = falta).
+  $('ck').innerHTML = [
+    ['Processo e máquina', !!(p && m)],
+    ['Data e turno', !!(dt && sh)],
+    [p == T ? 'Carga planejada' : 'Produção planejada', plan(t) > 0],
+    ['Observações obrigatórias', obsOk]
+  ]
+    .map(([a, ok]) => `<li class="${ok ? 'ok' : ''}">${ok ? '✓' : '○'} ${a}</li>`)
+    .join('');
+}
+// Valida e grava. Novo: cria o registro. Edição: guarda só o que mudou no histórico de alterações.
+function save() {
+  const val = k => $('f_' + k).value.trim(),
+    by = role() == 'mestre' ? 'Usuário mestre' : ME,
+    r = edit ? recs.find(x => x.id == edit) : null,
+    mach = r ? r.mach : val('mach'),
+    proc = (MS.find(x => x.m == mach) || {}).p,
+    date = r ? r.date : val('date'),
+    shift = r ? r.shift : val('shift');
+  // Validações (cada uma mostra um aviso e interrompe).
+  if (!proc) return toast('Selecione o processo e a máquina.');
+  if (!date) return toast('Informe a data do turno.');
+  if (!shift) return toast('Selecione o turno.');
+  if (!(+val(proc == T ? 'cp' : 'pp') > 0))
+    return toast(proc == T ? 'Informe a carga planejada.' : 'Informe a produção planejada.');
+  if (proc != V && [0, 1].some(i => val('f' + i + 's') == 'Não' && !val('f' + i + 'o')))
+    return toast('Informe a observação da limpeza não realizada.');
+  if (['fu', 'em'].some(k => val(k) == 'Irregular' && !val(k + 'o')))
+    return toast('Informe a observação do equipamento irregular.');
+  // Novo apontamento: não pode repetir máquina/turno/dia; cria o registro com os campos digitados.
+  if (!r) {
+    if (recs.some(x => x.date == date && x.shift == shift && x.mach == mach))
+      return toast('Já existe apontamento desta máquina neste turno.');
+    const n = {
+      id: id++,
+      date,
+      shift,
+      mach,
+      proc,
+      op: by == 'Usuário mestre' ? by : ME,
+      email: SESSION ? SESSION.email : '',
+      created: Date.now(),
+      hist: []
+    };
+    FF.forEach(([k]) => (n[k] = val(k)));
+    recs.push(n);
+    toast('Apontamento enviado.');
+    return go('det', {sel: n.id});
+  }
+  // Edição: compara campo a campo com o valor antigo; cada diferença vira [rótulo, antes, depois].
+  const ch = [];
+  FF.filter(f => has(f, proc)).forEach(([k, l]) => {
+    if (String(r[k] ?? '') !== val(k)) {
+      ch.push([
+        l.replace(' *', '').replace(' (obrigatória se não realizada)', ''),
+        r[k] || 'vazio',
+        val(k) || 'vazio'
+      ]);
+      r[k] = val(k);
+    }
+  });
+  if (!ch.length) return toast('Nenhuma alteração para salvar.');
+  r.hist.push({by, at: Date.now(), ch});
+  toast('Alterações salvas.');
+  go('det', {sel: r.id});
+}

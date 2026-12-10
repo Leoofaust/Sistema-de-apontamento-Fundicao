@@ -1,10 +1,19 @@
 <!doctype html>
+<!--
+  index.html — Estrutura única da aplicação (uma página só).
+  Ordem do arquivo: 1) cabeçalho com fontes e estilos, 2) tela de login,
+  3) menu lateral, 4) área principal (cabeçalho, filtros e conteúdo das telas),
+  5) aviso rápido, 6) scripts. As telas internas são desenhadas por JavaScript
+  dentro de <div id="view">. O guia completo está no README.md.
+-->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Relatório de turno</title>
+<!-- Fontes: IBM Plex Sans (texto) e Press Start 2P (título do login). -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Press+Start+2P&display=swap">
+<!-- Estilos, na ordem: cores, base, componentes, telas, login e responsivo (o último vence). -->
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/components.css">
@@ -13,7 +22,9 @@
 <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
+<!-- ===== TELA DE LOGIN: cena animada à esquerda, formulários (entrar, criar conta, recuperar senha) à direita ===== -->
 <div class="auth" id="auth">
+ <!-- Lado esquerdo: cena da panela vazando metal nas lingoteiras (animada por CSS) -->
  <aside class="aside">
   <div class="scene">
    <svg viewBox="0 0 48 40" shape-rendering="crispEdges" role="img" aria-label="Panela vazando metal fundido nas lingoteiras">
@@ -37,6 +48,7 @@
   <h2>Fundição</h2>
   <p>Relatório de turno: registre cada máquina e acompanhe o ritmo da produção em um só lugar.</p>
  </aside>
+ <!-- Lado direito: formulários. Só um aparece por vez (auth.js, função authView) -->
  <div class="panel">
   <div class="box">
    <form id="f-login">
@@ -69,6 +81,7 @@
   </div>
  </div>
 </div>
+<!-- ===== MENU LATERAL (no celular vira barra embaixo). Cada botão tem data-act="nav" e data-p com a tela ===== -->
 <nav class="rail" id="rail" hidden aria-label="Navegação">
  <div class="brand"><div class="mk" aria-hidden="true">F</div><div><b>Fundição</b><span>Relatório de turno</span></div></div>
  <div class="nv">
@@ -77,13 +90,17 @@
   <button id="sendbtn" data-act="nav" data-p="form"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 11l7 3 3 7zM10 14L21 3"/></svg><span>Enviar relatório</span></button>
  </div>
 </nav>
+<!-- ===== ÁREA PRINCIPAL: cabeçalho, barra de filtros (#bar) e conteúdo da tela (#view) ===== -->
 <main id="app" hidden>
  <div class="top"><div><div class="crumb" id="tabt"></div><h1 id="h1"></h1></div><div class="tools"><span class="pill">Protótipo com dados de exemplo</span><div class="usr"><div class="who2"><b id="uname"></b><span id="urole"></span></div><button class="sec" id="logout" type="button">Sair</button></div></div></div>
  <div id="bar"></div>
  <div id="view"></div>
 </main>
+<!-- Aviso rápido (ui.js, função toast) -->
 <div class="toast" id="toast" role="status" hidden></div>
 
+<!-- Scripts na ordem de dependência: constantes, utilitários, campos, cálculos, dados, estado,
+     interface, roteador, telas, login e inicialização. Todos compartilham o escopo global. -->
 <script src="js/config.js"></script>
 <script src="js/utils.js"></script>
 <script src="js/schema.js"></script>
