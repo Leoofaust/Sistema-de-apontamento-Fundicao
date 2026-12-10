@@ -1,0 +1,8 @@
+Relatório de turno - Fundição (protótipo)
+
+Como abrir: dê dois cliques em index.html (abre no navegador, sem instalar nada).
+Os dados são de exemplo e ficam só na memória da página: ao recarregar, voltam ao padrão.
+A fonte IBM Plex Sans é carregada da internet; sem conexão o navegador usa a fonte padrão.
+
+Conteúdo: um único arquivo (index.html) com HTML, CSS e JavaScript.
+Próxima etapa prevista: Supabase (login e banco PostgreSQL) e Power BI.
