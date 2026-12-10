@@ -6,6 +6,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(
  else if(t.act=='back')edit?go('det',{sel:edit}):go('list');
  else if(t.act=='edit')go('form',{edit:+t.id});
  else if(t.act=='save')save();
+ else if(t.act=='ins')go('ins');
  else if(t.act=='rd'){flt.r=t.d;view()}
  else if(t.act=='est'){if(!canNew())return toast('Seu perfil é somente de consulta.');go('est')}
  else if(t.act=='savest')saveEst();
