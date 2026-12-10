@@ -2,7 +2,7 @@
 function vHome(){const we=flt.d||iso(day(0)),dts=[2,1,0].map(n=>addDays(we,-n)),rdt=repDay(),sq=flt.q;flt.q='';const R=rows(dts);flt.q=sq;
  const done=R.filter(x=>x.r),pend=R.filter(x=>!x.r),alt=done.filter(x=>x.r.hist.length),rs=done.map(x=>rit(x.r)).filter(v=>v!=null),avg=rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:null,ms=scope();
  let g='<div class="gr"><div></div>'+dts.map(ds=>{return `<button class="gh ${ds==rdt?'on':''}" data-act="rd" data-d="${ds}">${fmt(ds)}</button>`}).join('');
- SH.forEach((s,i)=>{g+=`<div class="gl">${s}</div>`;dts.forEach(ds=>{const fut=endOf(ds,i)>new Date(),L=ms.map(x=>({x,r:recs.find(y=>y.date==ds&&y.shift==s&&y.mach==x.m)})),got=L.filter(c=>c.r),miss=L.filter(c=>!c.r),al=got.some(c=>c.r.hist.length);
+ SH.forEach((s,i)=>{if(flt.s&&flt.s!=s)return;g+=`<div class="gl">${s}</div>`;dts.forEach(ds=>{const fut=endOf(ds,i)>new Date(),L=ms.map(x=>({x,r:recs.find(y=>y.date==ds&&y.shift==s&&y.mach==x.m)})),got=L.filter(c=>c.r),miss=L.filter(c=>!c.r),al=got.some(c=>c.r.hist.length);
   g+=!got.length?(fut?'<div class="cell fut">–</div>':`<button class="cell pend" data-act="new" data-k="${ds}|${s}|${miss[0].x.m}">Pendente</button>`):miss.length&&!fut?`<button class="cell pend" data-act="new" data-k="${ds}|${s}|${miss[0].x.m}">${got.length}/${L.length}</button>`:`<button class="cell ${al?'alt':'ok'}" data-act="open" data-id="${got[0].r.id}">${al?'Alterado':'Realizado'}</button>`})});
  $('view').innerHTML=`<div class="card doc"><b>Formulário de gestão da qualidade</b> · FGQ-CBA-AL-FUN-0013 · Revisão 1 – 01/10/2026 · Fundição Geral · Vigente</div>
  <div class="acts" style="margin:0 0 14px"><button class="pri" data-act="ins">Insights</button></div>
