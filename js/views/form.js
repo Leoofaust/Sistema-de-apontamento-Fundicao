@@ -22,7 +22,7 @@ function vForm() {
     },
     dis = r ? 'disabled' : '';
   // nm = nome do operador mostrado; lab = marca o asterisco de obrigatório; em = e-mail do operador.
-  const nm = r ? r.op : role() == 'mestre' ? 'Usuário mestre' : ME,
+  const nm = r ? r.op : role() == 'mestre' && !SB ? 'Usuário mestre' : ME,
     lab = l => l.replace(' *', ' <span class="req">*</span>'),
     em = (r && r.email) || (USERS.find(u => u.nome == nm) || SESSION || {}).email || '';
   // Monta todos os campos de F (schema.js). Cada bloco tem data-p com os processos em que aparece;
@@ -117,9 +117,9 @@ function live() {
     .join('');
 }
 // Valida e grava. Novo: cria o registro. Edição: guarda só o que mudou no histórico de alterações.
-function save() {
+async function save() {
   const val = k => $('f_' + k).value.trim(),
-    by = role() == 'mestre' ? 'Usuário mestre' : ME,
+    by = role() == 'mestre' && !SB ? 'Usuário mestre' : ME,
     r = edit ? recs.find(x => x.id == edit) : null,
     mach = r ? r.mach : val('mach'),
     proc = (MS.find(x => x.m == mach) || {}).p,
@@ -135,6 +135,8 @@ function save() {
     return toast('Informe a observação da limpeza não realizada.');
   if (['fu', 'em'].some(k => val(k) == 'Irregular' && !val(k + 'o')))
     return toast('Informe a observação do equipamento irregular.');
+  // Com Supabase: grava no banco (o banco confere permissões e registra o histórico).
+  if (SB) return saveDb(r, date, shift, mach, proc, val);
   // Novo apontamento: não pode repetir máquina/turno/dia; cria o registro com os campos digitados.
   if (!r) {
     if (recs.some(x => x.date == date && x.shift == shift && x.mach == mach))
@@ -171,4 +173,33 @@ function save() {
   r.hist.push({by, at: Date.now(), ch});
   toast('Alterações salvas.');
   go('det', {sel: r.id});
+}
+// Grava no Supabase. Novo: insere. Edição: envia só os campos alterados (o banco gera o histórico).
+async function saveDb(r, date, shift, mach, proc, val) {
+  const btn = document.querySelector('[data-act="save"]');
+  if (btn) btn.disabled = true;
+  try {
+    if (!r) {
+      if (recs.some(x => x.date == date && x.shift == shift && x.mach == mach))
+        return toast('Já existe apontamento desta máquina neste turno.');
+      const n = await dbInsert(date, shift, mach, proc, val);
+      toast('Apontamento enviado.');
+      return go('det', {sel: n.id});
+    }
+    // Campos que mudaram (números são comparados como números: 80 e 80,0 são iguais).
+    const novo = toDb(val, proc),
+      patch = {};
+    Object.keys(novo).forEach(k => {
+      const a = r[k] === '' ? null : DB_NUM.includes(k) ? Number(r[k]) : r[k];
+      if (a !== novo[k]) patch[k] = novo[k];
+    });
+    if (!Object.keys(patch).length) return toast('Nenhuma alteração para salvar.');
+    await dbUpdate(r, patch);
+    toast('Alterações salvas.');
+    go('det', {sel: r.id});
+  } catch (e) {
+    toast(dbErro(e));
+  } finally {
+    if (btn) btn.disabled = false;
+  }
 }

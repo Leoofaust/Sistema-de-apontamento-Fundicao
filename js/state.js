@@ -10,7 +10,10 @@ let SESSION = null;
 const role = () => (SESSION ? SESSION.role : 'op');
 
 // Quem pode editar um apontamento: o mestre sempre; o operador só os próprios, em até 24h.
-const canEdit = r => role() == 'mestre' || (role() == 'op' && r.op == ME && Date.now() - r.created < WIN);
+const canEdit = r => role() == 'mestre' || (role() == 'op' && isMine(r) && Date.now() - r.created < WIN);
+
+// O apontamento é do usuário logado? Com Supabase compara o id da conta; na demonstração, o nome.
+const isMine = r => (r.opId && SESSION && SESSION.id ? r.opId == SESSION.id : r.op == ME);
 
 // Quem pode criar apontamento: todos, menos o gestor.
 const canNew = () => role() != 'gestor';

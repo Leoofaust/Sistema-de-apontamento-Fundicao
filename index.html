@@ -63,8 +63,8 @@
     <h1>Criar conta</h1>
     <label for="sn">Nome completo</label><input id="sn" autocomplete="name" required>
     <label for="se">E-mail</label><input id="se" type="email" autocomplete="email" required>
-    <label for="sp">Senha (mínimo 6 caracteres)</label><input id="sp" type="password" minlength="6" autocomplete="new-password" required>
-    <label for="sp2">Repita a senha</label><input id="sp2" type="password" minlength="6" autocomplete="new-password" required>
+    <label for="sp">Senha (mínimo 8 caracteres)</label><input id="sp" type="password" minlength="8" autocomplete="new-password" required>
+    <label for="sp2">Repita a senha</label><input id="sp2" type="password" minlength="8" autocomplete="new-password" required>
     <button class="pri full">Criar conta</button>
     <p>Já tem conta? <button type="button" class="lnk" data-v="login">Entrar</button></p>
    </form>
@@ -74,9 +74,15 @@
     <button class="pri full">Enviar link</button>
     <p><button type="button" class="lnk" data-v="login">Voltar para entrar</button></p>
    </form>
+   <form id="f-newpw" hidden>
+    <h1>Nova senha</h1>
+    <label for="np">Nova senha (mínimo 8 caracteres)</label><input id="np" type="password" minlength="8" autocomplete="new-password" required>
+    <label for="np2">Repita a senha</label><input id="np2" type="password" minlength="8" autocomplete="new-password" required>
+    <button class="pri full">Salvar nova senha</button>
+   </form>
    <div id="amsg" class="amsg" role="alert"></div>
   </div>
-  <div class="demo">Protótipo: use uma conta de demonstração (senha demo123).
+  <div class="demo" id="demo">Protótipo: use uma conta de demonstração (senha demo123).
    <div class="row"><button type="button" class="sec" data-demo="carlos.mendes@demo.com">Operador</button><button type="button" class="sec" data-demo="marta.souza@demo.com">Usuário mestre</button><button type="button" class="sec" data-demo="rafael.lima@demo.com">Gestor</button></div>
   </div>
  </div>
@@ -92,7 +98,7 @@
 </nav>
 <!-- ===== ÁREA PRINCIPAL: cabeçalho, barra de filtros (#bar) e conteúdo da tela (#view) ===== -->
 <main id="app" hidden>
- <div class="top"><div><div class="crumb" id="tabt"></div><h1 id="h1"></h1></div><div class="tools"><span class="pill">Protótipo com dados de exemplo</span><div class="usr"><div class="who2"><b id="uname"></b><span id="urole"></span></div><button class="sec" id="logout" type="button">Sair</button></div></div></div>
+ <div class="top"><div><div class="crumb" id="tabt"></div><h1 id="h1"></h1></div><div class="tools"><span class="pill" id="demopill">Protótipo com dados de exemplo</span><div class="usr"><div class="who2"><b id="uname"></b><span id="urole"></span></div><button class="sec" id="logout" type="button">Sair</button></div></div></div>
  <div id="bar"></div>
  <div id="view"></div>
 </main>
@@ -101,12 +107,15 @@
 
 <!-- Scripts na ordem de dependência: constantes, utilitários, campos, cálculos, dados, estado,
      interface, roteador, telas, login e inicialização. Todos compartilham o escopo global. -->
+<script src="vendor/supabase.js"></script>
+<script src="js/supabase-config.js"></script>
 <script src="js/config.js"></script>
 <script src="js/utils.js"></script>
 <script src="js/schema.js"></script>
 <script src="js/domain.js"></script>
 <script src="js/data.js"></script>
 <script src="js/state.js"></script>
+<script src="js/db.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/router.js"></script>
 <script src="js/views/records.js"></script>

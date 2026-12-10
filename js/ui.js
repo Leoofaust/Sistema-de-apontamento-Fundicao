@@ -14,6 +14,8 @@ function toast(m) {
 
 // Troca de tela. Exemplo: go('det', {sel: 12}) abre o detalhe do apontamento 12.
 function go(p, o = {}) {
+  // Com Supabase: ao abrir telas de consulta, atualiza os dados em segundo plano (no máx. a cada 10 s).
+  if (SB && ['list', 'rep', 'ins'].includes(p)) dbRefresh().then(ok => ok && pg == p && view());
   pg = p;
   sel = o.sel ?? null;
   edit = o.edit ?? null;

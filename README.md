@@ -133,3 +133,14 @@ A tela de login usa contas de demonstração (senha `demo123`). Os botões abaix
 2. Definir com a liderança os pontos pendentes da ficha (prazo de edição, campos obrigatórios, aprovação, indicadores).
 3. Levantar os formulários de Vergalhão, Poço 5, Poço 6 e Lingoteira 2.
 4. Integrar com Power BI e migrar a interface para React e TypeScript.
+
+
+## Banco de dados (Supabase)
+
+O sistema usa o Supabase para login e dados (veja `docs/banco-de-dados.md`).
+
+- `js/supabase-config.js`: endereço do projeto e chave pública. Deixe `SUPABASE_URL` vazio para o modo demonstração.
+- `js/db.js`: leitura e gravação (converte entre banco e telas, carrega 90 dias, grava apontamentos e estoque).
+- `js/auth.js`: login, criar conta, recuperar senha e nova senha pelo Supabase Auth.
+- `vendor/supabase.js`: biblioteca oficial do Supabase (cópia local, o sistema funciona abrindo o `index.html`).
+- Nunca coloque senhas nem a chave `service_role` no código.

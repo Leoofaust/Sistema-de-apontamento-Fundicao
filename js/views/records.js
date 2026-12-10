@@ -36,7 +36,7 @@ function rows(dl) {
 function vReg() {
   // own = operador logado: só enxerga os próprios apontamentos.
   const own = role() == 'op',
-    R = rows().filter(x => !own || (x.r && x.r.op == ME)),
+    R = rows().filter(x => !own || (x.r && isMine(x.r))),
     done = R.filter(x => x.r),
     pend = R.filter(x => !x.r),
     alt = done.filter(x => x.r.hist.length),
