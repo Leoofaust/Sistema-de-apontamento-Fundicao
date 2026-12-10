@@ -33,4 +33,11 @@ i.p{background:var(--plan)}i.b{background:var(--accent)}i.gd{background:var(--ok
 :root{--hd:#113CEA}
 .ch.blue{background:var(--hd);color:#fff;margin:-20px -20px 14px;padding:12px 20px;border-radius:9px 9px 0 0;border-bottom:0}
 .hdc th{background:var(--hd);color:#fff;border-color:var(--hd)}
-.rep td,.rep th{text-align:center}.rep td:first-child,.rep th:first-child{text-align:left}.rep td:first-child{font-weight:500}.rep .s{font-weight:700}.rep table{min-width:420px}
+
+/* Relatório do dia (compacto) */
+.rp{padding:16px}.rp .ch.blue{margin:-16px -16px 12px;padding:11px 16px}
+.sumr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.sumr div{background:var(--sunk);border-radius:8px;padding:8px 10px;min-width:0}.sumr span{display:block;font-size:11.5px;color:var(--mut)}.sumr b{display:block;font:600 18px/1.3 var(--b)}
+.rt{width:100%;min-width:0;table-layout:fixed}.rt th,.rt td{padding:8px 8px;text-align:center}.rt th:first-child,.rt td:first-child{text-align:left;width:22%}.rt td{border-bottom:1px solid var(--line2)}.rt .note{font-size:11.5px;margin:0}
+.dt{border-top:1px solid var(--line2);margin-top:2px}.dt:first-of-type{margin-top:10px}.dt summary{display:flex;justify-content:space-between;gap:8px;padding:10px 0;cursor:pointer;font-size:13px}.dt summary span{color:var(--accent);font-weight:500}
+.kvs{padding:0 0 10px}.kv{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:13px;border-bottom:1px dashed var(--line2)}.kv span{color:var(--mut);flex:none}.kv b{font-weight:500;text-align:right;overflow-wrap:anywhere}
