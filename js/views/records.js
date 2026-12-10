@@ -1,5 +1,5 @@
 /* Página Registros: busca, filtros e tabela de apontamentos. */
-function rows(dl){const out=[],now=new Date(),ms=scope(),ds=dl||(flt.d?[flt.d]:[4,3,2,1,0].map(n=>iso(day(n))));
+function rows(dl){const out=[],now=new Date(),ms=scope(),ds=dl||(flt.d?[flt.d]:[2,1,0].map(n=>iso(day(n))));
  ds.slice().sort().reverse().forEach(d=>{for(let s=2;s>=0;s--){if(flt.s&&flt.s!=SH[s])continue;ms.forEach(x=>{const r=recs.find(y=>y.date==d&&y.shift==SH[s]&&y.mach==x.m);
   if(r){if(!flt.q||(r.op+' '+r.ocpv).toLowerCase().includes(flt.q.toLowerCase()))out.push({r,date:d,shift:SH[s],mach:x.m,op:r.op})}
   else if(!flt.q&&endOf(d,s)<=now)out.push({date:d,shift:SH[s],mach:x.m,op:''})})}});return out}
