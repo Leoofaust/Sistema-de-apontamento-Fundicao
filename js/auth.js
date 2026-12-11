@@ -14,7 +14,7 @@ const USERS = SB
       {email: 'rafael.lima@demo.com', senha: 'demo123', nome: 'Rafael Lima', role: 'gestor'}
     ];
 // Nome do perfil exibido no canto superior direito.
-const ROLE_NOME = {op: 'Operador', mestre: 'Usuário mestre', gestor: 'Gestor / Consulta'};
+const ROLE_NOME = {op: 'Operador', mestre: 'Usuário mestre', gestor: 'Gestor', analista: 'Analista'};
 // Mostra uma mensagem abaixo do formulário (ok = verde, senão vermelho).
 function authMsg(t, ok) {
   const e = $('amsg');
@@ -37,10 +37,12 @@ function enter(u) {
   $('urole').textContent = ROLE_NOME[u.role];
   Object.assign(flt, {d: '', r: '', p: '', m: '', s: '', q: ''});
   go('list');
+  if (u.role == 'mestre') memBadge();
 }
 // Sai do sistema e volta para a tela de login.
 function leave() {
   SESSION = null;
+  membros = [];
   if (SB) {
     recs = [];
     Object.keys(stock).forEach(k => delete stock[k]);

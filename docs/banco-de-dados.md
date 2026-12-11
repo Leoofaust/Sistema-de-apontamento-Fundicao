@@ -20,7 +20,8 @@ A proteção dos dados é feita pelo próprio banco (RLS, restrições e gatilho
 
 - **RLS ligado em todas as tabelas.** `anon` (sem login) não lê nem grava nada.
 - **Criar conta:** só e-mails de `dominios_permitidos` ou de `perfil_inicial`. Toda conta nova é `op`, exceto a de `perfil_inicial`.
-- **Operador:** cria apontamentos e edita só os próprios em até 24 h. **Mestre:** edita qualquer um e altera papéis em `perfis`. **Gestor:** só consulta.
+- **Operador:** cria apontamentos e edita só os próprios em até 24 h. **Mestre:** edita qualquer um e define o perfil de cada pessoa (aba **Membros**). **Gestor** e **Analista:** só consultam.
+- **Membros:** toda conta nova nasce Operador e aparece em "Novos" até o mestre confirmar o perfil (`perfis.revisado`). O mestre só consegue alterar `papel` e `revisado`, e o banco impede ficar sem nenhum usuário mestre.
 - **Ninguém apaga apontamentos** (não existe permissão de DELETE).
 - Operador, nome, e-mail e horário do apontamento vêm do login (gatilho): o app não consegue falsificar.
 - Data, turno, máquina, processo e operador de um apontamento não mudam depois de criados.
@@ -33,8 +34,7 @@ A proteção dos dados é feita pelo próprio banco (RLS, restrições e gatilho
 1. Abra o sistema, clique em **Criar conta** e use `leonardo.faustino@cba.com.br` com uma senha nova.
 2. Confirme o e-mail pelo link recebido e entre. O banco dá o papel **mestre** porque o e-mail está em `perfil_inicial`.
 
-Para promover outra pessoa: no Supabase, **Table Editor → perfis**, troque `papel` para `mestre` ou `gestor`
-(ou use SQL: `update public.perfis set papel='gestor' where email='fulano@cba.com.br';`).
+Para definir o perfil de outras pessoas, use a aba **Membros** do sistema (só aparece para o usuário mestre).
 Para liberar outro domínio: `insert into public.dominios_permitidos values ('outro.com.br');`.
 
 ## Ajustes no painel do Supabase (não dá para fazer pelo código)

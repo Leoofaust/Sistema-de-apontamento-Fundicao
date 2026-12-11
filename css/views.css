@@ -317,3 +317,59 @@ i.rd {
   height: 100%;
   align-content: end;
 }
+/* Membros: abas (.mtabs), contador (.bdg) e lista de pessoas (.mrow). */
+.mtabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.mtabs button {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 10px 14px;
+  font-weight: 600;
+  color: var(--mut);
+  cursor: pointer;
+}
+.mtabs button.on {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.bdg {
+  display: inline-block;
+  min-width: 18px;
+  padding: 1px 6px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--onacc);
+  font: 600 11px var(--b);
+  font-style: normal;
+  text-align: center;
+}
+.bdg:empty {
+  display: none;
+}
+.mlist {
+  padding: 0;
+}
+.mrow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px 110px;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 18px;
+}
+.mrow + .mrow {
+  border-top: 1px solid var(--line2);
+}
+.mwho {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mlist .emp {
+  padding: 24px 18px;
+}

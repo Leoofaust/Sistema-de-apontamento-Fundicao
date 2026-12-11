@@ -17,6 +17,7 @@ Dê dois cliques em `index.html`. Não precisa instalar nada nem usar servidor. 
 | Login | Entrar, criar conta e recuperar senha, com a cena animada | `index.html`, `js/auth.js`, `css/auth.css` |
 | Painel do dia | Indicadores, grade dos últimos 3 dias, Relatório do dia e estoque de tarugos | `js/views/home.js`, `report.js`, `stock.js` |
 | Insights | Dashboard só de visualização: Planejado vs Realizado por turno, ritmo por máquina, turno e processo | `js/views/insights.js` |
+| Membros (só mestre) | Novos usuários para confirmar o perfil e lista de todos | `js/views/members.js` |
 | Registros | Tabela de apontamentos e pendências (o operador vê só os dele) | `js/views/records.js` |
 | Detalhe | Informações do apontamento, gráficos do turno e histórico de alterações | `js/views/detail.js` |
 | Enviar relatório | Formulário de novo apontamento ou edição | `js/views/form.js` |

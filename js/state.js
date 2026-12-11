@@ -6,7 +6,7 @@
 // Usuário logado ({email, nome, role}) ou null se ninguém entrou. Definido em auth.js.
 let SESSION = null;
 
-// Perfil atual: 'op' (operador), 'mestre' (usuário mestre) ou 'gestor' (somente consulta).
+// Perfil atual: 'op' (operador), 'mestre' (usuário mestre), 'gestor' ou 'analista' (os dois só consultam).
 const role = () => (SESSION ? SESSION.role : 'op');
 
 // Quem pode editar um apontamento: o mestre sempre; o operador só os próprios, em até 24h.
@@ -15,11 +15,11 @@ const canEdit = r => role() == 'mestre' || (role() == 'op' && isMine(r) && Date.
 // O apontamento é do usuário logado? Com Supabase compara o id da conta; na demonstração, o nome.
 const isMine = r => (r.opId && SESSION && SESSION.id ? r.opId == SESSION.id : r.op == ME);
 
-// Quem pode criar apontamento: todos, menos o gestor.
-const canNew = () => role() != 'gestor';
+// Quem pode criar apontamento: operador e mestre (gestor e analista só consultam).
+const canNew = () => role() == 'op' || role() == 'mestre';
 
 // Tela atual: 'list' (Painel do dia), 'rep' (Registros), 'ins' (Insights),
-// 'det' (detalhe), 'form' (formulário) ou 'est' (estoque de tarugos).
+// 'det' (detalhe), 'form' (formulário), 'est' (estoque de tarugos) ou 'mem' (membros, só mestre).
 let pg = 'list';
 let sel = null; // id do apontamento aberto na tela de detalhe
 let edit = null; // id do apontamento em edição (null = novo apontamento)
