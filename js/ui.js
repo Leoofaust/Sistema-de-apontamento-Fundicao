@@ -18,6 +18,7 @@ function go(p, o = {}) {
   if (SB && ['list', 'rep', 'ins'].includes(p)) dbRefresh().then(ok => ok && pg == p && view());
   pg = p;
   sel = o.sel ?? null;
+  grp = o.grp ?? null;
   edit = o.edit ?? null;
   pre = o.pre ?? null;
   draw(); // draw() fica em router.js

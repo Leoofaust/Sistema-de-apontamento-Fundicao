@@ -14,6 +14,7 @@ function stkHtml() {
 }
 // Tela de edição do estoque: 8 boxes com identidade, liga, data de vazamento e peças vazadas.
 function vEst() {
+  if (!canNew()) return go('list');
   const d = repDay(),
     S = stock[d] || [];
   $('view').innerHTML =

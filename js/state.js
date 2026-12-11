@@ -21,6 +21,7 @@ const canNew = () => role() == 'op' || role() == 'mestre';
 // Tela atual: 'list' (Painel do dia), 'rep' (Registros), 'ins' (Insights),
 // 'det' (detalhe), 'form' (formulário), 'est' (estoque de tarugos) ou 'mem' (membros, só mestre).
 let pg = 'list';
+let grp = null; // ids dos apontamentos de um turno aberto pela grade do Painel (vários cartões de detalhe)
 let sel = null; // id do apontamento aberto na tela de detalhe
 let edit = null; // id do apontamento em edição (null = novo apontamento)
 let pre = null; // dados pré-preenchidos ao abrir o formulário (data, turno, máquina)

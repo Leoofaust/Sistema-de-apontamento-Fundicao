@@ -6,6 +6,8 @@
    ========================================================================== */
 // Desenha o formulário. Novo apontamento: edit = null. Edição: edit = id do registro.
 function vForm() {
+  // Quem só consulta (gestor, analista) não abre o formulário.
+  if (!canNew()) return go('list');
   // r = registro em edição (ou null); m0/p0 = máquina e processo iniciais (vindos do registro,
   // de um turno pendente clicado, ou do filtro); v = valores iniciais dos campos;
   // dis = na edição, data/turno/processo/máquina ficam bloqueados.

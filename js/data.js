@@ -91,3 +91,17 @@ if (!SB)
       return a ? {id: a[0], liga: a[1], vaz: iso(day(2)), pv: a[2]} : {id: '', liga: '', vaz: '', pv: ''};
     });
   });
+
+// Histórico de revisões do formulário (FGQ-CBA-AL-FUN-0013): {n: número, data, desc, resp}.
+// Na demonstração fica em memória; com Supabase vem da tabela revisoes_procedimento (db.js).
+let revs = SB
+  ? []
+  : [
+      {n: 1, data: '2025-04-25', desc: 'Publicação inicial', resp: 'Nayara Gabrielli Borges de Alcantara'},
+      {
+        n: 2,
+        data: '2026-07-14',
+        desc: 'Formatação da norma padrão CBA; inclusão de validação de dados; inclusão de identificação de cargas PV7.',
+        resp: 'Thais Luciane Vieira de Almeida'
+      }
+    ];

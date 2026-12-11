@@ -13,33 +13,55 @@
   display: grid;
   grid-template-columns: 1.1fr 1fr;
 }
-/* Lado esquerdo azul: cena, título (Press Start 2P) e frase. */
+/* Lado esquerdo azul: formas hexagonais discretas, cena animada, título e frase. */
 .aside {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 20px;
+  gap: 14px;
   padding: 40px;
   text-align: center;
   color: #fff;
-  background: linear-gradient(160deg, #0f1b4d, #2b49d4);
+  background:
+    radial-gradient(60% 50% at 50% 38%, rgba(70, 110, 255, 0.28), transparent 70%),
+    linear-gradient(165deg, #0a1240, #1b2b9e 70%, #2a3fd0);
+}
+.aside > :not(.hexbg) {
+  position: relative;
+}
+.hexbg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 .aside h2 {
-  font-family: 'Press Start 2P', ui-monospace, monospace;
-  font-weight: 400;
-  font-size: clamp(14px, 2.2vw, 20px);
-  line-height: 1.5;
-  margin: 0;
+  font: 600 clamp(26px, 3vw, 34px) / 1.15 var(--b);
+  letter-spacing: -0.01em;
+  margin: 10px 0 0;
+}
+.aside .rule {
+  width: 56px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #3d7bff, #6ea2ff);
 }
 .aside p {
-  max-width: 36ch;
+  max-width: 38ch;
   margin: 0;
-  font-size: 16px;
-  opacity: 0.92;
+  font-size: 15.5px;
+  line-height: 1.5;
+  opacity: 0.85;
 }
 /* Lado direito: caixa do formulário (.box), mensagens (.amsg), contas de demonstração (.demo). */
 .panel {
+  background:
+    radial-gradient(50% 40% at 100% 0%, rgba(60, 100, 230, 0.1), transparent 70%),
+    radial-gradient(50% 40% at 0% 100%, rgba(60, 100, 230, 0.08), transparent 70%), #f6f8fe;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -51,15 +73,80 @@
   width: 100%;
   max-width: 400px;
   padding: 28px;
-  border-radius: 20px;
+  border-radius: 22px;
   background: var(--card);
   box-shadow:
     0 1px 2px rgba(16, 24, 40, 0.06),
     0 8px 24px rgba(16, 24, 40, 0.08);
 }
+.hd {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.hd img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
 .box h1 {
-  margin: 0 0 6px;
-  font: 600 24px var(--b);
+  margin: 0;
+  font: 600 26px / 1.15 var(--b);
+  color: #0f1b4d;
+}
+.box .sub {
+  margin: 3px 0 0;
+  font-size: 13.5px;
+  color: var(--mut);
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.inp {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 12px;
+}
+.inp svg {
+  position: absolute;
+  left: 14px;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: #243060;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.box .inp input {
+  width: 100%;
+  padding: 13px 44px 13px 44px;
+  border-radius: 12px;
+  background: #fff;
+}
+.eye {
+  position: absolute;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+}
+.eye svg {
+  position: static;
+  stroke: #6b7599;
 }
 .box label {
   display: block;
@@ -73,10 +160,15 @@
 }
 .box .full {
   width: 100%;
-  margin-top: 20px;
+  margin-top: 18px;
   padding: 13px;
   border-radius: 12px;
   font-size: 15px;
+  background: linear-gradient(90deg, #0a3fc4, #3556f0);
+  border-color: transparent;
+}
+.box form > p:not(.sub) {
+  text-align: center;
 }
 .box p {
   margin: 14px 0 0;
@@ -137,9 +229,12 @@
 }
 /* Cena animada (moldura e elementos animados). */
 .scene {
-  width: min(460px, 100%);
-  border-radius: 16px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  width: min(420px, 100%);
+  border-radius: 18px;
+  border: 1px solid rgba(140, 170, 255, 0.28);
+  box-shadow:
+    0 0 60px rgba(70, 110, 255, 0.25),
+    0 14px 34px rgba(0, 0, 0, 0.35);
   overflow: hidden;
   background: #14193a;
 }

@@ -20,7 +20,7 @@ function draw() {
   // Títulos: grande (h1) e pequeno acima dele (tabt), de acordo com a tela.
   $('h1').textContent = {
     list: flt.p || 'Todos os processos',
-    det: r ? r.mach : '',
+    det: r ? (grp && grp.length > 1 ? r.shift + ' · ' + fmt(r.date) : r.mach) : '',
     form: edit ? 'Editar apontamento' : 'Novo apontamento',
     rep: 'Registros',
     ins: 'Insights',
@@ -29,7 +29,7 @@ function draw() {
   }[pg];
   $('tabt').textContent = {
     list: 'Relatório de turno',
-    det: 'Detalhe do apontamento',
+    det: grp && grp.length > 1 ? 'Apontamentos do turno' : 'Detalhe do apontamento',
     form: edit ? 'Editar relatório' : 'Enviar relatório',
     rep: 'Registros',
     ins: 'Dashboard',
