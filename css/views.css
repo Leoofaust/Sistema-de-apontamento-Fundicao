@@ -373,3 +373,12 @@ i.rd {
 .mlist .emp {
   padding: 24px 18px;
 }
+/* Detalhe de vários apontamentos do mesmo turno: título da máquina com o botão Editar, antes de cada cartão. */
+.mtit {
+  justify-content: space-between;
+  align-items: center;
+  margin: 22px 0 10px;
+}
+.mtit h2 {
+  font: 600 17px var(--b);
+}

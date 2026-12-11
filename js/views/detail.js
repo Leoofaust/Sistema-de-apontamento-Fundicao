@@ -79,11 +79,9 @@ function charts(r) {
   }
   return c;
 }
-// Tela de detalhe: informações do registro, botão Editar (se permitido) e painel do turno.
-function vDet() {
-  // r = registro aberto (sel vem de state.js). Se não existir, volta ao painel.
-  const r = recs.find(x => x.id == sel);
-  if (!r) return go('list');
+// Cartão de detalhe de UM apontamento: informações preenchidas, botão Editar (se permitido) e painel do turno.
+// multi = true quando vários apontamentos do turno aparecem empilhados (cada um com o seu título).
+function detCard(r, multi) {
   // p = um campo de leitura (rótulo + valor); f = ocupa a linha inteira.
   const p = (l, v, f) =>
     `<div class="pr ${f ? 'full' : ''}"><div class="lb">${l}</div><div class="vl">${esc(v) || '–'}</div></div>`;
@@ -143,8 +141,26 @@ function vDet() {
           .join('')
       : '<li>Nenhuma alteração desde o registro.</li>'
   }</ul>`;
-  // Monta a tela: botão Voltar, botão Editar (ou o motivo de não poder editar) e as duas colunas.
-  $('view').innerHTML =
-    `<div class="acts" style="justify-content:flex-start;margin:0 0 14px"><button class="sec" data-act="back">Voltar</button>${ed ? `<button class="pri" data-act="edit" data-id="${r.id}">Editar apontamento</button>` : `<span class="note">${role() == 'gestor' ? 'Seu perfil é somente de consulta.' : r.op != ME ? 'Você só edita os seus apontamentos.' : 'O prazo de edição de 24 horas terminou. Peça ao usuário mestre.'}</span>`}</div>
- <div class="split"><div class="card"><div class="ch">Informações preenchidas</div>${L}</div><div class="card"><div class="ch">Painel do turno</div>${charts(r)}</div></div>`;
+  // Botão Editar ou o motivo de não poder editar.
+  const edBtn = ed
+    ? `<button class="pri" data-act="edit" data-id="${r.id}">Editar apontamento</button>`
+    : `<span class="note">${role() == 'op' ? (isMine(r) ? 'O prazo de edição de 24 horas terminou. Peça ao usuário mestre.' : 'Você só edita os seus apontamentos.') : role() == 'mestre' ? '' : 'Seu perfil é somente de consulta.'}</span>`;
+  const split = `<div class="split"><div class="card"><div class="ch">Informações preenchidas</div>${L}</div><div class="card"><div class="ch">Painel do turno</div>${charts(r)}</div></div>`;
+  // Vários apontamentos empilhados: título da máquina com o botão Editar; um só: Voltar + Editar já vêm do vDet.
+  return multi
+    ? `<div class="acts mtit"><h2>${esc(r.mach)} <span class="note">· ${r.proc}</span></h2>${edBtn}</div>${split}`
+    : `${edBtn}${split}`;
+}
+// Tela de detalhe. Um apontamento (sel) ou, vindo da grade do Painel, todos os apontamentos
+// daquele turno e dia (grp = lista de ids), um cartão abaixo do outro.
+function vDet() {
+  const rs = (grp && grp.length > 1 ? grp : [sel]).map(i => recs.find(x => x.id == i)).filter(Boolean);
+  if (!rs.length) return go('list');
+  const multi = rs.length > 1;
+  $('view').innerHTML = multi
+    ? `<div class="acts" style="justify-content:flex-start;margin:0 0 14px"><button class="sec" data-act="back">Voltar</button><span class="note">${rs.length} máquinas apontadas neste turno</span></div>${rs.map(r => detCard(r, true)).join('')}`
+    : (c =>
+        `<div class="acts" style="justify-content:flex-start;margin:0 0 14px"><button class="sec" data-act="back">Voltar</button>${c.slice(0, c.indexOf('<div class="split">'))}</div>${c.slice(c.indexOf('<div class="split">'))}`)(
+        detCard(rs[0], false)
+      );
 }

@@ -14,7 +14,7 @@ document.addEventListener('click', e => {
   if (t.act == 'nav') {
     if (t.p == 'form' && !canNew()) return toast('Seu perfil é somente de consulta.');
     go(t.p);
-  } else if (t.act == 'open') go('det', {sel: +t.id});
+  } else if (t.act == 'open') go('det', {sel: +t.id, grp: t.ids ? t.ids.split(',').map(Number) : null});
   else if (t.act == 'new') {
     if (!canNew()) return toast('Seu perfil é somente de consulta.');
     const k = t.k.split('|');

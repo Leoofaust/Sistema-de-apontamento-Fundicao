@@ -49,7 +49,7 @@ function vHome() {
           : celPend(`${ds}|${s}|${miss[0].x.m}`, 'Pendente')
         : miss.length && !fut
           ? celPend(`${ds}|${s}|${miss[0].x.m}`, `${got.length}/${L.length}`)
-          : `<button class="cell ${al ? 'alt' : 'ok'}" data-act="open" data-id="${got[0].r.id}">${al ? 'Alterado' : 'Realizado'}</button>`;
+          : `<button class="cell ${al ? 'alt' : 'ok'}" data-act="open" data-id="${got[0].r.id}" data-ids="${got.map(c => c.r.id).join(',')}">${al ? 'Alterado' : 'Realizado'}</button>`;
     });
   });
   $('view').innerHTML =
