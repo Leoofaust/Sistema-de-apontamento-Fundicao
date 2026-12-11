@@ -117,8 +117,18 @@ function vDet() {
       .map(([a, k]) => p(a + ' (t)', r[k]))
       .join('');
   L += '</div>';
-  if (r.proc != V)
-    L += `<h3>Limpeza dos fornos</h3><div class="grid2">${[0, 1].map(i => p('Forno ' + ['20.1', '36.5'][i], (r['f' + i + 's'] || '') + (r['f' + i + 'q'] ? ' (' + r['f' + i + 'q'] + ')' : '') + (r['f' + i + 'o'] ? ' · ' + r['f' + i + 'o'] : ''), 1)).join('')}</div>`;
+  if (fornos(r.mach).length)
+    L += `<h3>Limpeza dos fornos</h3><div class="grid2">${fornos(r.mach)
+      .map((nome, i) =>
+        p(
+          nome,
+          (r['f' + i + 's'] || '') +
+            (r['f' + i + 'q'] ? ' (' + r['f' + i + 'q'] + ')' : '') +
+            (r['f' + i + 'o'] ? ' · ' + r['f' + i + 'o'] : ''),
+          1
+        )
+      )
+      .join('')}</div>`;
   // Seções comuns a todos os processos.
   L += `<h3>Fusão e empilhadeira</h3><div class="grid2">${p('Fusão', (r.fu || '') + (r.fuo ? ' · ' + r.fuo : ''), 1)}${p('Empilhadeira', (r.em || '') + (r.emo ? ' · ' + r.emo : ''), 1)}</div>`;
   L += `<h3>Ocorrências</h3>${p('Ocorrências do turno', r.ocpv, 1)}<h3>Histórico de alterações</h3><ul class="hist">${

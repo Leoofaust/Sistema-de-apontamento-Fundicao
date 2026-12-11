@@ -29,8 +29,9 @@ function vForm() {
   // Cada campo e cada seção tem data-p com os processos em que aparece; live() esconde o que não vale.
   // Tipos: calc = calculado, sel/sel2 = lista (Sim/Não ou Conforme/Irregular),
   // textarea = texto longo, demais = <input>.
+  // Campos de forno (f0s, f1q...) levam data-slot (0 ou 1) e o nome do forno entra no rótulo (live() preenche).
   const field = ([k, l, t, p]) =>
-    `<div class="fg ${t == 'textarea' ? 'wide' : ''}" data-p="${p}"><label class="fl">${lab(l)}` +
+    `<div class="fg ${t == 'textarea' ? 'wide' : ''}" data-p="${p}"${/^f[01][sqo]$/.test(k) ? ` data-slot="${k[1]}"` : ''}><label class="fl">${/^f[01][sqo]$/.test(k) ? l.replace('Forno', `<span class="fnm" data-i="${k[1]}">Forno</span>`) : lab(l)}` +
     (t == 'calc'
       ? `<input id="f_${k}" disabled placeholder="Calculado automaticamente">`
       : t == 'sel' || t == 'sel2'
@@ -47,7 +48,7 @@ function vForm() {
   const fields = secs
     .map(
       x =>
-        `<section class="card fsec" data-p="${x.p}"><h3 class="stt">${x.t}</h3><div class="${x.t == 'Cargas' ? 'g3' : 'grid2'}">${x.h}</div></section>`
+        `<section class="card fsec" data-p="${x.p}"${x.t == 'Limpeza dos fornos' ? ' data-fo="1"' : ''}><h3 class="stt">${x.t}</h3><div class="${x.t == 'Cargas' ? 'g3' : 'grid2'}">${x.h}</div></section>`
     )
     .join('');
   // Tela: à esquerda o cartão "Identificação" (operador, e-mail, data, turno, processo, máquina) + campos;
@@ -77,6 +78,11 @@ function live() {
     const a = e.dataset.p;
     e.hidden = !p || !(!a || a.split(',').includes(p));
   });
+  // Fornos da máquina escolhida: mostra só os que ela tem e coloca o nome (FB ...) no rótulo.
+  const nf = fornos(m).length;
+  document.querySelectorAll('#view [data-slot]').forEach(e => (e.hidden = e.hidden || +e.dataset.slot >= nf));
+  document.querySelectorAll('#view .fsec[data-fo]').forEach(e => (e.hidden = e.hidden || !nf));
+  document.querySelectorAll('#view .fnm').forEach(e => (e.textContent = fornos(m)[+e.dataset.i] || 'Forno'));
   $('hint').hidden = !!p;
   // t = registro "de teste" com o que foi digitado, usado para calcular realizado e ritmo.
   const t = {proc: p};
@@ -106,7 +112,7 @@ function live() {
         `<p class="note">${n1(bruta(t), n)} de ${n1(plan(t), n)} ${u}. ${x >= 100 ? 'Igual ou acima de 100%: executou mais que o planejado.' : 'Abaixo de 100%: executou abaixo do planejado.'}</p>`;
   // obsOk = observações obrigatórias preenchidas (forno não limpo ou equipamento irregular exigem observação).
   const obsOk =
-    !(p != V && [0, 1].some(i => val('f' + i + 's') == 'Não' && !val('f' + i + 'o'))) &&
+    !Array.from({length: nf}, (_, i) => i).some(i => val('f' + i + 's') == 'Não' && !val('f' + i + 'o')) &&
     !['fu', 'em'].some(k => val(k) == 'Irregular' && !val(k + 'o'));
   // Lista de pendências (✓ = ok, ○ = falta).
   $('ck').innerHTML = [
@@ -120,20 +126,23 @@ function live() {
 }
 // Valida e grava. Novo: cria o registro. Edição: guarda só o que mudou no histórico de alterações.
 async function save() {
-  const val = k => $('f_' + k).value.trim(),
+  const val0 = k => $('f_' + k).value.trim(),
     by = role() == 'mestre' && !SB ? 'Usuário mestre' : ME,
     r = edit ? recs.find(x => x.id == edit) : null,
-    mach = r ? r.mach : val('mach'),
+    mach = r ? r.mach : val0('mach'),
     proc = (MS.find(x => x.m == mach) || {}).p,
-    date = r ? r.date : val('date'),
-    shift = r ? r.shift : val('shift');
+    date = r ? r.date : val0('date'),
+    shift = r ? r.shift : val0('shift');
+  // Forno que a máquina não tem: o campo é ignorado (vai vazio).
+  const nf = fornos(mach).length,
+    val = k => (/^f[01][sqo]$/.test(k) && +k[1] >= nf ? '' : val0(k));
   // Validações (cada uma mostra um aviso e interrompe).
   if (!proc) return toast('Selecione o processo e a máquina.');
   if (!date) return toast('Informe a data do turno.');
   if (!shift) return toast('Selecione o turno.');
   if (!(+val(proc == T ? 'cp' : 'pp') > 0))
     return toast(proc == T ? 'Informe a carga planejada.' : 'Informe a produção planejada.');
-  if (proc != V && [0, 1].some(i => val('f' + i + 's') == 'Não' && !val('f' + i + 'o')))
+  if (Array.from({length: nf}, (_, i) => i).some(i => val('f' + i + 's') == 'Não' && !val('f' + i + 'o')))
     return toast('Informe a observação da limpeza não realizada.');
   if (['fu', 'em'].some(k => val(k) == 'Irregular' && !val(k + 'o')))
     return toast('Informe a observação do equipamento irregular.');
@@ -164,7 +173,7 @@ async function save() {
   FF.filter(f => has(f, proc)).forEach(([k, l]) => {
     if (String(r[k] ?? '') !== val(k)) {
       ch.push([
-        l.replace(' *', '').replace(' (obrigatória se não realizada)', ''),
+        rotulo(k, l, mach).replace(' *', '').replace(' (obrigatória se não realizada)', ''),
         r[k] || 'vazio',
         val(k) || 'vazio'
       ]);

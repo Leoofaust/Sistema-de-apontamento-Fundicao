@@ -52,12 +52,12 @@ function repHtml() {
           .map(([nome, chave]) => row(nome + ' (t)', r => r[chave]))
           .join('');
       }
-      if (x.p != V) {
-        // Lingote e Tarugo: limpeza dos fornos 20.1 e 36.5 (situação, quantidade e observação).
-        det += ['20.1', '36.5']
+      if (fornos(x.m).length) {
+        // Limpeza dos fornos da máquina (situação, quantidade e observação).
+        det += fornos(x.m)
           .map((forno, i) =>
             row(
-              'Forno ' + forno,
+              forno,
               r =>
                 (r['f' + i + 's'] || '') +
                 (r['f' + i + 'q'] ? ' (' + r['f' + i + 'q'] + ')' : '') +

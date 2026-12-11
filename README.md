@@ -97,7 +97,7 @@ Cada registro em `recs` é um objeto com estas chaves principais:
 
 | Quero… | Onde mexer |
 |---|---|
-| Incluir uma máquina | `MACH` em `js/config.js` |
+| Incluir uma máquina | `MACH` (e os fornos dela em `FORNOS`) em `js/config.js`; no banco, tabela `maquinas` |
 | Incluir um campo no formulário | Lista `F` em `js/schema.js` (e, se aparecer no detalhe ou no relatório, `detail.js` e `report.js`) |
 | Mudar a regra de ritmo ou de realizado | `js/domain.js` |
 | Mudar cores | `css/tokens.css` |

@@ -32,6 +32,18 @@ const MACH = {
   Vergalhão: ['Properzi 3']
 };
 
+// Fornos de cada máquina (a limpeza é registrada por forno). Máximo de 2 por máquina.
+const FORNOS = {
+  'Poço 5': ['FB 50.1'],
+  'Poço 6': ['FB 70.1'],
+  'Poço 7': ['FB 36.1'],
+  'Lingoteira 1': ['FB 36.5', 'FB 20.1'],
+  'Lingoteira 2': ['FB 50.2', 'FB 50.3'],
+  'Properzi 3': ['FB 20.6', 'FB 20.7']
+};
+// Fornos da máquina informada (lista vazia se ela não tem forno cadastrado).
+const fornos = m => FORNOS[m] || [];
+
 // Lista "achatada" de máquinas: [{p: 'Lingote', m: 'Lingoteira 1'}, ...].
 // É a base para filtros e para montar o relatório do dia.
 const MS = Object.entries(MACH).flatMap(([p, l]) => l.map(m => ({p, m})));
