@@ -283,8 +283,8 @@ async function save() {
     };
     FF.forEach(([k]) => (n[k] = LISTAS.includes(k) ? (has([k, '', '', LISTAS_P[k]], proc) ? listaArr({[k]: val(k)}, k) : []) : val(k)));
     recs.push(n);
-    toast('Apontamento enviado.');
-    return go('det', {sel: n.id});
+    go('det', {sel: n.id});
+    return sucesso(n);
   }
   // Edição: compara campo a campo com o valor antigo; cada diferença vira [rótulo, antes, depois].
   const ch = [];
@@ -319,8 +319,8 @@ async function saveDb(r, date, shift, mach, proc, val) {
       if (recs.some(x => x.date == date && x.shift == shift && x.mach == mach))
         return toast('Já existe apontamento desta máquina neste turno.');
       const n = await dbInsert(date, shift, mach, proc, val);
-      toast('Apontamento enviado.');
-      return go('det', {sel: n.id});
+      go('det', {sel: n.id});
+      return sucesso(n);
     }
     // Campos que mudaram (números são comparados como números: 80 e 80,0 são iguais).
     const novo = toDb(val, proc),

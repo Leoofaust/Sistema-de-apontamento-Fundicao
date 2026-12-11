@@ -12,6 +12,38 @@ function toast(m) {
   toast.t = setTimeout(() => (t.hidden = true), 2600);
 }
 
+// Retorno visual ao enviar um novo apontamento: check animado, resumo e confete leve.
+// Fecha sozinho em ~3 s ou ao tocar. Com "reduzir movimento" no sistema, aparece sem animação.
+function sucesso(r) {
+  const old = document.getElementById('ok-ov');
+  if (old) old.remove();
+  const cores = ['#1b2b9e', '#3d7bff', '#22b8d8', '#f5a524', '#22c55e'],
+    conf = Array.from({length: 22}, (_, i) => {
+      const a = (i / 22) * 6.283 + (i % 3) * 0.2,
+        d = 120 + ((i * 37) % 90);
+      return `<i style="--dx:${Math.round(Math.cos(a) * d)}px;--dy:${Math.round(Math.sin(a) * d - 30)}px;--r:${(i * 83) % 360}deg;--c:${cores[i % 5]};--dl:${(i % 5) * 0.03}s"></i>`;
+    }).join(''),
+    ov = document.createElement('div');
+  ov.id = 'ok-ov';
+  ov.className = 'ok-ov';
+  ov.setAttribute('role', 'status');
+  ov.innerHTML = `<div class="ok-card"><div class="ok-conf">${conf}</div>
+    <svg class="ok-svg" width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><circle class="ok-ring" cx="48" cy="48" r="42"/><path class="ok-tick" d="M29 49l13 13 26-28"/></svg>
+    <div class="ok-t">Apontamento enviado!</div>
+    <div class="ok-s">${esc(r.mach)} · Turno ${esc(r.shift)} · ${fmt(r.date)}/${r.date.slice(0, 4)}</div>
+    <div class="ok-h">Obrigado, ${esc(String(r.op || '').split(' ')[0])}. Seu registro já está no painel.</div></div>`;
+  const fecha = () => {
+    ov.classList.add('out');
+    setTimeout(() => ov.remove(), 250);
+  };
+  ov.onclick = fecha;
+  document.body.appendChild(ov);
+  try {
+    navigator.vibrate && navigator.vibrate(30);
+  } catch (e) {}
+  setTimeout(fecha, 3000);
+}
+
 // Troca de tela. Exemplo: go('det', {sel: 12}) abre o detalhe do apontamento 12.
 function go(p, o = {}) {
   // Com Supabase: ao abrir telas de consulta, atualiza os dados em segundo plano (no máx. a cada 10 s).
