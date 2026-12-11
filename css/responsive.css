@@ -39,6 +39,7 @@
   .split,
   .split.frm,
   .g3,
+  .g4,
   .grid2 {
     grid-template-columns: 1fr;
   }
@@ -193,5 +194,13 @@
   * {
     transition: none !important;
     animation: none !important;
+  }
+}
+@media (max-width: 720px) {
+  .lgcar {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+  .lgcar .lgn1 {
+    grid-column: 1 / -1;
   }
 }

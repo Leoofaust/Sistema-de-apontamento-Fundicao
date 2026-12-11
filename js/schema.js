@@ -2,7 +2,8 @@
    schema.js — Campos do formulário
    Cada campo é uma lista: [chave, rótulo, tipo, processos em que aparece].
    Tipos: 'text', 'number', 'textarea', 'sel' (Sim/Não), 'sel2' (Conforme/Irregular),
-          'h' (título de seção) e 'calc' (campo calculado, somente leitura).
+          'h' (título de seção), 'calc' (campo calculado, somente leitura) 'ligas' (lista de ligas do Lingote, guardada
+          como [{liga, t}]) e 'cargas' (lista de cargas do Vergalhão, [{liga, resistencia, corrida, rolos}]).
    Processos vazio ('') = aparece para todos. Um asterisco (*) no rótulo = obrigatório.
    ========================================================================== */
 
@@ -13,6 +14,17 @@ const L3 = i =>
     ['c' + i + 'l', 'Carga ' + i + ' · liga', 'text'],
     ['c' + i + 't', 'Carga ' + i + ' · tarugos liberados', 'number']
   ].map(a => [...a, T]);
+// Vergalhão, "Pernas do RM": perdas e desvios do turno, em toneladas.
+const PERNAS = [
+  ['Rejeição', 'q_rej'],
+  ['Rolinho', 'q_rol'],
+  ['Barra', 'q_bar'],
+  ['Bloco', 'q_blo'],
+  ['Picotado', 'q_pic'],
+  ['Setup', 'q_set'],
+  ['Escória', 'q_esc'],
+  ['Retrabalho', 'q_ret']
+];
 // Limpeza dos fornos: realizada?, quantidade e observação para até 2 fornos (posições 0 e 1).
 // O nome real do forno (FB 36.5, FB 50.1...) depende da máquina e aparece como título da linha no formulário (FORNOS em config.js).
 const FO = [0, 1].flatMap(i => [
@@ -28,12 +40,17 @@ const F = [
   ['rlT', 'Carga realizada', 'calc', T],
   ['', 'Produção', 'h', LI + ',' + V],
   ['pp', 'Produção planejada (t) *', 'number', LI + ',' + V],
-  ['l1010', 'Liga P1010 (t)', 'number', LI],
-  ['l1020', 'Liga P1020 (t)', 'number', LI],
-  ['l1520', 'Liga P1520 (t)', 'number', LI],
+  ['ligas', 'Produção por liga (t)', 'ligas', LI],
   ['lc', 'Concessões (t)', 'number', LI],
   ['rlL', 'Produção realizada (t)', 'calc', LI],
   ['vb', 'Produção realizada (t)', 'number', V],
+  ['', 'Cargas', 'h', V],
+  ['cargas_v', 'Cargas do turno', 'cargas', V],
+  ['', 'Pernas do RM', 'h', V],
+  ...PERNAS.map(([n, k]) => [k, n + ' (t)', 'number', V]),
+  ['', 'Rolos', 'h', V],
+  ['rol_emb', 'Rolos enviados para embalagem', 'number', V],
+  ['rol_res', 'Rolos para resfriamento', 'number', V],
   ['', 'Limpeza dos fornos', 'h', ''],
   ...FO,
   ['', 'Empilhadeira', 'h', ''],

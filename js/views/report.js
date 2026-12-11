@@ -43,14 +43,26 @@ function repHtml() {
       }
       if (x.p == LI) {
         // Lingote: quantidade de cada liga (t).
-        det = [
-          ['P1010', 'l1010'],
-          ['P1020', 'l1020'],
-          ['P1520', 'l1520'],
-          ['Concessões', 'lc']
-        ]
-          .map(([nome, chave]) => row(nome + ' (t)', r => r[chave]))
-          .join('');
+        // Uma linha para cada liga que aparece em algum turno do dia, mais as concessões.
+        const nomes = [...new Set(col.flatMap(r => (r ? lgArr(r).map(a => a.liga) : [])))];
+        det =
+          [
+            ...(nomes.length ? nomes : ['Ligas']).map(nome =>
+              row(nome + ' (t)', r => (lgArr(r).find(a => a.liga == nome) || {}).t)
+            ),
+            row('Concessões (t)', r => r.lc)
+          ].join('');
+      }
+      if (x.p == V) {
+        // Vergalhão: cargas, pernas do RM e rolos.
+        const nc = Math.max(1, ...col.map(r => (r ? cvArr(r).length : 0)));
+        det =
+          Array.from({length: nc}, (_, i) => i)
+            .map(i => row('Carga ' + (i + 1), r => (cvArr(r)[i] ? cvTxt(cvArr(r)[i]) : '')))
+            .join('') +
+          PERNAS.map(([nome, k]) => row(nome + ' (t)', r => r[k])).join('') +
+          row('Rolos enviados para embalagem', r => r.rol_emb) +
+          row('Rolos para resfriamento', r => r.rol_res);
       }
       if (fornos(x.m).length) {
         // Limpeza dos fornos da máquina (situação, quantidade e observação).

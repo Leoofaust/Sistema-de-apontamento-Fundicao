@@ -387,3 +387,50 @@ i.rd {
   padding: 18px;
   border-top: 1px solid var(--line2);
 }
+
+/* Lista de ligas do Lingote: cada linha tem a liga, a quantidade e o botão de remover. */
+.lgw .fl {
+  margin-bottom: 8px;
+}
+.lgrow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.lgnew {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+.lgx {
+  width: 40px;
+  border: 1px solid var(--line, #d6dbe8);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--mut);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.lgx:hover {
+  color: var(--bad);
+}
+.lgadd {
+  margin-top: 2px;
+}
+
+/* Vergalhão: quatro campos por linha (cargas e pernas do RM). */
+.g4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+
+/* Cargas do Vergalhão: título da carga, liga, resistência, corrida, rolos e botão de remover na mesma linha. */
+.lgcar {
+  grid-template-columns: 62px minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.7fr) auto;
+  align-items: center;
+}
+.lgn1 {
+  font: 600 14px var(--b);
+  color: var(--accent);
+}
