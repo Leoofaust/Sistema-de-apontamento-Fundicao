@@ -66,10 +66,8 @@ function repHtml() {
           )
           .join('');
       }
-      // Todos os processos: fusão e empilhadeira.
-      det +=
-        row('Fusão', r => (r.fu || '') + (r.fuo ? ' · ' + r.fuo : '')) +
-        row('Empilhadeira', r => (r.em || '') + (r.emo ? ' · ' + r.emo : ''));
+      // Todos os processos: empilhadeira.
+      det += row('Empilhadeira', r => (r.em || '') + (r.emo ? ' · ' + r.emo : ''));
 
       // ---- Ocorrências de cada turno ----
       const oc =

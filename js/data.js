@@ -61,8 +61,6 @@ if (!SB) {
           f1s: fornos(M.m).length < 2 ? '' : k % 4 ? 'Sim' : 'Não',
           f1q: '',
           f1o: fornos(M.m).length < 2 || k % 4 ? '' : 'Outra prioridade operacional',
-          fu: 'Conforme',
-          fuo: '',
           em: k % 7 ? 'Conforme' : 'Irregular',
           emo: k % 7 ? '' : 'Problema na garra, aguardando manutenção',
           ocpv: OC[k % 5],

@@ -92,7 +92,7 @@ function vDet() {
     ed = canEdit(r);
   // u/n = unidade e casas decimais; ed = o usuário atual pode editar este registro?
   // L = HTML da coluna esquerda, montado por seções: identificação, produção,
-  // fornos, fusão/empilhadeira, ocorrências e histórico de alterações.
+  // fornos, empilhadeira, ocorrências e histórico de alterações.
   let L = `<div class="grid2">${p('Data', fmt(r.date) + '/' + r.date.slice(0, 4))}${p('Turno', r.shift)}${p('Máquina', r.mach)}${p('Processo', r.proc)}${p('Operador', r.op)}${p('Registrado em', new Date(r.created).toLocaleString('pt-BR'))}</div>`;
   L += `<h3>Produção</h3><div class="grid2">${p(r.proc == T ? 'Carga planejada' : 'Produção planejada (t)', n1(plan(r), n))}${p(r.proc == T ? 'Carga bruta' : 'Produção bruta (t)', n1(bruta(r), n))}`;
   if (r.proc == T)
@@ -130,7 +130,7 @@ function vDet() {
       )
       .join('')}</div>`;
   // Seções comuns a todos os processos.
-  L += `<h3>Fusão e empilhadeira</h3><div class="grid2">${p('Fusão', (r.fu || '') + (r.fuo ? ' · ' + r.fuo : ''), 1)}${p('Empilhadeira', (r.em || '') + (r.emo ? ' · ' + r.emo : ''), 1)}</div>`;
+  L += `<h3>Empilhadeira</h3><div class="grid2">${p('Empilhadeira', (r.em || '') + (r.emo ? ' · ' + r.emo : ''), 1)}</div>`;
   L += `<h3>Ocorrências</h3>${p('Ocorrências do turno', r.ocpv, 1)}<h3>Histórico de alterações</h3><ul class="hist">${
     r.hist.length
       ? r.hist

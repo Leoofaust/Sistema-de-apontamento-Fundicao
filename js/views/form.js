@@ -17,7 +17,6 @@ function vForm() {
       shift: pre ? pre.shift : '',
       f0s: 'Sim',
       f1s: 'Sim',
-      fu: 'Conforme',
       em: 'Conforme'
     },
     dis = r ? 'disabled' : '';
@@ -34,7 +33,7 @@ function vForm() {
     (t == 'calc'
       ? `<input id="f_${k}" disabled placeholder="Calculado automaticamente">`
       : t == 'sel' || t == 'sel2'
-        ? `<select id="f_${k}">${(t == 'sel' ? ['', 'Sim', 'Não'] : ['', 'Conforme', 'Irregular']).map(o => `<option ${o == (v[k] || '') ? 'selected' : ''}>${o}</option>`).join('')}</select>`
+        ? `<select id="f_${k}">${(t == 'sel' ? ['Sim', 'Não'] : ['Conforme', 'Irregular']).map(o => `<option ${o == (v[k] || '') ? 'selected' : ''}>${o}</option>`).join('')}</select>`
         : t == 'textarea'
           ? `<textarea id="f_${k}" rows="4">${esc(v[k])}</textarea>`
           : `<input id="f_${k}" type="${t}" ${t == 'number' ? 'step="any" min="0"' : ''} value="${esc(v[k])}">`) +
@@ -124,7 +123,7 @@ function live() {
   // obsOk = observações obrigatórias preenchidas (forno não limpo ou equipamento irregular exigem observação).
   const obsOk =
     !Array.from({length: nf}, (_, i) => i).some(i => val('f' + i + 's') == 'Não' && !val('f' + i + 'o')) &&
-    !['fu', 'em'].some(k => val(k) == 'Irregular' && !val(k + 'o'));
+    !(val('em') == 'Irregular' && !val('emo'));
   // Lista de pendências (✓ = ok, ○ = falta).
   $('ck').innerHTML = [
     ['Processo e máquina', !!(p && m)],
@@ -155,8 +154,7 @@ async function save() {
     return toast(proc == T ? 'Informe a carga planejada.' : 'Informe a produção planejada.');
   if (Array.from({length: nf}, (_, i) => i).some(i => val('f' + i + 's') == 'Não' && !val('f' + i + 'o')))
     return toast('Informe a observação da limpeza não realizada.');
-  if (['fu', 'em'].some(k => val(k) == 'Irregular' && !val(k + 'o')))
-    return toast('Informe a observação do equipamento irregular.');
+  if (val('em') == 'Irregular' && !val('emo')) return toast('Informe a observação do equipamento irregular.');
   // Com Supabase: grava no banco (o banco confere permissões e registra o histórico).
   if (SB) return saveDb(r, date, shift, mach, proc, val);
   // Novo apontamento: não pode repetir máquina/turno/dia; cria o registro com os campos digitados.

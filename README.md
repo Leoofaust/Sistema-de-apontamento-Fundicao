@@ -89,7 +89,7 @@ Cada registro em `recs` é um objeto com estas chaves principais:
 | `l1010`, `l1020`, `l1520`, `lc` | Ligas do Lingote e concessões (t) |
 | `vb` | Produção realizada do Vergalhão (t) |
 | `f0s`, `f0q`, `f0o`, `f1s`… | Limpeza dos fornos 20.1 e 36.5: situação, quantidade e observação |
-| `fu`, `fuo`, `em`, `emo` | Fusão e empilhadeira: situação e observação |
+| `em`, `emo` | Empilhadeira: situação e observação |
 | `ocpv` | Ocorrências do turno |
 | `hist` | Histórico de alterações: quem, quando e o que mudou |
 
