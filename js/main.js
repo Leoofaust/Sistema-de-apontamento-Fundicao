@@ -11,7 +11,11 @@ document.addEventListener('click', e => {
   const a = e.target.closest('[data-act]');
   if (!a) return;
   const t = a.dataset;
-  if (t.act == 'nav') {
+  if (t.act == 'eye') {
+    // Mostra ou esconde a senha do campo ao lado do botão.
+    const i = e.target.closest('.inp').querySelector('input');
+    i.type = i.type == 'password' ? 'text' : 'password';
+  } else if (t.act == 'nav') {
     if (t.p == 'form' && !canNew()) return toast('Seu perfil é somente de consulta.');
     go(t.p);
   } else if (t.act == 'open') go('det', {sel: +t.id, grp: t.ids ? t.ids.split(',').map(Number) : null});
