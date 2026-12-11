@@ -65,8 +65,6 @@ if (!SB) {
           fuo: '',
           em: k % 7 ? 'Conforme' : 'Irregular',
           emo: k % 7 ? '' : 'Problema na garra, aguardando manutenção',
-          sp: Math.round(q * 1.05),
-          sb: Math.round(q * (1.02 + (k % 3) * 0.04)),
           ocpv: OC[k % 5],
           created: end.getTime(),
           hist: []

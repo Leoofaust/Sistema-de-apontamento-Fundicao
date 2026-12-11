@@ -25,40 +25,42 @@ function vForm() {
   const nm = r ? r.op : role() == 'mestre' && !SB ? 'Usuário mestre' : ME,
     lab = l => l.replace(' *', ' <span class="req">*</span>'),
     em = (r && r.email) || (USERS.find(u => u.nome == nm) || SESSION || {}).email || '';
-  // Monta todos os campos de F (schema.js). Cada bloco tem data-p com os processos em que aparece;
-  // live() esconde os que não valem para o processo escolhido.
-  // Tipos: h = título, calc = calculado, sel/sel2 = lista (Sim/Não ou Conforme/Irregular),
+  // Monta os campos de F, agrupados em seções (um cartão para cada título 'h' de schema.js).
+  // Cada campo e cada seção tem data-p com os processos em que aparece; live() esconde o que não vale.
+  // Tipos: calc = calculado, sel/sel2 = lista (Sim/Não ou Conforme/Irregular),
   // textarea = texto longo, demais = <input>.
-  const fields = F.map(
-    ([k, l, t, p]) =>
-      `<div class="fg ${t == 'h' || t == 'textarea' ? 'wide' : ''}" data-p="${p}">` +
-      (t == 'h'
-        ? `<h3>${l}</h3>`
-        : `<label class="fl">${lab(l)}` +
-          (t == 'calc'
-            ? `<input id="f_${k}" disabled placeholder="Calculado automaticamente">`
-            : t == 'sel' || t == 'sel2'
-              ? `<select id="f_${k}">${(t == 'sel' ? ['', 'Sim', 'Não'] : ['', 'Conforme', 'Irregular']).map(o => `<option ${o == (v[k] || '') ? 'selected' : ''}>${o}</option>`).join('')}</select>`
-              : t == 'textarea'
-                ? `<textarea id="f_${k}" rows="4">${esc(v[k])}</textarea>`
-                : `<input id="f_${k}" type="${t}" ${t == 'number' ? 'step="any" min="0"' : ''} value="${esc(v[k])}">`) +
-          `</label>`) +
-      `</div>`
-  ).join('');
+  const field = ([k, l, t, p]) =>
+    `<div class="fg ${t == 'textarea' ? 'wide' : ''}" data-p="${p}"><label class="fl">${lab(l)}` +
+    (t == 'calc'
+      ? `<input id="f_${k}" disabled placeholder="Calculado automaticamente">`
+      : t == 'sel' || t == 'sel2'
+        ? `<select id="f_${k}">${(t == 'sel' ? ['', 'Sim', 'Não'] : ['', 'Conforme', 'Irregular']).map(o => `<option ${o == (v[k] || '') ? 'selected' : ''}>${o}</option>`).join('')}</select>`
+        : t == 'textarea'
+          ? `<textarea id="f_${k}" rows="4">${esc(v[k])}</textarea>`
+          : `<input id="f_${k}" type="${t}" ${t == 'number' ? 'step="any" min="0"' : ''} value="${esc(v[k])}">`) +
+    `</label></div>`;
+  const secs = [];
+  F.forEach(f => {
+    if (f[2] == 'h') secs.push({t: f[1], p: f[3], h: ''});
+    else secs[secs.length - 1].h += field(f);
+  });
+  const fields = secs
+    .map(
+      x =>
+        `<section class="card fsec" data-p="${x.p}"><h3 class="stt">${x.t}</h3><div class="${x.t == 'Cargas' ? 'g3' : 'grid2'}">${x.h}</div></section>`
+    )
+    .join('');
   // Tela: à esquerda o cartão "Identificação" (operador, e-mail, data, turno, processo, máquina) + campos;
   // à direita o resumo (processo, ritmo previsto, pendências e botões).
   $('view').innerHTML =
-    `<div class="split frm"><div class="card"><h3 class="stt">Identificação</h3><div class="grid2"><label class="fl">Operador<input value="${esc(nm)}" disabled></label><label class="fl">E-mail<input type="email" value="${esc(em)}" disabled></label><label class="fl">Data <span class="req">*</span><input type="date" id="f_date" value="${v.date}" ${dis}></label><label class="fl">Turno <span class="req">*</span><select id="f_shift" ${dis}>${opt(SH, v.shift, 'Selecione').replace('value=""', 'value="" disabled')}</select></label><label class="fl">Processo <span class="req">*</span><select id="f_proc" ${dis}><option value="" disabled ${p0 ? '' : 'selected'}>Selecione o processo</option>${Object.keys(
+    `<div class="split frm"><div class="fcol"><div class="card"><h3 class="stt">Identificação</h3><div class="grid2"><label class="fl">Operador<input value="${esc(nm)}" disabled></label><label class="fl">E-mail<input type="email" value="${esc(em)}" disabled></label><label class="fl">Data <span class="req">*</span><input type="date" id="f_date" value="${v.date}" ${dis}></label><label class="fl">Turno <span class="req">*</span><select id="f_shift" ${dis}>${opt(SH, v.shift, 'Selecione').replace('value=""', 'value="" disabled')}</select></label><label class="fl">Processo <span class="req">*</span><select id="f_proc" ${dis}><option value="" disabled ${p0 ? '' : 'selected'}>Selecione o processo</option>${Object.keys(
       MACH
     )
       .map(x => `<option ${x == p0 ? 'selected' : ''}>${x}</option>`)
       .join(
         ''
-      )}</select></label><label class="fl">Máquina <span class="req">*</span><select id="f_mach" ${r || !p0 ? 'disabled' : ''}><option value="" disabled ${m0 ? '' : 'selected'}>Selecione a máquina</option>${(MACH[p0] || []).map(x => `<option ${x == m0 ? 'selected' : ''}>${x}</option>`).join('')}</select></label><p id="hint" class="note wide">Selecione o processo e a máquina para ver os campos do apontamento.</p>${fields}</div></div>
+      )}</select></label><label class="fl">Máquina <span class="req">*</span><select id="f_mach" ${r || !p0 ? 'disabled' : ''}><option value="" disabled ${m0 ? '' : 'selected'}>Selecione a máquina</option>${(MACH[p0] || []).map(x => `<option ${x == m0 ? 'selected' : ''}>${x}</option>`).join('')}</select></label><p id="hint" class="note wide">Selecione o processo e a máquina para ver os campos do apontamento.</p></div></div>${fields}</div>
  <aside class="card sum"><div class="ch">Resumo do apontamento</div><dl id="sm" data-op="${esc(nm)}"></dl><h3>Ritmo previsto</h3><div id="lv"></div><h3>Pendências</h3><ul class="ck" id="ck"></ul><div class="acts"><button class="sec" data-act="back">Voltar</button><button class="pri" data-act="save">${r ? 'Salvar alterações' : 'Enviar relatório'}</button></div></aside></div>`;
-  live();
-}
-function live() {
   live();
 }
 function live() {
@@ -70,8 +72,8 @@ function live() {
     sh = $('f_shift').value,
     dt = $('f_date').value,
     val = k => $('f_' + k).value.trim();
-  // Mostra só os campos do processo escolhido.
-  document.querySelectorAll('#view .fg').forEach(e => {
+  // Mostra só as seções e campos do processo escolhido.
+  document.querySelectorAll('#view .fg, #view .fsec').forEach(e => {
     const a = e.dataset.p;
     e.hidden = !p || !(!a || a.split(',').includes(p));
   });

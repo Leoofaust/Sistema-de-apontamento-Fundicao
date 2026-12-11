@@ -44,9 +44,6 @@ const F = [
   ['fuo', 'Fusão · observação (obrigatória se irregular)', 'text', ''],
   ['em', 'Empilhadeira · situação', 'sel2', ''],
   ['emo', 'Empilhadeira · observação (obrigatória se irregular)', 'text', ''],
-  ['', 'Consumo de sucata', 'h', LI + ',' + T],
-  ['sp', 'Sucata planejada (t)', 'number', LI + ',' + T],
-  ['sb', 'Sucata bruta (t)', 'number', LI + ',' + T],
   ['', 'Ocorrências', 'h', ''],
   ['ocpv', 'Descreva as ocorrências do turno', 'textarea', '']
 ];

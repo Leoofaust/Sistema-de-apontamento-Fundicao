@@ -90,7 +90,6 @@ Cada registro em `recs` é um objeto com estas chaves principais:
 | `vb` | Produção realizada do Vergalhão (t) |
 | `f0s`, `f0q`, `f0o`, `f1s`… | Limpeza dos fornos 20.1 e 36.5: situação, quantidade e observação |
 | `fu`, `fuo`, `em`, `emo` | Fusão e empilhadeira: situação e observação |
-| `sp`, `sb` | Sucata planejada e bruta (t) |
 | `ocpv` | Ocorrências do turno |
 | `hist` | Histórico de alterações: quem, quando e o que mudou |
 

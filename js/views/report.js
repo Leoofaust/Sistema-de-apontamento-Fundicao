@@ -66,11 +66,10 @@ function repHtml() {
           )
           .join('');
       }
-      // Todos os processos: fusão e empilhadeira; Lingote e Tarugo também têm sucata.
+      // Todos os processos: fusão e empilhadeira.
       det +=
         row('Fusão', r => (r.fu || '') + (r.fuo ? ' · ' + r.fuo : '')) +
-        row('Empilhadeira', r => (r.em || '') + (r.emo ? ' · ' + r.emo : '')) +
-        (x.p != V ? row('Sucata plan. (t)', r => r.sp) + row('Sucata bruta (t)', r => r.sb) : '');
+        row('Empilhadeira', r => (r.em || '') + (r.emo ? ' · ' + r.emo : ''));
 
       // ---- Ocorrências de cada turno ----
       const oc =

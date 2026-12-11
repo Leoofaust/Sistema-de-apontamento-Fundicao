@@ -34,8 +34,13 @@
   }
   .split,
   .split.frm,
+  .g3,
   .grid2 {
     grid-template-columns: 1fr;
+  }
+  .g3 .fg:first-child,
+  .g3 .fg:last-child {
+    max-width: none;
   }
   .top h1 {
     font-size: 22px;
@@ -149,17 +154,6 @@
   }
   table {
     min-width: 0;
-  }
-  .fl {
-    grid-template-columns: auto 1fr;
-    column-gap: 3px;
-    row-gap: 5px;
-  }
-  .fl > *:not(.req) {
-    grid-column: 1/-1;
-  }
-  .fl .req {
-    align-self: start;
   }
   .reg th:nth-child(4),
   .reg td:nth-child(4) {

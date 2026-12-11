@@ -191,11 +191,19 @@ tr.pd td {
 /* Campos do formulário: rótulo (.fl), asterisco de obrigatório (.req) e resumo recolhível. */
 .fl {
   display: grid;
-  gap: 5px;
+  grid-template-columns: auto 1fr;
+  column-gap: 3px;
+  row-gap: 5px;
   font-size: 13px;
   font-weight: 500;
   color: var(--ink);
   min-width: 0;
+}
+.fl > *:not(.req) {
+  grid-column: 1/-1;
+}
+.fl .req {
+  align-self: start;
 }
 .fl input,
 .fl select,

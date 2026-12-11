@@ -122,12 +122,26 @@ i.rd {
   font-weight: 600;
   font-size: 13px;
 }
-/* Formulário: título de seção. */
-.fg.hd h3 {
-  font: 600 15px var(--b);
-  margin: 26px 0 2px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--line2);
+/* Formulário: coluna da esquerda com um cartão para cada seção (.fsec). */
+.fcol {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+/* Seção de cargas (Tarugo): três campos por linha (corrida, liga e tarugos liberados de cada carga). */
+.g3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+/* Carga planejada (primeira) e carga realizada (última) ocupam uma linha, com a largura de uma coluna. */
+.g3 .fg:first-child,
+.g3 .fg:last-child {
+  grid-column: 1/-1;
+  max-width: calc((100% - 36px) / 3);
+}
+.fsec .stt {
+  margin-top: 0;
 }
 /* Linha de botões de ação. */
 .acts {
