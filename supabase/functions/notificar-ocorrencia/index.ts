@@ -134,7 +134,12 @@ Deno.serve(async req => {
     hist = data;
   }
   const msg = JSON.stringify(resumo(r, hist));
-  const res = await Promise.allSettled(urls.map(u => fetch(u, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: msg})));
-  const enviados = res.filter(x => x.status === 'fulfilled' && x.value.ok).length;
-  return new Response(JSON.stringify({enviados, total: urls.length}), {status: 200});
+  const res = await Promise.allSettled(urls.map(async u => {
+    const x = await fetch(u, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: msg});
+    return {status: x.status, corpo: (await x.text()).slice(0, 300)};
+  }));
+  const detalhes = res.map(x => (x.status === 'fulfilled' ? x.value : {erro: String(x.reason).slice(0, 200)}));
+  const enviados = detalhes.filter(d => 'status' in d && d.status >= 200 && d.status < 300).length;
+  console.log(JSON.stringify(detalhes));
+  return new Response(JSON.stringify({enviados, total: urls.length, detalhes}), {status: 200});
 });
