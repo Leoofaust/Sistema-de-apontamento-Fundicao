@@ -46,9 +46,9 @@ function vHome() {
       g += !got.length
         ? fut
           ? '<div class="cell fut">–</div>'
-          : `<button class="cell pend" data-act="new" data-k="${ds}|${s}|${miss[0].x.m}">Pendente</button>`
+          : celPend(`${ds}|${s}|${miss[0].x.m}`, 'Pendente')
         : miss.length && !fut
-          ? `<button class="cell pend" data-act="new" data-k="${ds}|${s}|${miss[0].x.m}">${got.length}/${L.length}</button>`
+          ? celPend(`${ds}|${s}|${miss[0].x.m}`, `${got.length}/${L.length}`)
           : `<button class="cell ${al ? 'alt' : 'ok'}" data-act="open" data-id="${got[0].r.id}">${al ? 'Alterado' : 'Realizado'}</button>`;
     });
   });
@@ -60,3 +60,9 @@ function vHome() {
  <h3>Relatório do dia · ${fmt(rdt)}</h3>${repHtml()}${stkVisivel() ? stkHtml() : ''}
  <details class="card" style="margin-top:16px"><summary><b>Histórico de revisões</b></summary><div class="tw"><table><thead><tr><th>Revisão</th><th>Data</th><th>Descrição</th><th>Responsável</th></tr></thead><tbody><tr><td>1</td><td>25/04/2025</td><td>Publicação inicial</td><td>Nayara Gabrielli Borges de Alcantara</td></tr><tr><td>2</td><td>14/07/2026</td><td>Formatação da norma padrão CBA; inclusão de validação de dados; inclusão de identificação de cargas PV7.</td><td>Thais Luciane Vieira de Almeida</td></tr></tbody></table></div></details>`;
 }
+
+// Célula pendente: abre o formulário de novo apontamento; para quem só consulta (gestor, analista) é só um aviso, sem clique.
+const celPend = (k, txt) =>
+  canNew()
+    ? `<button class="cell pend" data-act="new" data-k="${k}">${txt}</button>`
+    : `<div class="cell pend">${txt}</div>`;
