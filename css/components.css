@@ -364,7 +364,7 @@ details summary {
     transform: translate(var(--dx), calc(var(--dy) + 60px)) rotate(var(--r));
   }
 }
-/* Com "reduzir movimento": mantém só o check se desenhando e o aparecer suave; sem confete nem deslocamentos. */
+/* Com "reduzir movimento": o pop do cartão vira fade e os textos só aparecem (sem deslocamento); check e confete seguem. */
 @media (prefers-reduced-motion: reduce) {
   .ok-card {
     animation: okfade 0.3s ease both;
@@ -373,8 +373,5 @@ details summary {
   .ok-s,
   .ok-h {
     animation-name: okin;
-  }
-  .ok-conf {
-    display: none;
   }
 }

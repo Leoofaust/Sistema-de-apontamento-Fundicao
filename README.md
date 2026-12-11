@@ -144,3 +144,12 @@ O sistema usa o Supabase para login e dados (veja `docs/banco-de-dados.md`).
 - `js/auth.js`: login, criar conta, recuperar senha e nova senha pelo Supabase Auth.
 - `vendor/supabase.js`: biblioteca oficial do Supabase (cópia local, o sistema funciona abrindo o `index.html`).
 - Nunca coloque senhas nem a chave `service_role` no código.
+
+
+## Instalar como aplicativo (PWA)
+
+O site pode ser instalado no celular e no computador: `manifest.webmanifest` (nome, cores e ícones), `sw.js` (service worker, rede primeiro com cópia reserva) e `js/pwa.js` (botão **Instalar app**).
+- **Android/Chrome:** aparece o botão "Instalar app" (topo) e "Instalar como aplicativo" (login). Também vale o menu ⋮ › Instalar app.
+- **iPhone/iPad (Safari):** o botão mostra o passo a passo: Compartilhar › Adicionar à Tela de Início.
+- Só funciona em `https` (o GitHub Pages serve). Abrindo o arquivo direto no computador, o botão não aparece.
+- Ícones em `img/icon-192.png`, `icon-512.png` e `icon-maskable-512.png`. Ao trocar arquivos, aumente o `?v=` do `index.html`.

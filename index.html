@@ -12,19 +12,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Relatório de turno</title>
 <!-- Ícone da página (aba do navegador e atalho no celular). -->
-<link rel="icon" type="image/svg+xml" href="img/favicon.svg?v=20261211h">
-<link rel="icon" type="image/png" href="img/favicon.png?v=20261211h">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=20261211h">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg?v=20261211i">
+<link rel="icon" type="image/png" href="img/favicon.png?v=20261211i">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=20261211i">
 <meta name="theme-color" content="#1b2b9e">
+<!-- Instalar como aplicativo (PWA): manifesto, ícones e ajustes para iPhone. -->
+<link rel="manifest" href="manifest.webmanifest?v=20261211i">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Turno">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <!-- Fontes: IBM Plex Sans. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <!-- Estilos, na ordem: cores, base, componentes, telas, login e responsivo (o último vence). -->
-<link rel="stylesheet" href="css/tokens.css?v=20261211h">
-<link rel="stylesheet" href="css/base.css?v=20261211h">
-<link rel="stylesheet" href="css/components.css?v=20261211h">
-<link rel="stylesheet" href="css/views.css?v=20261211h">
-<link rel="stylesheet" href="css/auth.css?v=20261211h">
-<link rel="stylesheet" href="css/responsive.css?v=20261211h">
+<link rel="stylesheet" href="css/tokens.css?v=20261211i">
+<link rel="stylesheet" href="css/base.css?v=20261211i">
+<link rel="stylesheet" href="css/components.css?v=20261211i">
+<link rel="stylesheet" href="css/views.css?v=20261211i">
+<link rel="stylesheet" href="css/auth.css?v=20261211i">
+<link rel="stylesheet" href="css/responsive.css?v=20261211i">
 </head>
 <body>
 <!-- ===== TELA DE LOGIN: cena animada à esquerda, formulários (entrar, criar conta, recuperar senha) à direita ===== -->
@@ -65,6 +71,7 @@
     <button class="pri full">Entrar</button>
     <p><button type="button" class="lnk" data-v="reset">Esqueci minha senha</button></p>
     <p>Ainda não tem conta? <button type="button" class="lnk" data-v="signup">Criar conta</button></p>
+    <p><button type="button" class="lnk pwa-btn" hidden>Instalar como aplicativo</button></p>
    </form>
    <form id="f-signup" hidden>
     <div class="hd"><img src="img/logo.png" alt="" width="52" height="52"><div><h1>Criar conta</h1><p class="sub">Preencha os dados para solicitar acesso</p></div></div>
@@ -106,7 +113,7 @@
 </nav>
 <!-- ===== ÁREA PRINCIPAL: cabeçalho, barra de filtros (#bar) e conteúdo da tela (#view) ===== -->
 <main id="app" hidden>
- <div class="top"><div><div class="crumb" id="tabt"></div><h1 id="h1"></h1></div><div class="tools"><span class="pill" id="demopill">Protótipo com dados de exemplo</span><div class="usr"><div class="who2"><b id="uname"></b><span id="urole"></span></div><button class="sec" id="logout" type="button">Sair</button></div></div></div>
+ <div class="top"><div><div class="crumb" id="tabt"></div><h1 id="h1"></h1></div><div class="tools"><button class="sec pwa-btn" type="button" hidden>Instalar app</button><span class="pill" id="demopill">Protótipo com dados de exemplo</span><div class="usr"><div class="who2"><b id="uname"></b><span id="urole"></span></div><button class="sec" id="logout" type="button">Sair</button></div></div></div>
  <div id="bar"></div>
  <div id="view"></div>
 </main>
@@ -115,26 +122,27 @@
 
 <!-- Scripts na ordem de dependência: constantes, utilitários, campos, cálculos, dados, estado,
      interface, roteador, telas, login e inicialização. Todos compartilham o escopo global. -->
-<script src="vendor/supabase.js?v=20261211h"></script>
-<script src="js/supabase-config.js?v=20261211h"></script>
-<script src="js/config.js?v=20261211h"></script>
-<script src="js/utils.js?v=20261211h"></script>
-<script src="js/schema.js?v=20261211h"></script>
-<script src="js/domain.js?v=20261211h"></script>
-<script src="js/data.js?v=20261211h"></script>
-<script src="js/state.js?v=20261211h"></script>
-<script src="js/db.js?v=20261211h"></script>
-<script src="js/ui.js?v=20261211h"></script>
-<script src="js/router.js?v=20261211h"></script>
-<script src="js/views/records.js?v=20261211h"></script>
-<script src="js/views/detail.js?v=20261211h"></script>
-<script src="js/views/form.js?v=20261211h"></script>
-<script src="js/views/report.js?v=20261211h"></script>
-<script src="js/views/home.js?v=20261211h"></script>
-<script src="js/views/insights.js?v=20261211h"></script>
-<script src="js/views/stock.js?v=20261211h"></script>
-<script src="js/views/members.js?v=20261211h"></script>
-<script src="js/auth.js?v=20261211h"></script>
-<script src="js/main.js?v=20261211h"></script>
+<script src="vendor/supabase.js?v=20261211i"></script>
+<script src="js/supabase-config.js?v=20261211i"></script>
+<script src="js/config.js?v=20261211i"></script>
+<script src="js/utils.js?v=20261211i"></script>
+<script src="js/schema.js?v=20261211i"></script>
+<script src="js/domain.js?v=20261211i"></script>
+<script src="js/data.js?v=20261211i"></script>
+<script src="js/state.js?v=20261211i"></script>
+<script src="js/db.js?v=20261211i"></script>
+<script src="js/ui.js?v=20261211i"></script>
+<script src="js/router.js?v=20261211i"></script>
+<script src="js/views/records.js?v=20261211i"></script>
+<script src="js/views/detail.js?v=20261211i"></script>
+<script src="js/views/form.js?v=20261211i"></script>
+<script src="js/views/report.js?v=20261211i"></script>
+<script src="js/views/home.js?v=20261211i"></script>
+<script src="js/views/insights.js?v=20261211i"></script>
+<script src="js/views/stock.js?v=20261211i"></script>
+<script src="js/views/members.js?v=20261211i"></script>
+<script src="js/auth.js?v=20261211i"></script>
+<script src="js/main.js?v=20261211i"></script>
+<script src="js/pwa.js?v=20261211i"></script>
 </body>
 </html>
