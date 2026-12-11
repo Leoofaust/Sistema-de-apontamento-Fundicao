@@ -48,16 +48,11 @@ function charts(r) {
     `<div class="leg"><span>A linha marca 100%.</span></div>`;
   // Lingote: produção de cada liga informada.
   if (r.proc == LI) {
-    const L = [
-      ['P1010', 'l1010'],
-      ['P1020', 'l1020'],
-      ['P1520', 'l1520'],
-      ['Concessões', 'lc']
-    ].filter(([, k]) => +r[k] > 0);
+    const L = [...lgArr(r).map(x => [x.liga, +x.t]), ['Concessões', +r.lc]].filter(([, v]) => v > 0);
     c +=
       `<h3>Produção por liga (t)</h3>` +
       (L.length
-        ? L.map(([a, k]) => bar(a, +r[k], pb(r), 'b', n1(+r[k]))).join('')
+        ? L.map(([a, v]) => bar(a, v, pb(r), 'b', n1(v))).join('')
         : '<p class="note">Nenhuma liga informada.</p>');
   }
   // Tarugo: tarugos liberados em cada carga.
@@ -106,14 +101,7 @@ function detCard(r, multi) {
       )
       .join('');
   if (r.proc == LI)
-    L += [
-      ['P1010', 'l1010'],
-      ['P1020', 'l1020'],
-      ['P1520', 'l1520'],
-      ['Concessões', 'lc']
-    ]
-      .map(([a, k]) => p(a + ' (t)', r[k]))
-      .join('');
+    L += [...lgArr(r).map(x => [x.liga, x.t]), ['Concessões', r.lc]].map(([a, v]) => p(a + ' (t)', v)).join('');
   L += '</div>';
   if (fornos(r.mach).length)
     L += `<h3>Limpeza dos fornos</h3><div class="grid2">${fornos(r.mach)

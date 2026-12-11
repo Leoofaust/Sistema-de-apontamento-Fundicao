@@ -31,7 +31,7 @@ if (!SB) {
         // pp = produção planejada do turno; q = produção realizada de exemplo (75% a 125% do planejado).
         const pp = [76, 77, 77][s],
           q = Math.round(pp * (0.75 + (k % 6) * 0.1));
-        // Um apontamento. As chaves seguem schema.js (cp/pp = planejado, c1c.. = cargas, l1010.. = ligas, etc.).
+        // Um apontamento. As chaves seguem schema.js (cp/pp = planejado, c1c.. = cargas, ligas = lista de ligas, etc.).
         recs.push({
           id: id++,
           date: ds,
@@ -51,9 +51,7 @@ if (!SB) {
           c3c: '',
           c3l: '',
           c3t: '',
-          l1010: '',
-          l1020: q,
-          l1520: '',
+          ligas: M.p == LI ? [{liga: 'P1020', t: q}] : [],
           lc: '',
           f0s: 'Sim',
           f0q: '',
@@ -73,7 +71,7 @@ if (!SB) {
   recs[recs.length - 1].hist.push({
     by: 'Marta Souza',
     at: Date.now() - 36e5,
-    ch: [['Liga P1020 (t)', '76', '80']]
+    ch: [['Produção por liga (t)', 'P1020: 76 t', 'P1020: 80 t']]
   });
 }
 // Estoque de tarugos de exemplo: [identidade, liga, peças vazadas].

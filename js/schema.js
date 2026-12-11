@@ -2,7 +2,8 @@
    schema.js — Campos do formulário
    Cada campo é uma lista: [chave, rótulo, tipo, processos em que aparece].
    Tipos: 'text', 'number', 'textarea', 'sel' (Sim/Não), 'sel2' (Conforme/Irregular),
-          'h' (título de seção) e 'calc' (campo calculado, somente leitura).
+          'h' (título de seção), 'calc' (campo calculado, somente leitura) e 'ligas' (lista de ligas com
+          quantidade, guardada como [{liga, t}]).
    Processos vazio ('') = aparece para todos. Um asterisco (*) no rótulo = obrigatório.
    ========================================================================== */
 
@@ -28,9 +29,7 @@ const F = [
   ['rlT', 'Carga realizada', 'calc', T],
   ['', 'Produção', 'h', LI + ',' + V],
   ['pp', 'Produção planejada (t) *', 'number', LI + ',' + V],
-  ['l1010', 'Liga P1010 (t)', 'number', LI],
-  ['l1020', 'Liga P1020 (t)', 'number', LI],
-  ['l1520', 'Liga P1520 (t)', 'number', LI],
+  ['ligas', 'Produção por liga (t)', 'ligas', LI],
   ['lc', 'Concessões (t)', 'number', LI],
   ['rlL', 'Produção realizada (t)', 'calc', LI],
   ['vb', 'Produção realizada (t)', 'number', V],

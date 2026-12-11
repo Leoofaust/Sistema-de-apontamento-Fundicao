@@ -44,6 +44,22 @@ const FORNOS = {
 // Fornos da máquina informada (lista vazia se ela não tem forno cadastrado).
 const fornos = m => FORNOS[m] || [];
 
+// Ligas de cada lingoteira (aparecem na lista de produção por liga do formulário).
+const LIGAS = {
+  'Lingoteira 1': ['P1010', 'P1010 D', 'P1020', 'P1020 SOW', 'P1010 SOW', 'P1520', 'P5020'],
+  'Lingoteira 2': [
+    ...['P1010', 'P1010 D', 'P1020', 'P1020 SOW', 'P1010 SOW', 'P1520', 'P5020'],
+    ...Array.from({length: 11}, (_, i) => 'A356 ' + String(i + 2).padStart(2, '0')),
+    'A413 03',
+    'ALSICUMG 02',
+    'AC4CH 02'
+  ]
+};
+// Ligas incluídas pelos operadores: [{m: máquina, n: nome}]. Vêm do banco (dbLoad) e valem para todos.
+let ligasExtra = [];
+// Todas as ligas da máquina: as fixas (LIGAS) e depois as incluídas pelos operadores.
+const ligasDe = m => [...(LIGAS[m] || []), ...ligasExtra.filter(x => x.m == m && !(LIGAS[m] || []).includes(x.n)).map(x => x.n)];
+
 // Lista "achatada" de máquinas: [{p: 'Lingote', m: 'Lingoteira 1'}, ...].
 // É a base para filtros e para montar o relatório do dia.
 const MS = Object.entries(MACH).flatMap(([p, l]) => l.map(m => ({p, m})));

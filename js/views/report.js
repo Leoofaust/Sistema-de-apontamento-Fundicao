@@ -43,14 +43,15 @@ function repHtml() {
       }
       if (x.p == LI) {
         // Lingote: quantidade de cada liga (t).
-        det = [
-          ['P1010', 'l1010'],
-          ['P1020', 'l1020'],
-          ['P1520', 'l1520'],
-          ['Concessões', 'lc']
-        ]
-          .map(([nome, chave]) => row(nome + ' (t)', r => r[chave]))
-          .join('');
+        // Uma linha para cada liga que aparece em algum turno do dia, mais as concessões.
+        const nomes = [...new Set(col.flatMap(r => (r ? lgArr(r).map(a => a.liga) : [])))];
+        det =
+          [
+            ...(nomes.length ? nomes : ['Ligas']).map(nome =>
+              row(nome + ' (t)', r => (lgArr(r).find(a => a.liga == nome) || {}).t)
+            ),
+            row('Concessões (t)', r => r.lc)
+          ].join('');
       }
       if (fornos(x.m).length) {
         // Limpeza dos fornos da máquina (situação, quantidade e observação).

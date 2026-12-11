@@ -26,6 +26,7 @@ document.addEventListener('click', e => {
   } else if (t.act == 'back') edit ? go('det', {sel: edit}) : go('list');
   else if (t.act == 'edit') go('form', {edit: +t.id});
   else if (t.act == 'save') save();
+  else if (t.act.startsWith('lg')) lgAct(t);
   else if (t.act == 'ins') go('ins');
   else if (t.act == 'rd') {
     flt.r = t.d;
@@ -98,6 +99,15 @@ $('view').addEventListener('input', e => {
     return;
   }
   if (pg != 'form') return;
+  // Lista de ligas: ao escolher "+ Incluir outra liga…" a linha vira um campo de texto.
+  if (e.target.classList.contains('lgs') && e.target.value == '__new') {
+    lgRead();
+    const i = [...document.querySelectorAll('#lg_rows .lgrow')].indexOf(e.target.closest('.lgrow'));
+    LG[i].nw = true;
+    LG[i].n = '';
+    lgDraw();
+    return live();
+  }
   if (e.target.id == 'f_proc') {
     const m = $('f_mach');
     m.innerHTML =

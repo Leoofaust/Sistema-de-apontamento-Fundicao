@@ -36,7 +36,7 @@ function toDb(val, proc) {
   const o = {};
   FF.filter(f => has(f, proc)).forEach(([k]) => {
     const v = val(k);
-    o[k] = v === '' ? null : DB_NUM.includes(k) ? Number(v) : v;
+    o[k] = k == 'ligas' ? lgArr({ligas: v}) : v === '' ? null : DB_NUM.includes(k) ? Number(v) : v;
   });
   return o;
 }
@@ -60,10 +60,12 @@ function dbErro(e) {
   if (/Failed to fetch|NetworkError/i.test(m)) return 'Sem conexão com o servidor. Tente de novo.';
   return 'Não foi possível concluir. Tente novamente.';
 }
+// Valor de um campo no histórico de alterações, em texto (a lista de ligas vira "P1010: 20 t · ...").
+const dbVal = (campo, v) => (v == null ? 'vazio' : campo == 'ligas' ? lgTxt(v) || 'vazio' : String(v));
 // Carrega apontamentos, histórico e estoque para a memória (recs e stock).
 async function dbLoad() {
   const ini = iso(day(DB_DIAS));
-  const [ap, hi, es, rv] = await Promise.all([
+  const [ap, hi, es, rv, lg] = await Promise.all([
     dbAll(() => SB.from('apontamentos').select('*').gte('data', ini).order('id')),
     dbAll(() =>
       SB.from('historico_alteracoes')
@@ -72,8 +74,10 @@ async function dbLoad() {
         .order('em')
     ),
     dbAll(() => SB.from('estoque_tarugos').select('*').gte('dia', ini).order('dia').order('box')),
-    dbAll(() => SB.from('revisoes_procedimento').select('*').order('numero'))
+    dbAll(() => SB.from('revisoes_procedimento').select('*').order('numero')),
+    dbAll(() => SB.from('ligas_lingote').select('maquina,nome').order('id'))
   ]);
+  ligasExtra = lg.map(x => ({m: x.maquina, n: x.nome}));
   revs = rv.map(x => ({n: x.numero, data: x.data, desc: x.descricao, resp: x.responsavel}));
   recs = ap.map(fromDb);
   const byId = new Map(recs.map(r => [r.id, r]));
@@ -85,8 +89,8 @@ async function dbLoad() {
         at: Date.parse(h.em),
         ch: h.mudancas.map(c => [
           rotulo(c.campo, DB_LABEL[c.campo] || c.campo, r.mach),
-          c.antes == null ? 'vazio' : String(c.antes),
-          c.depois == null ? 'vazio' : String(c.depois)
+          dbVal(c.campo, c.antes),
+          dbVal(c.campo, c.depois)
         ])
       });
   });
@@ -163,4 +167,13 @@ async function dbAddRev(data, descricao) {
   const {error} = await SB.from('revisoes_procedimento').insert({data, descricao});
   if (error) throw error;
   await dbLoad();
+}
+
+// Inclui uma liga nova na lista da lingoteira (vale para todos os usuários). Se já existe, não faz nada.
+async function dbAddLiga(m, n) {
+  if (SB) {
+    const {error} = await SB.from('ligas_lingote').insert({maquina: m, nome: n});
+    if (error && error.code != '23505') throw error;
+  }
+  if (!ligasExtra.some(x => x.m == m && x.n == n)) ligasExtra.push({m, n});
 }

@@ -13,6 +13,7 @@ A proteção dos dados é feita pelo próprio banco (RLS, restrições e gatilho
 | `apontamentos` | Um apontamento por data + turno + máquina (único). Colunas com os mesmos nomes das chaves do JS (`cp`, `pp`, `l1020`…). |
 | `historico_alteracoes` | Quem alterou, quando e o que mudou (campo, antes, depois). Gravado por gatilho, o app não escreve nela. |
 | `estoque_tarugos` | Estoque por dia, 8 boxes (chave `dia + box`). |
+| `ligas_lingote` | Ligas incluídas pelos operadores na lista de cada lingoteira (valem para todos). Operador e mestre incluem; ninguém edita ou apaga pelo sistema. |
 | `revisoes_procedimento` | Histórico de revisões do formulário. Só mestre e analista incluem; ninguém altera ou apaga. Número, responsável e autor vêm do banco. |
 | `perfil_inicial` | E-mails que já nascem com um papel (hoje: o usuário mestre). Sem acesso pela API. |
 | `dominios_permitidos` | Domínios de e-mail que podem criar conta (hoje: `cba.com.br`). Sem acesso pela API. |
@@ -66,3 +67,5 @@ ritmo, cargas ou ligas, fornos, empilhadeira, ocorrência e, nas alterações, o
   Sem esse segredo (ou sem destino para o processo) nada é enviado e o salvamento funciona normalmente.
 - **Segurança:** o gatilho (`private.apontamento_notificar`) usa `pg_net` e um segredo interno do Vault; a função só aceita chamadas com esse segredo.
   O envio é assíncrono e nunca impede o operador de salvar.
+
+- **Ligas do Lingote:** a produção por liga fica em `apontamentos.ligas`, uma lista `[{"liga":"P1010","t":20}]` validada pelo banco (até 30 itens, quantidade ≥ 0). As colunas antigas `l1010`, `l1020` e `l1520` não são mais usadas; os valores já gravados foram copiados para a nova lista. As ligas fixas de cada lingoteira estão em `LIGAS` (`js/config.js`).
