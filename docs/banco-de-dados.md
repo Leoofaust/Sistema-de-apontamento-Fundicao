@@ -13,7 +13,7 @@ A proteção dos dados é feita pelo próprio banco (RLS, restrições e gatilho
 | `apontamentos` | Um apontamento por data + turno + máquina (único). Colunas com os mesmos nomes das chaves do JS (`cp`, `pp`, `l1020`…). |
 | `historico_alteracoes` | Quem alterou, quando e o que mudou (campo, antes, depois). Gravado por gatilho, o app não escreve nela. |
 | `estoque_tarugos` | Estoque por dia, 8 boxes (chave `dia + box`). |
-| `ligas_lingote` | Ligas incluídas pelos operadores na lista de cada lingoteira (valem para todos). Operador e mestre incluem; ninguém edita ou apaga pelo sistema. |
+| `ligas_maquina` | Ligas incluídas pelos operadores na lista de cada lingoteira e do Properzi 3 (valem para todos). Operador e mestre incluem; ninguém edita ou apaga pelo sistema. |
 | `revisoes_procedimento` | Histórico de revisões do formulário. Só mestre e analista incluem; ninguém altera ou apaga. Número, responsável e autor vêm do banco. |
 | `perfil_inicial` | E-mails que já nascem com um papel (hoje: o usuário mestre). Sem acesso pela API. |
 | `dominios_permitidos` | Domínios de e-mail que podem criar conta (hoje: `cba.com.br`). Sem acesso pela API. |
@@ -70,4 +70,4 @@ ritmo, cargas ou ligas, fornos, empilhadeira, ocorrência e, nas alterações, o
 
 - **Ligas do Lingote:** a produção por liga fica em `apontamentos.ligas`, uma lista `[{"liga":"P1010","t":20}]` validada pelo banco (até 30 itens, quantidade ≥ 0). As colunas antigas `l1010`, `l1020` e `l1520` não são mais usadas; os valores já gravados foram copiados para a nova lista. As ligas fixas de cada lingoteira estão em `LIGAS` (`js/config.js`).
 
-- **Vergalhão (Properzi 3):** `v1l`…`v3n` (liga, resistência, corrida e rolos de cada carga), `q_rej`…`q_ret` (pernas do RM, em t) e `rol_emb`, `rol_res` (rolos enviados para embalagem e para resfriamento). Todos opcionais, com quantidades ≥ 0.
+- **Vergalhão (Properzi 3):** `cargas_v` (lista `[{"liga","resistencia","corrida","rolos"}]`, até 20 cargas; as ligas 1350 e 8176 estão em `LIGAS`, `js/config.js`), `q_rej`…`q_ret` (pernas do RM, em t) e `rol_emb`, `rol_res` (rolos enviados para embalagem e para resfriamento). Todos opcionais, com quantidades ≥ 0.

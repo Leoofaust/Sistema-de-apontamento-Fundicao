@@ -196,3 +196,11 @@
     animation: none !important;
   }
 }
+@media (max-width: 720px) {
+  .lgcar {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+  .lgcar .lgn1 {
+    grid-column: 1 / -1;
+  }
+}

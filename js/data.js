@@ -54,14 +54,10 @@ if (!SB) {
           ligas: M.p == LI ? [{liga: 'P1020', t: q}] : [],
           ...(M.p == V
             ? {
-                v1l: '1350',
-                v1r: 'H14',
-                v1c: '' + (2300 + k),
-                v1n: 6,
-                v2l: k % 3 ? '' : '1350',
-                v2r: k % 3 ? '' : 'H14',
-                v2c: k % 3 ? '' : '' + (2400 + k),
-                v2n: k % 3 ? '' : 5,
+                cargas_v: [
+                  {liga: '1350', resistencia: 'H14', corrida: '' + (2300 + k), rolos: 6},
+                  ...(k % 3 ? [] : [{liga: '8176', resistencia: 'H14', corrida: '' + (2400 + k), rolos: 5}])
+                ],
                 q_rej: k % 4 ? '' : 0.8,
                 q_rol: 0.3,
                 q_set: k % 5 ? '' : 1.2,

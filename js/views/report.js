@@ -55,15 +55,10 @@ function repHtml() {
       }
       if (x.p == V) {
         // Vergalhão: cargas, pernas do RM e rolos.
+        const nc = Math.max(1, ...col.map(r => (r ? cvArr(r).length : 0)));
         det =
-          [1, 2, 3]
-            .map(i =>
-              row('Carga ' + i, r =>
-                [r['v' + i + 'l'], r['v' + i + 'r'], r['v' + i + 'c'], r['v' + i + 'n'] && r['v' + i + 'n'] + ' rolos']
-                  .filter(Boolean)
-                  .join(' · ')
-              )
-            )
+          Array.from({length: nc}, (_, i) => i)
+            .map(i => row('Carga ' + (i + 1), r => (cvArr(r)[i] ? cvTxt(cvArr(r)[i]) : '')))
             .join('') +
           PERNAS.map(([nome, k]) => row(nome + ' (t)', r => r[k])).join('') +
           row('Rolos enviados para embalagem', r => r.rol_emb) +

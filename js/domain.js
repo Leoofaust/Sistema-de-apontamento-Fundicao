@@ -7,15 +7,20 @@
 // Tarugo: número de cargas com corrida preenchida (0 a 3).
 const cb = r => [1, 2, 3].filter(i => r['c' + i + 'c']).length;
 
-// Lista de ligas do registro como array [{liga, t}] (no formulário ela vem como texto JSON).
-const lgArr = r => {
+// Lista guardada em um campo do registro (k = 'ligas' ou 'cargas_v') como array. No formulário ela vem como texto JSON.
+const listaArr = (r, k) => {
   try {
-    const a = typeof r.ligas == 'string' ? JSON.parse(r.ligas || '[]') : r.ligas;
+    const a = typeof r[k] == 'string' ? JSON.parse(r[k] || '[]') : r[k];
     return Array.isArray(a) ? a : [];
   } catch (e) {
     return [];
   }
 };
+// Ligas do Lingote [{liga, t}] e cargas do Vergalhão [{liga, resistencia, corrida, rolos}].
+const lgArr = r => listaArr(r, 'ligas');
+const cvArr = r => listaArr(r, 'cargas_v');
+// Uma carga do Vergalhão em texto: "1350 · H14 · 2501 · 6 rolos".
+const cvTxt = x => [x.liga, x.resistencia, x.corrida, x.rolos != null && x.rolos !== '' && x.rolos + ' rolos'].filter(Boolean).join(' · ');
 // Ligas em texto: "P1010: 20 t · P1020: 5 t" (histórico de alterações).
 const lgTxt = a => (a || []).map(x => `${x.liga}: ${x.t} t`).join(' · ');
 // Lingote: soma das ligas e das concessões, em toneladas.

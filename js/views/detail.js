@@ -105,21 +105,9 @@ function detCard(r, multi) {
   L += '</div>';
   // Vergalhão: cargas (liga, resistência, corrida, rolos), pernas do RM e rolos.
   if (r.proc == V) {
-    const cg = [1, 2, 3].filter(i => ['l', 'r', 'c', 'n'].some(s => r['v' + i + s]));
+    const cg = cvArr(r);
     L += `<h3>Cargas</h3><div class="grid2">${
-      cg.length
-        ? cg
-            .map(i =>
-              p(
-                'Carga ' + i,
-                [r['v' + i + 'l'], r['v' + i + 'r'], r['v' + i + 'c'], r['v' + i + 'n'] && r['v' + i + 'n'] + ' rolos']
-                  .filter(Boolean)
-                  .join(' · '),
-                1
-              )
-            )
-            .join('')
-        : p('Cargas', 'Nenhuma carga informada.', 1)
+      cg.length ? cg.map((x, i) => p('Carga ' + (i + 1), cvTxt(x), 1)).join('') : p('Cargas', 'Nenhuma carga informada.', 1)
     }</div>`;
     const pn = PERNAS.filter(([, k]) => +r[k] > 0);
     L += `<h3>Pernas do RM (t)</h3><div class="grid2">${pn.length ? pn.map(([a, k]) => p(a, n1(+r[k]))).join('') : p('Pernas do RM', 'Nenhuma informada.', 1)}</div>`;

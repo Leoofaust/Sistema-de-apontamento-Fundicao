@@ -36,7 +36,7 @@ function toDb(val, proc) {
   const o = {};
   FF.filter(f => has(f, proc)).forEach(([k]) => {
     const v = val(k);
-    o[k] = k == 'ligas' ? lgArr({ligas: v}) : v === '' ? null : DB_NUM.includes(k) ? Number(v) : v;
+    o[k] = k == 'ligas' || k == 'cargas_v' ? listaArr({[k]: v}, k) : v === '' ? null : DB_NUM.includes(k) ? Number(v) : v;
   });
   return o;
 }
@@ -61,7 +61,7 @@ function dbErro(e) {
   return 'Não foi possível concluir. Tente novamente.';
 }
 // Valor de um campo no histórico de alterações, em texto (a lista de ligas vira "P1010: 20 t · ...").
-const dbVal = (campo, v) => (v == null ? 'vazio' : campo == 'ligas' ? lgTxt(v) || 'vazio' : String(v));
+const dbVal = (campo, v) => (v == null ? 'vazio' : campo == 'ligas' ? lgTxt(v) || 'vazio' : campo == 'cargas_v' ? v.map(cvTxt).join(' | ') || 'vazio' : String(v));
 // Carrega apontamentos, histórico e estoque para a memória (recs e stock).
 async function dbLoad() {
   const ini = iso(day(DB_DIAS));
@@ -75,7 +75,7 @@ async function dbLoad() {
     ),
     dbAll(() => SB.from('estoque_tarugos').select('*').gte('dia', ini).order('dia').order('box')),
     dbAll(() => SB.from('revisoes_procedimento').select('*').order('numero')),
-    dbAll(() => SB.from('ligas_lingote').select('maquina,nome').order('id'))
+    dbAll(() => SB.from('ligas_maquina').select('maquina,nome').order('id'))
   ]);
   ligasExtra = lg.map(x => ({m: x.maquina, n: x.nome}));
   revs = rv.map(x => ({n: x.numero, data: x.data, desc: x.descricao, resp: x.responsavel}));
@@ -169,10 +169,10 @@ async function dbAddRev(data, descricao) {
   await dbLoad();
 }
 
-// Inclui uma liga nova na lista da lingoteira (vale para todos os usuários). Se já existe, não faz nada.
+// Inclui uma liga nova na lista da máquina (lingoteira ou Properzi 3) (vale para todos os usuários). Se já existe, não faz nada.
 async function dbAddLiga(m, n) {
   if (SB) {
-    const {error} = await SB.from('ligas_lingote').insert({maquina: m, nome: n});
+    const {error} = await SB.from('ligas_maquina').insert({maquina: m, nome: n});
     if (error && error.code != '23505') throw error;
   }
   if (!ligasExtra.some(x => x.m == m && x.n == n)) ligasExtra.push({m, n});

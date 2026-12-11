@@ -44,8 +44,9 @@ const FORNOS = {
 // Fornos da máquina informada (lista vazia se ela não tem forno cadastrado).
 const fornos = m => FORNOS[m] || [];
 
-// Ligas de cada lingoteira (aparecem na lista de produção por liga do formulário).
+// Ligas de cada máquina: lingoteiras (produção por liga) e Properzi 3 (liga de cada carga).
 const LIGAS = {
+  'Properzi 3': ['1350', '8176'],
   'Lingoteira 1': ['P1010', 'P1010 D', 'P1020', 'P1020 SOW', 'P1010 SOW', 'P1520', 'P5020'],
   'Lingoteira 2': [
     ...['P1010', 'P1010 D', 'P1020', 'P1020 SOW', 'P1010 SOW', 'P1520', 'P5020'],

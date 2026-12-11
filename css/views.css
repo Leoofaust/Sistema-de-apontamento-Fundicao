@@ -424,3 +424,13 @@ i.rd {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px 18px;
 }
+
+/* Cargas do Vergalhão: título da carga, liga, resistência, corrida, rolos e botão de remover na mesma linha. */
+.lgcar {
+  grid-template-columns: 62px minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.7fr) auto;
+  align-items: center;
+}
+.lgn1 {
+  font: 600 14px var(--b);
+  color: var(--accent);
+}
