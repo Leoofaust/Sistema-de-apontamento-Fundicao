@@ -10,14 +10,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Segurança: só carrega scripts do próprio site; conecta apenas ao Supabase deste projeto; sem plugins nem formulários externos. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://sshaouvgedbgiayfkkyi.supabase.co wss://sshaouvgedbgiayfkkyi.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Relatório de turno</title>
 <!-- Ícone da página (aba do navegador e atalho no celular). -->
-<link rel="icon" type="image/svg+xml" href="img/favicon.svg?v=20261211i">
-<link rel="icon" type="image/png" href="img/favicon.png?v=20261211i">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=20261211i">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg?v=20261211j">
+<link rel="icon" type="image/png" href="img/favicon.png?v=20261211j">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=20261211j">
 <meta name="theme-color" content="#1b2b9e">
 <!-- Instalar como aplicativo (PWA): manifesto, ícones e ajustes para iPhone. -->
-<link rel="manifest" href="manifest.webmanifest?v=20261211i">
+<link rel="manifest" href="manifest.webmanifest?v=20261211j">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Turno">
@@ -25,12 +28,12 @@
 <!-- Fontes: IBM Plex Sans. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <!-- Estilos, na ordem: cores, base, componentes, telas, login e responsivo (o último vence). -->
-<link rel="stylesheet" href="css/tokens.css?v=20261211i">
-<link rel="stylesheet" href="css/base.css?v=20261211i">
-<link rel="stylesheet" href="css/components.css?v=20261211i">
-<link rel="stylesheet" href="css/views.css?v=20261211i">
-<link rel="stylesheet" href="css/auth.css?v=20261211i">
-<link rel="stylesheet" href="css/responsive.css?v=20261211i">
+<link rel="stylesheet" href="css/tokens.css?v=20261211j">
+<link rel="stylesheet" href="css/base.css?v=20261211j">
+<link rel="stylesheet" href="css/components.css?v=20261211j">
+<link rel="stylesheet" href="css/views.css?v=20261211j">
+<link rel="stylesheet" href="css/auth.css?v=20261211j">
+<link rel="stylesheet" href="css/responsive.css?v=20261211j">
 </head>
 <body>
 <!-- ===== TELA DE LOGIN: cena animada à esquerda, formulários (entrar, criar conta, recuperar senha) à direita ===== -->
@@ -122,27 +125,27 @@
 
 <!-- Scripts na ordem de dependência: constantes, utilitários, campos, cálculos, dados, estado,
      interface, roteador, telas, login e inicialização. Todos compartilham o escopo global. -->
-<script src="vendor/supabase.js?v=20261211i"></script>
-<script src="js/supabase-config.js?v=20261211i"></script>
-<script src="js/config.js?v=20261211i"></script>
-<script src="js/utils.js?v=20261211i"></script>
-<script src="js/schema.js?v=20261211i"></script>
-<script src="js/domain.js?v=20261211i"></script>
-<script src="js/data.js?v=20261211i"></script>
-<script src="js/state.js?v=20261211i"></script>
-<script src="js/db.js?v=20261211i"></script>
-<script src="js/ui.js?v=20261211i"></script>
-<script src="js/router.js?v=20261211i"></script>
-<script src="js/views/records.js?v=20261211i"></script>
-<script src="js/views/detail.js?v=20261211i"></script>
-<script src="js/views/form.js?v=20261211i"></script>
-<script src="js/views/report.js?v=20261211i"></script>
-<script src="js/views/home.js?v=20261211i"></script>
-<script src="js/views/insights.js?v=20261211i"></script>
-<script src="js/views/stock.js?v=20261211i"></script>
-<script src="js/views/members.js?v=20261211i"></script>
-<script src="js/auth.js?v=20261211i"></script>
-<script src="js/main.js?v=20261211i"></script>
-<script src="js/pwa.js?v=20261211i"></script>
+<script src="vendor/supabase.js?v=20261211j"></script>
+<script src="js/supabase-config.js?v=20261211j"></script>
+<script src="js/config.js?v=20261211j"></script>
+<script src="js/utils.js?v=20261211j"></script>
+<script src="js/schema.js?v=20261211j"></script>
+<script src="js/domain.js?v=20261211j"></script>
+<script src="js/data.js?v=20261211j"></script>
+<script src="js/state.js?v=20261211j"></script>
+<script src="js/db.js?v=20261211j"></script>
+<script src="js/ui.js?v=20261211j"></script>
+<script src="js/router.js?v=20261211j"></script>
+<script src="js/views/records.js?v=20261211j"></script>
+<script src="js/views/detail.js?v=20261211j"></script>
+<script src="js/views/form.js?v=20261211j"></script>
+<script src="js/views/report.js?v=20261211j"></script>
+<script src="js/views/home.js?v=20261211j"></script>
+<script src="js/views/insights.js?v=20261211j"></script>
+<script src="js/views/stock.js?v=20261211j"></script>
+<script src="js/views/members.js?v=20261211j"></script>
+<script src="js/auth.js?v=20261211j"></script>
+<script src="js/main.js?v=20261211j"></script>
+<script src="js/pwa.js?v=20261211j"></script>
 </body>
 </html>
