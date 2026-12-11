@@ -48,3 +48,17 @@ Para liberar outro domínio: `insert into public.dominios_permitidos values ('ou
 ## Modo demonstração
 
 Com `SUPABASE_URL` vazio em `js/supabase-config.js`, o sistema roda com dados de exemplo em memória e contas de demonstração.
+
+## Aviso de ocorrência no Teams
+
+Quando um apontamento é **criado ou alterado** e tem ocorrência, o banco chama a função `notificar-ocorrencia`
+(`supabase/functions/notificar-ocorrencia/index.ts`), que envia ao Teams um resumo analítico (identificação, planejado x realizado,
+ritmo, cargas ou ligas, fornos, empilhadeira, ocorrência e, nas alterações, o antes → depois e quem alterou).
+
+- **Conta como ocorrência:** texto no campo de ocorrências (exceto "Sem ocorrências" e equivalentes), forno com limpeza "Não" ou empilhadeira "Irregular".
+- **Destinos por processo:** segredo `TEAMS_DESTINOS` (Supabase → Edge Functions → Secrets), em JSON. Cada endereço é um fluxo do Teams
+  (Workflows) "Quando uma solicitação web for recebida":
+  `{"Lingote": ["https://..."], "Tarugo": ["https://...", "https://..."], "Vergalhão": ["https://..."]}`
+  Sem esse segredo (ou sem destino para o processo) nada é enviado e o salvamento funciona normalmente.
+- **Segurança:** o gatilho (`private.apontamento_notificar`) usa `pg_net` e um segredo interno do Vault; a função só aceita chamadas com esse segredo.
+  O envio é assíncrono e nunca impede o operador de salvar.
