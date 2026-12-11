@@ -382,3 +382,8 @@ i.rd {
 .mtit h2 {
   font: 600 17px var(--b);
 }
+/* Histórico de revisões: campo para incluir uma nova revisão (usuário mestre). */
+.revnew {
+  padding: 18px;
+  border-top: 1px solid var(--line2);
+}

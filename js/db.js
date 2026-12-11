@@ -63,7 +63,7 @@ function dbErro(e) {
 // Carrega apontamentos, histórico e estoque para a memória (recs e stock).
 async function dbLoad() {
   const ini = iso(day(DB_DIAS));
-  const [ap, hi, es] = await Promise.all([
+  const [ap, hi, es, rv] = await Promise.all([
     dbAll(() => SB.from('apontamentos').select('*').gte('data', ini).order('id')),
     dbAll(() =>
       SB.from('historico_alteracoes')
@@ -71,8 +71,10 @@ async function dbLoad() {
         .gte('apontamentos.data', ini)
         .order('em')
     ),
-    dbAll(() => SB.from('estoque_tarugos').select('*').gte('dia', ini).order('dia').order('box'))
+    dbAll(() => SB.from('estoque_tarugos').select('*').gte('dia', ini).order('dia').order('box')),
+    dbAll(() => SB.from('revisoes_procedimento').select('*').order('numero'))
   ]);
+  revs = rv.map(x => ({n: x.numero, data: x.data, desc: x.descricao, resp: x.responsavel}));
   recs = ap.map(fromDb);
   const byId = new Map(recs.map(r => [r.id, r]));
   hi.forEach(h => {
@@ -155,4 +157,10 @@ async function dbSaveStock(dia, boxes) {
     const {error} = await SB.from('estoque_tarugos').delete().eq('dia', dia).in('box', empty);
     if (error) throw error;
   }
+}
+// Inclui uma nova revisão do procedimento (só o mestre). O banco define número e responsável.
+async function dbAddRev(data, descricao) {
+  const {error} = await SB.from('revisoes_procedimento').insert({data, descricao});
+  if (error) throw error;
+  await dbLoad();
 }

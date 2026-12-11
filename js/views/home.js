@@ -53,12 +53,12 @@ function vHome() {
     });
   });
   $('view').innerHTML =
-    `<div class="card doc"><b>Formulário de gestão da qualidade</b> · FGQ-CBA-AL-FUN-0013 · Revisão 1 – 01/10/2026 · Fundição Geral · Vigente</div>
+    `<div class="card doc"><b>Formulário de gestão da qualidade</b> · FGQ-CBA-AL-FUN-0013 · Revisão ${revs.length ? revs[revs.length - 1].n + ' – ' + fmt(revs[revs.length - 1].data) + '/' + revs[revs.length - 1].data.slice(0, 4) : '–'} · Fundição Geral · Vigente</div>
  <div class="acts" style="margin:0 0 14px"><button class="pri" data-act="ins">Insights</button></div>
  <div class="kpis"><div class="kp"><b>${done.length}</b><span>Realizados</span></div><div class="kp"><b>${pend.length}</b><span>Pendentes</span></div><div class="kp"><b>${alt.length}</b><span>Alterados</span></div><div class="kp"><b>${n1(avg)}${avg == null ? '' : '%'}</b><span>Ritmo médio</span></div></div>
  <h3>Turnos dos últimos 3 dias</h3><div class="card tw" style="padding:16px">${g}</div><div class="leg" style="margin:8px 0"><span class="chip g">Realizado</span><span class="chip al">Alterado</span><span class="chip pn">Pendente</span><span>Clique na data para ver o relatório do dia.</span></div>
  <h3>Relatório do dia · ${fmt(rdt)}</h3>${repHtml()}${stkVisivel() ? stkHtml() : ''}
- <details class="card" style="margin-top:16px"><summary><b>Histórico de revisões</b></summary><div class="tw"><table><thead><tr><th>Revisão</th><th>Data</th><th>Descrição</th><th>Responsável</th></tr></thead><tbody><tr><td>1</td><td>25/04/2025</td><td>Publicação inicial</td><td>Nayara Gabrielli Borges de Alcantara</td></tr><tr><td>2</td><td>14/07/2026</td><td>Formatação da norma padrão CBA; inclusão de validação de dados; inclusão de identificação de cargas PV7.</td><td>Thais Luciane Vieira de Almeida</td></tr></tbody></table></div></details>`;
+ ${revHtml()}`;
 }
 
 // Célula pendente: abre o formulário de novo apontamento; para quem só consulta (gestor, analista) é só um aviso, sem clique.
@@ -66,3 +66,18 @@ const celPend = (k, txt) =>
   canNew()
     ? `<button class="cell pend" data-act="new" data-k="${k}">${txt}</button>`
     : `<div class="cell pend">${txt}</div>`;
+
+// Histórico de revisões do formulário: tabela e, para o usuário mestre, o campo para incluir uma nova revisão.
+function revHtml() {
+  const L = revs
+    .map(
+      r =>
+        `<tr><td>${r.n}</td><td>${fmt(r.data)}/${r.data.slice(0, 4)}</td><td>${esc(r.desc)}</td><td>${esc(r.resp)}</td></tr>`
+    )
+    .join('');
+  const novo =
+    role() == 'mestre'
+      ? `<div class="revnew"><h3 class="stt">Incluir nova revisão</h3><div class="grid2"><label class="fl">Data <span class="req">*</span><input type="date" id="rv_data" value="${iso(day(0))}"></label><label class="fl">Responsável<input value="${esc(ME)}" disabled></label><label class="fl wide">Descrição da revisão <span class="req">*</span><textarea id="rv_desc" rows="3" maxlength="1000" placeholder="O que mudou nesta revisão do procedimento"></textarea></label></div><div class="acts"><button class="pri" data-act="addrev">Incluir revisão ${revs.length + 1}</button></div></div>`
+      : '';
+  return `<details class="card" style="margin-top:16px"><summary><b>Histórico de revisões</b></summary><div class="tw"><table><thead><tr><th>Revisão</th><th>Data</th><th>Descrição</th><th>Responsável</th></tr></thead><tbody>${L}</tbody></table></div>${novo}</details>`;
+}

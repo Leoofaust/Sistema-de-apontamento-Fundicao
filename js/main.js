@@ -30,6 +30,7 @@ document.addEventListener('click', e => {
     if (!canNew()) return toast('Seu perfil é somente de consulta.');
     go('est');
   } else if (t.act == 'savest') saveEst();
+  else if (t.act == 'addrev') addRev();
   else if (t.act == 'mtab') {
     memTab = t.t;
     memDraw();
@@ -53,6 +54,22 @@ document.addEventListener('click', e => {
     draw();
   }
 });
+// Inclui uma revisão no histórico do procedimento (só o usuário mestre).
+async function addRev() {
+  const data = $('rv_data').value,
+    desc = $('rv_desc').value.trim();
+  if (!data) return toast('Informe a data da revisão.');
+  if (desc.length < 3) return toast('Descreva o que mudou nesta revisão.');
+  try {
+    if (SB) await dbAddRev(data, desc);
+    else revs.push({n: revs.length + 1, data, desc, resp: ME});
+    toast('Revisão incluída.');
+    view();
+    document.querySelector('details').open = true;
+  } catch (e) {
+    toast(dbErro(e));
+  }
+}
 // Mudança em qualquer filtro (ids f_d, f_p, f_m, f_s, f_q): guarda o valor em flt e redesenha.
 // Ao trocar o processo, a máquina é limpa (draw refaz a lista de máquinas do processo).
 $('bar').addEventListener('input', e => {
