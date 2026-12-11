@@ -33,7 +33,7 @@ A proteção dos dados é feita pelo próprio banco (RLS, restrições e gatilho
 
 ## Como o usuário mestre é criado
 
-1. Abra o sistema, clique em **Criar conta** e use `leonardo.faustino@cba.com.br` com uma senha nova.
+1. Abra o sistema, clique em **Criar conta** e use o e-mail corporativo do responsável (o mesmo cadastrado em `perfil_inicial`) com uma senha nova.
 2. Confirme o e-mail pelo link recebido e entre. O banco dá o papel **mestre** porque o e-mail está em `perfil_inicial`.
 
 Para definir o perfil de outras pessoas, use a aba **Membros** do sistema (só aparece para o usuário mestre).

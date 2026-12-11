@@ -191,7 +191,7 @@
 }
 /* Menos movimento: remove transições e animações. */
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *:not(.ok-ov):not(.ok-ov *) {
     transition: none !important;
     animation: none !important;
   }
