@@ -36,7 +36,7 @@ function vForm() {
   const field = ([k, l, t, p]) =>
     t == 'ligas'
       ? `<div class="fg wide lgw" data-p="${p}"><div class="fl">${l}</div><div id="lg_rows"></div><button type="button" class="sec lgadd" data-act="lgadd">+ Adicionar outra liga</button><input type="hidden" id="f_${k}"></div>`
-      : `<div class="fg ${t == 'textarea' ? 'wide' : ''}" data-p="${p}"><label class="fl">${lab(l)}` +
+      : `<div class="fg ${t == 'textarea' ? 'wide' : ''}" data-p="${p}"><label class="fl">${lab(/^v[123]/.test(k) ? l.replace(/^Carga \d · (.)/, (_, c) => c.toUpperCase()) : l)}` +
     (t == 'calc'
       ? `<input id="f_${k}" disabled placeholder="Calculado automaticamente">`
       : t == 'sel' || t == 'sel2'
@@ -49,11 +49,18 @@ function vForm() {
   // g[i] guarda os campos do forno i; live() mostra só os fornos da máquina escolhida.
   const secs = [];
   F.forEach(f => {
-    if (f[2] == 'h') secs.push({t: f[1], p: f[3], h: '', g: ['', '']});
+    if (f[2] == 'h') secs.push({t: f[1], p: f[3], h: '', g: ['', '', '']});
     else if (/^f[01][sqo]$/.test(f[0])) secs[secs.length - 1].g[+f[0][1]] += field(f);
+    else if (/^v[123][lrcn]$/.test(f[0])) secs[secs.length - 1].g[+f[0][1] - 1] += field(f);
     else secs[secs.length - 1].h += field(f);
   });
+  // Vergalhão, seção "Cargas": uma linha para cada carga (título "Carga 1" e 4 campos ao lado).
+  const vCar = x => x.t == 'Cargas' && x.p == V;
   secs.forEach(x => {
+    if (vCar(x))
+      x.h = x.g
+        .map((c, i) => `<div class="frow"><div class="fnm">Carga ${i + 1}</div><div class="g4">${c}</div></div>`)
+        .join('');
     if (x.t == 'Limpeza dos fornos')
       x.h = x.g
         .map(
@@ -65,7 +72,7 @@ function vForm() {
   const fields = secs
     .map(
       x =>
-        `<section class="card fsec" data-p="${x.p}"${x.t == 'Limpeza dos fornos' ? ' data-fo="1"' : ''}><h3 class="stt">${x.t}</h3><div class="${x.t == 'Cargas' ? 'g3 cg' : x.t == 'Limpeza dos fornos' ? 'frows' : 'grid2'}">${x.h}</div></section>`
+        `<section class="card fsec" data-p="${x.p}"${x.t == 'Limpeza dos fornos' ? ' data-fo="1"' : ''}><h3 class="stt">${x.t}</h3><div class="${vCar(x) || x.t == 'Limpeza dos fornos' ? 'frows' : x.t == 'Cargas' ? 'g3 cg' : x.t == 'Pernas do RM' ? 'g4' : 'grid2'}">${x.h}</div></section>`
     )
     .join('');
   // Tela: à esquerda o cartão "Identificação" (operador, e-mail, data, turno, processo, máquina) + campos;
@@ -177,7 +184,7 @@ function live() {
   const nf = fornos(m).length;
   document.querySelectorAll('#view [data-slot]').forEach(e => (e.hidden = +e.dataset.slot >= nf));
   document.querySelectorAll('#view .fsec[data-fo]').forEach(e => (e.hidden = e.hidden || !nf));
-  document.querySelectorAll('#view .fnm').forEach(e => (e.textContent = fornos(m)[+e.dataset.i] || 'Forno'));
+  document.querySelectorAll('#view .fnm[data-i]').forEach(e => (e.textContent = fornos(m)[+e.dataset.i] || 'Forno'));
   $('hint').hidden = !!p;
   // t = registro "de teste" com o que foi digitado, usado para calcular realizado e ritmo.
   const t = {proc: p};

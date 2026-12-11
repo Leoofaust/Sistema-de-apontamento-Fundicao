@@ -53,6 +53,22 @@ function repHtml() {
             row('Concessões (t)', r => r.lc)
           ].join('');
       }
+      if (x.p == V) {
+        // Vergalhão: cargas, pernas do RM e rolos.
+        det =
+          [1, 2, 3]
+            .map(i =>
+              row('Carga ' + i, r =>
+                [r['v' + i + 'l'], r['v' + i + 'r'], r['v' + i + 'c'], r['v' + i + 'n'] && r['v' + i + 'n'] + ' rolos']
+                  .filter(Boolean)
+                  .join(' · ')
+              )
+            )
+            .join('') +
+          PERNAS.map(([nome, k]) => row(nome + ' (t)', r => r[k])).join('') +
+          row('Rolos enviados para embalagem', r => r.rol_emb) +
+          row('Rolos para resfriamento', r => r.rol_res);
+      }
       if (fornos(x.m).length) {
         // Limpeza dos fornos da máquina (situação, quantidade e observação).
         det += fornos(x.m)

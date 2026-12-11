@@ -14,6 +14,25 @@ const L3 = i =>
     ['c' + i + 'l', 'Carga ' + i + ' · liga', 'text'],
     ['c' + i + 't', 'Carga ' + i + ' · tarugos liberados', 'number']
   ].map(a => [...a, T]);
+// Vergalhão: dados de uma carga i (1 a 3): liga, resistência, corrida e rolos.
+const LV = i =>
+  [
+    ['v' + i + 'l', 'Carga ' + i + ' · liga', 'text'],
+    ['v' + i + 'r', 'Carga ' + i + ' · resistência', 'text'],
+    ['v' + i + 'c', 'Carga ' + i + ' · corrida', 'text'],
+    ['v' + i + 'n', 'Carga ' + i + ' · rolos', 'number']
+  ].map(a => [...a, V]);
+// Vergalhão, "Pernas do RM": perdas e desvios do turno, em toneladas.
+const PERNAS = [
+  ['Rejeição', 'q_rej'],
+  ['Rolinho', 'q_rol'],
+  ['Barra', 'q_bar'],
+  ['Bloco', 'q_blo'],
+  ['Picotado', 'q_pic'],
+  ['Setup', 'q_set'],
+  ['Escória', 'q_esc'],
+  ['Retrabalho', 'q_ret']
+];
 // Limpeza dos fornos: realizada?, quantidade e observação para até 2 fornos (posições 0 e 1).
 // O nome real do forno (FB 36.5, FB 50.1...) depende da máquina e aparece como título da linha no formulário (FORNOS em config.js).
 const FO = [0, 1].flatMap(i => [
@@ -33,6 +52,13 @@ const F = [
   ['lc', 'Concessões (t)', 'number', LI],
   ['rlL', 'Produção realizada (t)', 'calc', LI],
   ['vb', 'Produção realizada (t)', 'number', V],
+  ['', 'Cargas', 'h', V],
+  ...[1, 2, 3].flatMap(LV),
+  ['', 'Pernas do RM', 'h', V],
+  ...PERNAS.map(([n, k]) => [k, n + ' (t)', 'number', V]),
+  ['', 'Rolos', 'h', V],
+  ['rol_emb', 'Rolos enviados para embalagem', 'number', V],
+  ['rol_res', 'Rolos para resfriamento', 'number', V],
   ['', 'Limpeza dos fornos', 'h', ''],
   ...FO,
   ['', 'Empilhadeira', 'h', ''],

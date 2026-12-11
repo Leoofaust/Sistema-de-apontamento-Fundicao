@@ -39,6 +39,7 @@
   .split,
   .split.frm,
   .g3,
+  .g4,
   .grid2 {
     grid-template-columns: 1fr;
   }

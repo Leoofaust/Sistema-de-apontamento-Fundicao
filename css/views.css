@@ -417,3 +417,10 @@ i.rd {
 .lgadd {
   margin-top: 2px;
 }
+
+/* Vergalhão: quatro campos por linha (cargas e pernas do RM). */
+.g4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 18px;
+}

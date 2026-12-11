@@ -69,3 +69,5 @@ ritmo, cargas ou ligas, fornos, empilhadeira, ocorrência e, nas alterações, o
   O envio é assíncrono e nunca impede o operador de salvar.
 
 - **Ligas do Lingote:** a produção por liga fica em `apontamentos.ligas`, uma lista `[{"liga":"P1010","t":20}]` validada pelo banco (até 30 itens, quantidade ≥ 0). As colunas antigas `l1010`, `l1020` e `l1520` não são mais usadas; os valores já gravados foram copiados para a nova lista. As ligas fixas de cada lingoteira estão em `LIGAS` (`js/config.js`).
+
+- **Vergalhão (Properzi 3):** `v1l`…`v3n` (liga, resistência, corrida e rolos de cada carga), `q_rej`…`q_ret` (pernas do RM, em t) e `rol_emb`, `rol_res` (rolos enviados para embalagem e para resfriamento). Todos opcionais, com quantidades ≥ 0.
