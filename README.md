@@ -87,7 +87,7 @@ Cada registro em `recs` é um objeto com estas chaves principais:
 | `op`, `email`, `created` | Operador, e-mail e momento do envio |
 | `cp`, `pp` | Carga planejada (Tarugo) e produção planejada (Lingote e Vergalhão) |
 | `c1c`, `c1l`, `c1t` … `c3t` | Cargas 1 a 3: corrida, liga e tarugos liberados |
-| `l1010`, `l1020`, `l1520`, `lc` | Ligas do Lingote e concessões (t) |
+| `ligas`, `lc` | Lingote: lista de ligas `[{liga, t}]` e concessões (t) |
 | `vb` | Produção realizada do Vergalhão (t) |
 | `f0s`, `f0q`, `f0o`, `f1s`… | Limpeza dos fornos 20.1 e 36.5: situação, quantidade e observação |
 | `em`, `emo` | Empilhadeira: situação e observação |
