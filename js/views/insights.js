@@ -44,7 +44,7 @@ function vIns() {
   );
   const alt = R.filter(r => r.hist.length).length; // registros alterados depois de enviados
   const lim = R.reduce((a, r) => a + (r.f0s == 'Não') + (r.f1s == 'Não'), 0); // limpezas de forno não realizadas
-  const irr = R.reduce((a, r) => a + (r.fu == 'Irregular') + (r.em == 'Irregular'), 0); // fusão/empilhadeira irregulares
+  const irr = R.reduce((a, r) => a + (r.em == 'Irregular'), 0); // empilhadeira irregular
   // Cartão de indicador.
   const kp = (b, s) => `<div class="kp"><b>${b}</b><span>${s}</span></div>`;
 
@@ -145,7 +145,7 @@ function vIns() {
   $('view').innerHTML =
     // Botão de voltar
     `<div class="acts" style="margin:0 0 14px"><button class="sec" data-act="back">← Voltar ao painel</button></div>
- <div class="kpis">${kp(avg == null ? '–' : n1(avg) + '%', 'Ritmo médio')}${kp(rs.length ? Math.round((ok / rs.length) * 100) + '%' : '–', 'Turnos com ritmo ≥ 100%')}${kp(pend, 'Turnos pendentes')}${kp(alt, 'Registros alterados')}${kp(lim, 'Limpezas não realizadas')}${kp(irr, 'Equipamentos irregulares')}</div>
+ <div class="kpis">${kp(avg == null ? '–' : n1(avg) + '%', 'Ritmo médio')}${kp(rs.length ? Math.round((ok / rs.length) * 100) + '%' : '–', 'Turnos com ritmo ≥ 100%')}${kp(pend, 'Turnos pendentes')}${kp(alt, 'Registros alterados')}${kp(lim, 'Limpezas não realizadas')}${kp(irr, 'Empilhadeiras irregulares')}</div>
  <p class="note">Período: ${fmt(dts[0])} a ${fmt(dts[6])}/${we.slice(0, 4)} · ${ms.length} máquina(s) · ${R.length} apontamentos. Ritmo = produção bruta ÷ planejada.${rank && rank.v < 100 ? ` Menor ritmo: <b>${esc(rank.m)}</b> (${n1(rank.v)}%).` : ''}</p>
  ${cols}
  <div class="grid2" style="margin-top:14px"><div class="card"><div class="ch">Ritmo por máquina</div>${byM}</div><div class="card"><div class="ch">Ritmo por turno</div>${byS}<div class="ch" style="margin-top:18px">Ritmo por processo</div>${byP}</div></div>

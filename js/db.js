@@ -82,7 +82,7 @@ async function dbLoad() {
         by: h.por_nome,
         at: Date.parse(h.em),
         ch: h.mudancas.map(c => [
-          DB_LABEL[c.campo] || c.campo,
+          rotulo(c.campo, DB_LABEL[c.campo] || c.campo, r.mach),
           c.antes == null ? 'vazio' : String(c.antes),
           c.depois == null ? 'vazio' : String(c.depois)
         ])

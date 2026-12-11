@@ -17,6 +17,7 @@ Dê dois cliques em `index.html`. Não precisa instalar nada nem usar servidor. 
 | Login | Entrar, criar conta e recuperar senha, com a cena animada | `index.html`, `js/auth.js`, `css/auth.css` |
 | Painel do dia | Indicadores, grade dos últimos 3 dias, Relatório do dia e estoque de tarugos | `js/views/home.js`, `report.js`, `stock.js` |
 | Insights | Dashboard só de visualização: Planejado vs Realizado por turno, ritmo por máquina, turno e processo | `js/views/insights.js` |
+| Membros (só mestre) | Novos usuários para confirmar o perfil e lista de todos | `js/views/members.js` |
 | Registros | Tabela de apontamentos e pendências (o operador vê só os dele) | `js/views/records.js` |
 | Detalhe | Informações do apontamento, gráficos do turno e histórico de alterações | `js/views/detail.js` |
 | Enviar relatório | Formulário de novo apontamento ou edição | `js/views/form.js` |
@@ -89,8 +90,7 @@ Cada registro em `recs` é um objeto com estas chaves principais:
 | `l1010`, `l1020`, `l1520`, `lc` | Ligas do Lingote e concessões (t) |
 | `vb` | Produção realizada do Vergalhão (t) |
 | `f0s`, `f0q`, `f0o`, `f1s`… | Limpeza dos fornos 20.1 e 36.5: situação, quantidade e observação |
-| `fu`, `fuo`, `em`, `emo` | Fusão e empilhadeira: situação e observação |
-| `sp`, `sb` | Sucata planejada e bruta (t) |
+| `em`, `emo` | Empilhadeira: situação e observação |
 | `ocpv` | Ocorrências do turno |
 | `hist` | Histórico de alterações: quem, quando e o que mudou |
 
@@ -98,7 +98,7 @@ Cada registro em `recs` é um objeto com estas chaves principais:
 
 | Quero… | Onde mexer |
 |---|---|
-| Incluir uma máquina | `MACH` em `js/config.js` |
+| Incluir uma máquina | `MACH` (e os fornos dela em `FORNOS`) em `js/config.js`; no banco, tabela `maquinas` |
 | Incluir um campo no formulário | Lista `F` em `js/schema.js` (e, se aparecer no detalhe ou no relatório, `detail.js` e `report.js`) |
 | Mudar a regra de ritmo ou de realizado | `js/domain.js` |
 | Mudar cores | `css/tokens.css` |

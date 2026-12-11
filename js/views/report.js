@@ -52,12 +52,12 @@ function repHtml() {
           .map(([nome, chave]) => row(nome + ' (t)', r => r[chave]))
           .join('');
       }
-      if (x.p != V) {
-        // Lingote e Tarugo: limpeza dos fornos 20.1 e 36.5 (situação, quantidade e observação).
-        det += ['20.1', '36.5']
+      if (fornos(x.m).length) {
+        // Limpeza dos fornos da máquina (situação, quantidade e observação).
+        det += fornos(x.m)
           .map((forno, i) =>
             row(
-              'Forno ' + forno,
+              forno,
               r =>
                 (r['f' + i + 's'] || '') +
                 (r['f' + i + 'q'] ? ' (' + r['f' + i + 'q'] + ')' : '') +
@@ -66,11 +66,8 @@ function repHtml() {
           )
           .join('');
       }
-      // Todos os processos: fusão e empilhadeira; Lingote e Tarugo também têm sucata.
-      det +=
-        row('Fusão', r => (r.fu || '') + (r.fuo ? ' · ' + r.fuo : '')) +
-        row('Empilhadeira', r => (r.em || '') + (r.emo ? ' · ' + r.emo : '')) +
-        (x.p != V ? row('Sucata plan. (t)', r => r.sp) + row('Sucata bruta (t)', r => r.sb) : '');
+      // Todos os processos: empilhadeira.
+      det += row('Empilhadeira', r => (r.em || '') + (r.emo ? ' · ' + r.emo : ''));
 
       // ---- Ocorrências de cada turno ----
       const oc =

@@ -30,7 +30,25 @@ document.addEventListener('click', e => {
     if (!canNew()) return toast('Seu perfil é somente de consulta.');
     go('est');
   } else if (t.act == 'savest') saveEst();
-  else if (t.act == 'clear') {
+  else if (t.act == 'mtab') {
+    memTab = t.t;
+    memDraw();
+  } else if (t.act == 'msave') {
+    const papel = document.querySelector(`select[data-mid="${CSS.escape(t.id)}"]`).value;
+    memSalvar(t.id, papel)
+      .then(() => {
+        toast('Perfil salvo: ' + ROLE_NOME[papel] + '.');
+        return memLoad();
+      })
+      .then(() => pg == 'mem' && memDraw())
+      .catch(e =>
+        toast(
+          /último|mestre/i.test((e && e.message) || '')
+            ? 'Precisa existir pelo menos um usuário mestre.'
+            : 'Não foi possível salvar o perfil.'
+        )
+      );
+  } else if (t.act == 'clear') {
     Object.assign(flt, {d: '', r: '', p: '', m: '', s: '', q: ''});
     draw();
   }
@@ -49,6 +67,15 @@ $('bar').addEventListener('input', e => {
 });
 // No formulário: ao escolher o processo, carrega as máquinas dele; live() atualiza o resumo ao lado.
 $('view').addEventListener('input', e => {
+  if (e.target.id == 'f_mq') {
+    memQ = e.target.value;
+    const p = e.target.selectionStart;
+    memDraw();
+    const i = $('f_mq');
+    i.focus();
+    i.setSelectionRange(p, p);
+    return;
+  }
   if (pg != 'form') return;
   if (e.target.id == 'f_proc') {
     const m = $('f_mach');

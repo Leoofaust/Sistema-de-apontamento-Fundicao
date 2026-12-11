@@ -24,7 +24,8 @@ function draw() {
     form: edit ? 'Editar apontamento' : 'Novo apontamento',
     rep: 'Registros',
     ins: 'Insights',
-    est: 'Estoque de tarugos'
+    est: 'Estoque de tarugos',
+    mem: 'Membros'
   }[pg];
   $('tabt').textContent = {
     list: 'Relatório de turno',
@@ -32,15 +33,17 @@ function draw() {
     form: edit ? 'Editar relatório' : 'Enviar relatório',
     rep: 'Registros',
     ins: 'Dashboard',
-    est: 'Atualizar estoque'
+    est: 'Atualizar estoque',
+    mem: 'Administração'
   }[pg];
   // A barra de filtros só aparece no Painel, em Registros e em Insights.
   $('bar').innerHTML = pg == 'list' || pg == 'rep' || pg == 'ins' ? barHtml() : '';
   $('sendbtn').hidden = !canNew();
+  $('membtn').hidden = role() != 'mestre';
   view();
   window.scrollTo(0, 0);
 }
 // Chama a função que desenha a tela atual. Cada uma está em js/views/.
 function view() {
-  ({list: vHome, det: vDet, form: vForm, rep: vReg, ins: vIns, est: vEst})[pg]();
+  ({list: vHome, det: vDet, form: vForm, rep: vReg, ins: vIns, est: vEst, mem: vMem})[pg]();
 }
