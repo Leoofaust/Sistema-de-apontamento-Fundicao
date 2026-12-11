@@ -28,7 +28,7 @@ function sucesso(r) {
   ov.className = 'ok-ov';
   ov.setAttribute('role', 'status');
   ov.innerHTML = `<div class="ok-card"><div class="ok-conf">${conf}</div>
-    <svg class="ok-svg" width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><circle class="ok-ring" cx="48" cy="48" r="42"/><path class="ok-tick" d="M29 49l13 13 26-28"/></svg>
+    <svg class="ok-svg" width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><path class="ok-ring" d="M48 6a42 42 0 1 1 0 84a42 42 0 1 1 0-84"/><path class="ok-tick" d="M29 49l13 13 26-28"/></svg>
     <div class="ok-t">Apontamento enviado!</div>
     <div class="ok-s">${esc(r.mach)} · Turno ${esc(r.shift)} · ${fmt(r.date)}/${r.date.slice(0, 4)}</div>
     <div class="ok-h">Obrigado, ${esc(String(r.op || '').split(' ')[0])}. Seu registro já está no painel.</div></div>`;
