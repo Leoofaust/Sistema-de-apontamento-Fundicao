@@ -54,7 +54,7 @@ document.addEventListener('click', e => {
     draw();
   }
 });
-// Inclui uma revisão no histórico do procedimento (só o usuário mestre).
+// Inclui uma revisão no histórico do procedimento (usuário mestre ou analista).
 async function addRev() {
   const data = $('rv_data').value,
     desc = $('rv_desc').value.trim();

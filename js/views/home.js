@@ -67,7 +67,7 @@ const celPend = (k, txt) =>
     ? `<button class="cell pend" data-act="new" data-k="${k}">${txt}</button>`
     : `<div class="cell pend">${txt}</div>`;
 
-// Histórico de revisões do formulário: tabela e, para o usuário mestre, o campo para incluir uma nova revisão.
+// Histórico de revisões do formulário: tabela e, para mestre e analista, o campo para incluir uma nova revisão.
 function revHtml() {
   const L = revs
     .map(
@@ -76,7 +76,7 @@ function revHtml() {
     )
     .join('');
   const novo =
-    role() == 'mestre'
+    ['mestre', 'analista'].includes(role())
       ? `<div class="revnew"><h3 class="stt">Incluir nova revisão</h3><div class="grid2"><label class="fl">Data <span class="req">*</span><input type="date" id="rv_data" value="${iso(day(0))}"></label><label class="fl">Responsável<input value="${esc(ME)}" disabled></label><label class="fl wide">Descrição da revisão <span class="req">*</span><textarea id="rv_desc" rows="3" maxlength="1000" placeholder="O que mudou nesta revisão do procedimento"></textarea></label></div><div class="acts"><button class="pri" data-act="addrev">Incluir revisão ${revs.length + 1}</button></div></div>`
       : '';
   return `<details class="card" style="margin-top:16px"><summary><b>Histórico de revisões</b></summary><div class="tw"><table><thead><tr><th>Revisão</th><th>Data</th><th>Descrição</th><th>Responsável</th></tr></thead><tbody>${L}</tbody></table></div>${novo}</details>`;
