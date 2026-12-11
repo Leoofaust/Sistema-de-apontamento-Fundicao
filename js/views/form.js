@@ -29,9 +29,8 @@ function vForm() {
   // Cada campo e cada seção tem data-p com os processos em que aparece; live() esconde o que não vale.
   // Tipos: calc = calculado, sel/sel2 = lista (Sim/Não ou Conforme/Irregular),
   // textarea = texto longo, demais = <input>.
-  // Campos de forno (f0s, f1q...) levam data-slot (0 ou 1) e o nome do forno entra no rótulo (live() preenche).
   const field = ([k, l, t, p]) =>
-    `<div class="fg ${t == 'textarea' ? 'wide' : ''}" data-p="${p}"${/^f[01][sqo]$/.test(k) ? ` data-slot="${k[1]}"` : ''}><label class="fl">${/^f[01][sqo]$/.test(k) ? l.replace('Forno', `<span class="fnm" data-i="${k[1]}">Forno</span>`) : lab(l)}` +
+    `<div class="fg ${t == 'textarea' ? 'wide' : ''}" data-p="${p}"><label class="fl">${lab(l)}` +
     (t == 'calc'
       ? `<input id="f_${k}" disabled placeholder="Calculado automaticamente">`
       : t == 'sel' || t == 'sel2'
@@ -40,15 +39,27 @@ function vForm() {
           ? `<textarea id="f_${k}" rows="4">${esc(v[k])}</textarea>`
           : `<input id="f_${k}" type="${t}" ${t == 'number' ? 'step="any" min="0"' : ''} value="${esc(v[k])}">`) +
     `</label></div>`;
+  // Seção "Limpeza dos fornos": uma linha para cada forno (nome do forno na frente e os 3 campos ao lado).
+  // g[i] guarda os campos do forno i; live() mostra só os fornos da máquina escolhida.
   const secs = [];
   F.forEach(f => {
-    if (f[2] == 'h') secs.push({t: f[1], p: f[3], h: ''});
+    if (f[2] == 'h') secs.push({t: f[1], p: f[3], h: '', g: ['', '']});
+    else if (/^f[01][sqo]$/.test(f[0])) secs[secs.length - 1].g[+f[0][1]] += field(f);
     else secs[secs.length - 1].h += field(f);
+  });
+  secs.forEach(x => {
+    if (x.t == 'Limpeza dos fornos')
+      x.h = x.g
+        .map(
+          (c, i) =>
+            `<div class="frow" data-slot="${i}"><div class="fnm" data-i="${i}">Forno</div><div class="g3">${c}</div></div>`
+        )
+        .join('');
   });
   const fields = secs
     .map(
       x =>
-        `<section class="card fsec" data-p="${x.p}"${x.t == 'Limpeza dos fornos' ? ' data-fo="1"' : ''}><h3 class="stt">${x.t}</h3><div class="${x.t == 'Cargas' ? 'g3' : 'grid2'}">${x.h}</div></section>`
+        `<section class="card fsec" data-p="${x.p}"${x.t == 'Limpeza dos fornos' ? ' data-fo="1"' : ''}><h3 class="stt">${x.t}</h3><div class="${x.t == 'Cargas' ? 'g3 cg' : x.t == 'Limpeza dos fornos' ? 'frows' : 'grid2'}">${x.h}</div></section>`
     )
     .join('');
   // Tela: à esquerda o cartão "Identificação" (operador, e-mail, data, turno, processo, máquina) + campos;
@@ -80,7 +91,7 @@ function live() {
   });
   // Fornos da máquina escolhida: mostra só os que ela tem e coloca o nome (FB ...) no rótulo.
   const nf = fornos(m).length;
-  document.querySelectorAll('#view [data-slot]').forEach(e => (e.hidden = e.hidden || +e.dataset.slot >= nf));
+  document.querySelectorAll('#view [data-slot]').forEach(e => (e.hidden = +e.dataset.slot >= nf));
   document.querySelectorAll('#view .fsec[data-fo]').forEach(e => (e.hidden = e.hidden || !nf));
   document.querySelectorAll('#view .fnm').forEach(e => (e.textContent = fornos(m)[+e.dataset.i] || 'Forno'));
   $('hint').hidden = !!p;

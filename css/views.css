@@ -135,10 +135,27 @@ i.rd {
   gap: 14px 18px;
 }
 /* Carga planejada (primeira) e carga realizada (última) ocupam uma linha, com a largura de uma coluna. */
-.g3 .fg:first-child,
-.g3 .fg:last-child {
+.cg .fg:first-child,
+.cg .fg:last-child {
   grid-column: 1/-1;
   max-width: calc((100% - 36px) / 3);
+}
+/* Limpeza dos fornos: cada forno é uma linha, com o nome (.fnm) na frente e os campos abaixo, em 3 colunas. */
+.frows {
+  display: grid;
+  gap: 18px;
+}
+.frow {
+  display: grid;
+  gap: 10px;
+}
+.frow + .frow {
+  padding-top: 18px;
+  border-top: 1px solid var(--line2);
+}
+.fnm {
+  font: 600 14px var(--b);
+  color: var(--accent);
 }
 .fsec .stt {
   margin-top: 0;
@@ -294,4 +311,9 @@ i.rd {
 }
 .rep .s {
   font-weight: 700;
+}
+/* Na linha do forno, os campos ficam alinhados embaixo mesmo quando um rótulo ocupa duas linhas. */
+.frow .fl {
+  height: 100%;
+  align-content: end;
 }

@@ -38,8 +38,8 @@
   .grid2 {
     grid-template-columns: 1fr;
   }
-  .g3 .fg:first-child,
-  .g3 .fg:last-child {
+  .cg .fg:first-child,
+  .cg .fg:last-child {
     max-width: none;
   }
   .top h1 {
