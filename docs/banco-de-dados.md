@@ -49,7 +49,10 @@ Para liberar outro domínio: `insert into public.dominios_permitidos values ('ou
 
 Com `SUPABASE_URL` vazio em `js/supabase-config.js`, o sistema roda com dados de exemplo em memória e contas de demonstração.
 
-## Aviso de ocorrência no Teams
+## Aviso de ocorrência no Teams (DESLIGADO por enquanto)
+
+Para ligar: cadastre os links do Teams no segredo `TEAMS_DESTINOS` e rode no SQL Editor do Supabase:
+`alter table public.apontamentos enable trigger apontamento_notificar;` (para desligar de novo, troque `enable` por `disable`).
 
 Quando um apontamento é **criado ou alterado** e tem ocorrência, o banco chama a função `notificar-ocorrencia`
 (`supabase/functions/notificar-ocorrencia/index.ts`), que envia ao Teams um resumo analítico (identificação, planejado x realizado,
