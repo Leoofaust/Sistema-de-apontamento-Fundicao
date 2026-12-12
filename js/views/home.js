@@ -57,7 +57,7 @@ function vHome() {
  <div class="acts" style="margin:0 0 14px"><button class="pri" data-act="ins">Insights</button></div>
  <div class="kpis"><div class="kp"><b>${done.length}</b><span>Realizados</span></div><div class="kp"><b>${pend.length}</b><span>Pendentes</span></div><div class="kp"><b>${alt.length}</b><span>Alterados</span></div><div class="kp"><b>${n1(avg)}${avg == null ? '' : '%'}</b><span>Ritmo médio</span></div></div>
  <h3>Turnos dos últimos 3 dias</h3><div class="card tw" style="padding:16px">${g}</div><div class="leg" style="margin:8px 0"><span class="chip g">Realizado</span><span class="chip al">Alterado</span><span class="chip pn">Pendente</span><span>Clique na data para ver o relatório do dia.</span></div>
- <h3>Relatório do dia · ${fmt(rdt)}</h3>${repHtml()}${stkVisivel() ? stkHtml() : ''}
+ <h3 style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">Relatório do dia · ${fmt(rdt)}<button class="pri" data-act="pdf" type="button">Exportar PDF</button></h3>${repHtml()}${stkVisivel() ? stkHtml() : ''}
  ${revHtml()}`;
 }
 

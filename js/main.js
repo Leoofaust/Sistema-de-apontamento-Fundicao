@@ -28,6 +28,7 @@ document.addEventListener('click', e => {
   else if (t.act == 'save') save();
   else if (t.act.startsWith('lg')) lsAct(t);
   else if (t.act == 'ins') go('ins');
+  else if (t.act == 'pdf') exportarPdf();
   else if (t.act == 'rd') {
     flt.r = t.d;
     view();
