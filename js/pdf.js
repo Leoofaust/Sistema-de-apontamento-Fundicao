@@ -3,7 +3,7 @@
    Monta o relatório no padrão do formulário FGQ-CBA-AL-FUN-0013 (A4, duas máquinas
    por página, tabelas, gráficos de barras e ocorrências) e abre a impressão do
    navegador, onde se escolhe "Salvar como PDF". Nada é enviado para fora.
-   O PDF mostra todas as máquinas do dia, sem os filtros da tela.
+   O PDF respeita os filtros de processo e máquina escolhidos na tela.
    ========================================================================== */
 // Gráfico de barras (planejado x bruto por turno) em SVG, com os valores sobre as barras.
 function pdfGrafico(P, B, n) {
@@ -94,11 +94,13 @@ function pdfMaquina(x, d) {
 const pdfLogo = () => ((document.querySelector('img[src*="logo"],img[src^="data:image/png"]') || {}).src || 'img/logo.png');
 
 // Cabeçalho de cada página, no padrão do formulário.
-function pdfCabecalho(d) {
-  const rv = revs.length ? revs[revs.length - 1] : null;
+function pdfCabecalho(d, ms) {
+  // Título: mostra o que foi filtrado (uma máquina, um processo ou tudo).
+  const alvo = flt.m ? flt.m : flt.p ? flt.p : 'Upstream',
+    rv = revs.length ? revs[revs.length - 1] : null;
   return (
     `<table class="ph"><tr><td class="lg" rowspan="2"><img src="${pdfLogo()}" alt=""></td>` +
-    `<td class="tt" rowspan="2"><b>FORMULÁRIO DE GESTÃO DA QUALIDADE</b><br>Título: <b>Relatório Fundição · Upstream</b></td>` +
+    `<td class="tt" rowspan="2"><b>FORMULÁRIO DE GESTÃO DA QUALIDADE</b><br>Título: <b>Relatório Fundição · ${esc(alvo)}</b></td>` +
     `<td class="mt"><span>Código:</span> FGQ-CBA-AL-FUN-0013<br><span>Revisão:</span> ${rv ? rv.n + ' - ' + fmt(rv.data) + '/' + rv.data.slice(0, 4) : '–'}<br><span>Área:</span> Fundição Geral<br><span>Fase:</span> Vigente</td></tr></table>` +
     `<div class="pd"><b>Data:</b> ${fmt(d)}/${d.slice(0, 4)}</div>`
   );
@@ -119,12 +121,14 @@ function pdfRodape() {
 // Monta as páginas (duas máquinas por página) e abre a impressão.
 function exportarPdf() {
   const d = repDay(),
+    ms = scope(), // só o processo e a máquina escolhidos nos filtros
     pgs = [];
-  for (let i = 0; i < MS.length; i += 2) pgs.push(MS.slice(i, i + 2));
+  if (!ms.length) return toast('Nenhuma máquina para exportar.');
+  for (let i = 0; i < ms.length; i += 2) pgs.push(ms.slice(i, i + 2));
   const html = pgs
     .map(
       (g, i) =>
-        `<section class="pp">${pdfCabecalho(d)}<div class="pc">${g.map(x => pdfMaquina(x, d)).join('')}</div>${i == pgs.length - 1 ? pdfRodape() : ''}</section>`
+        `<section class="pp">${pdfCabecalho(d, ms)}<div class="pc">${g.map(x => pdfMaquina(x, d)).join('')}</div>${i == pgs.length - 1 ? pdfRodape() : ''}</section>`
     )
     .join('');
   const raiz = document.createElement('div');
@@ -139,7 +143,7 @@ function exportarPdf() {
   window.addEventListener('afterprint', limpa);
   document.body.classList.add('printing');
   const t = document.title;
-  document.title = 'Relatorio-Fundicao-' + d;
+  document.title = 'Relatorio-Fundicao-' + (flt.m || flt.p || 'Upstream').replace(/\s+/g, '') + '-' + d;
   setTimeout(() => {
     window.print();
     document.title = t;
