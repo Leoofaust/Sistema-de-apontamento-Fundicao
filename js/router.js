@@ -9,7 +9,7 @@ function barHtml() {
     MS.filter(x => !flt.p || x.p == flt.p).map(x => x.m),
     flt.m,
     'Todas as máquinas'
-  )}</select></label><label>Turno<select id="f_s">${opt(SH, flt.s, 'Todos os turnos')}</select></label>${pg == 'rep' ? `<label class="grow">Buscar<input id="f_q" value="${esc(flt.q)}" placeholder="Operador ou ocorrência"></label>` : ''}<button class="navy" data-act="clear">Remover filtros</button>${pg == 'list' ? `<button class="pri" data-act="pdf" type="button" title="Gera o PDF do relatório do dia, com o processo e a máquina escolhidos">Exportar PDF</button>` : ''}</div>`;
+  )}</select></label><label>Turno<select id="f_s">${opt(SH, flt.s, 'Todos os turnos')}</select></label>${pg == 'rep' ? `<label class="grow">Buscar<input id="f_q" value="${esc(flt.q)}" placeholder="Operador ou ocorrência"></label>` : ''}<button class="navy" data-act="clear">Remover filtros</button></div>`;
 }
 // Redesenha a página inteira conforme a tela atual (variável pg, em state.js).
 function draw() {
