@@ -30,26 +30,160 @@ h3 {
   padding-bottom: 12px;
   border-bottom: 1px solid var(--line2);
 }
-/* Barra de filtros no topo (data, processo, máquina, turno, busca). */
-.bar {
+/* Barra de filtros no topo: grupos com rótulo, botões segmentados, resumo dos filtros ativos. */
+.fbar {
+  margin-bottom: 16px;
+  padding: 0;
+  overflow: hidden;
+}
+.fb-toggle {
+  display: none;
+}
+.fb-body {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 14px;
-  align-items: flex-end;
-  margin-bottom: 16px;
+  gap: 16px 24px;
+  align-items: flex-start;
   padding: 16px 20px;
 }
-.bar label {
+.fb-g {
   display: grid;
-  gap: 4px;
-  font-size: 12.5px;
-  color: var(--mut);
-  font-weight: 500;
-  flex: 1 1 150px;
+  gap: 6px;
+  min-width: 0;
+  align-content: start;
+}
+.fb-g.grow {
+  flex: 1 1 220px;
+}
+.fb-g select,
+.fb-g input {
   min-width: 0;
 }
-.bar label.grow {
-  flex: 2 1 220px;
+.fb-l {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mut);
+}
+/* Data: setas ‹ › em volta do campo, com Hoje e Ontem ao lado. */
+.fb-g:first-child {
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: 10px;
+}
+.fb-g:first-child .fb-l {
+  grid-column: 1 / -1;
+}
+.dt {
+  display: flex;
+  align-items: stretch;
+  height: 40px;
+}
+.seg {
+  min-height: 40px;
+  align-items: center;
+}
+.dt input {
+  border-radius: 0;
+  width: 150px;
+}
+.dt button {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  width: 34px;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.dt button:first-child {
+  border-radius: 8px 0 0 8px;
+  border-right: 0;
+}
+.dt button:last-child {
+  border-radius: 0 8px 8px 0;
+  border-left: 0;
+}
+.dt button:hover {
+  background: var(--accentbg);
+  color: var(--accent);
+}
+/* Botões segmentados (processo, turno, hoje/ontem): o ativo fica azul. */
+.seg {
+  display: inline-flex;
+  background: var(--sunk);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+.seg button {
+  border: 0;
+  background: transparent;
+  color: var(--mut);
+  font: 600 13px var(--b);
+  padding: 6px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+.seg button:hover {
+  color: var(--ink);
+  background: var(--card);
+}
+.seg button.on {
+  background: var(--accent);
+  color: var(--onacc);
+  box-shadow: 0 1px 3px rgba(20, 32, 46, 0.25);
+}
+/* Resumo: o que está filtrado agora, cada item com × para tirar só ele. */
+.fb-sum {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: var(--sunk);
+  border-top: 1px solid var(--line2);
+  font-size: 12.5px;
+  color: var(--mut);
+}
+.fchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--accentbg);
+  color: var(--accent);
+  border: 0;
+  border-radius: 999px;
+  padding: 4px 6px 4px 11px;
+  font: 500 12.5px var(--b);
+  cursor: pointer;
+}
+.fchip b {
+  font-weight: 600;
+}
+.fchip i {
+  font-style: normal;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  line-height: 1;
+}
+.fchip:hover i {
+  background: var(--accent);
+  color: var(--onacc);
+}
+.fb-sum .navy {
+  padding: 4px 8px;
+  font-size: 12.5px;
+  margin-left: auto;
 }
 /* Botões: .navy = só texto (Remover filtros), .sec = secundário, .pri = principal (azul). */
 .navy {

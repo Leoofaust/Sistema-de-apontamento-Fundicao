@@ -29,6 +29,29 @@ document.addEventListener('click', e => {
   else if (t.act.startsWith('lg')) lsAct(t);
   else if (t.act == 'ins') go('ins');
   else if (t.act == 'pdf') exportarPdf();
+  else if (t.act == 'fset') {
+    // Botão de filtro (processo, turno, hoje/ontem): clicar de novo no que já está ativo não remove.
+    flt[t.k] = t.v;
+    if (t.k == 'd') flt.r = '';
+    if (t.k == 'p') flt.m = '';
+    draw();
+  } else if (t.act == 'fclr') {
+    flt[t.k] = '';
+    if (t.k == 'd') flt.r = '';
+    if (t.k == 'p') flt.m = '';
+    draw();
+  } else if (t.act == 'dstep') {
+    // Setas ‹ › da data: vai para o dia anterior ou seguinte (parte de hoje se não houver data).
+    const d = flt.d ? new Date(flt.d + 'T12:00:00') : new Date();
+    d.setDate(d.getDate() + +t.n);
+    flt.d = iso(d);
+    flt.r = '';
+    draw();
+  } else if (t.act == 'ftoggle') {
+    fbOpen = !fbOpen;
+    a.closest('.fbar').classList.toggle('open', fbOpen);
+    a.setAttribute('aria-expanded', fbOpen);
+  }
   else if (t.act == 'rd') {
     flt.r = t.d;
     view();
