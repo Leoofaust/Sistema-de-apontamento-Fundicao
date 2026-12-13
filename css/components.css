@@ -32,12 +32,18 @@ h3 {
 }
 /* Barra de filtros no topo (data, processo, máquina, turno, busca). */
 .bar {
+  margin-bottom: 16px;
+  padding: 0;
+}
+.bar-in {
   display: flex;
   flex-wrap: wrap;
   gap: 12px 14px;
   align-items: flex-end;
-  margin-bottom: 16px;
   padding: 16px 20px;
+}
+.fb-toggle {
+  display: none;
 }
 .bar label {
   display: grid;

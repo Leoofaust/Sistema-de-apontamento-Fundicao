@@ -29,6 +29,12 @@ document.addEventListener('click', e => {
   else if (t.act.startsWith('lg')) lsAct(t);
   else if (t.act == 'ins') go('ins');
   else if (t.act == 'pdf') exportarPdf();
+  else if (t.act == 'ftoggle') {
+    // Celular: abre ou recolhe o painel de filtros.
+    fbOpen = !fbOpen;
+    a.closest('.bar').classList.toggle('open', fbOpen);
+    a.setAttribute('aria-expanded', fbOpen);
+  }
   else if (t.act == 'rd') {
     flt.r = t.d;
     view();
