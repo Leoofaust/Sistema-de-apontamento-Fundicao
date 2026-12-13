@@ -106,10 +106,10 @@ $('bar').addEventListener('input', e => {
   const k = e.target.id.slice(2);
   flt[k] = e.target.value;
   if (k == 'd') flt.r = '';
-  if (k == 'p') flt.m = '';
-  // Processo, máquina e data redesenham a barra (para atualizar o resumo); a busca só a tela, para não perder o foco.
-  if (k == 'p' || k == 'm' || k == 'd') draw();
-  else view();
+  if (k == 'p') {
+    flt.m = '';
+    draw();
+  } else view();
 });
 // No formulário: ao escolher o processo, carrega as máquinas dele; live() atualiza o resumo ao lado.
 $('view').addEventListener('input', e => {
