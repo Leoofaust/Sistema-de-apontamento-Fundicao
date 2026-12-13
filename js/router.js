@@ -3,40 +3,13 @@
    draw() redesenha o cabeçalho, a barra de filtros e a tela atual.
    view() só redesenha a tela (usado quando os filtros mudam).
    ========================================================================== */
-// Estado do painel de filtros no celular (aberto ou recolhido). No computador fica sempre aberto.
-let fbOpen = false;
-// Monta a barra de filtros: data (atalhos e setas), processo e turno em botões, máquina e, em Registros, a busca.
+// Monta a barra de filtros (data, processo, máquina, turno e, em Registros, a busca).
 function barHtml() {
-  const hoje = iso(day(0)),
-    ontem = iso(day(1)),
-    seg = (k, lista, todos) =>
-      `<div class="seg" role="group">${[['', todos], ...lista.map(v => [v, v])]
-        .map(([v, t]) => `<button type="button" data-act="fset" data-k="${k}" data-v="${esc(v)}" class="${flt[k] == v ? 'on' : ''}" aria-pressed="${flt[k] == v}">${esc(t)}</button>`)
-        .join('')}</div>`,
-    maq = MS.filter(x => !flt.p || x.p == flt.p).map(x => x.m),
-    ativos = [
-      flt.d && ['d', 'Data', fmt(flt.d) + '/' + flt.d.slice(0, 4)],
-      flt.p && ['p', 'Processo', flt.p],
-      flt.m && ['m', 'Máquina', flt.m],
-      flt.s && ['s', 'Turno', flt.s],
-      flt.q && ['q', 'Busca', flt.q]
-    ].filter(Boolean);
-  return (
-    `<div class="card fbar${fbOpen ? ' open' : ''}">` +
-    `<button type="button" class="fb-toggle" data-act="ftoggle" aria-expanded="${fbOpen}"><span>Filtros</span>${ativos.length ? `<b class="fb-n">${ativos.length}</b>` : ''}<i aria-hidden="true">▾</i></button>` +
-    `<div class="fb-body">` +
-    `<div class="fb-g"><span class="fb-l">Data</span><div class="dt"><button type="button" data-act="dstep" data-n="-1" aria-label="Dia anterior">‹</button><input type="date" id="f_d" value="${flt.d}" aria-label="Data"><button type="button" data-act="dstep" data-n="1" aria-label="Próximo dia">›</button></div>` +
-    `<div class="seg"><button type="button" data-act="fset" data-k="d" data-v="${hoje}" class="${flt.d == hoje ? 'on' : ''}">Hoje</button><button type="button" data-act="fset" data-k="d" data-v="${ontem}" class="${flt.d == ontem ? 'on' : ''}">Ontem</button></div></div>` +
-    `<div class="fb-g"><span class="fb-l">Processo</span>${seg('p', Object.keys(MACH), 'Todos')}</div>` +
-    `<div class="fb-g"><span class="fb-l">Máquina</span><select id="f_m" aria-label="Máquina">${opt(maq, flt.m, 'Todas as máquinas')}</select></div>` +
-    `<div class="fb-g"><span class="fb-l">Turno</span>${seg('s', SH, 'Todos')}</div>` +
-    (pg == 'rep' ? `<div class="fb-g grow"><span class="fb-l">Buscar</span><input id="f_q" value="${esc(flt.q)}" placeholder="Operador ou ocorrência" aria-label="Buscar"></div>` : '') +
-    `</div>` +
-    (ativos.length
-      ? `<div class="fb-sum"><span>Filtrando por</span>${ativos.map(([k, n, v]) => `<button type="button" class="fchip" data-act="fclr" data-k="${k}" title="Remover ${n}">${n}: <b>${esc(v)}</b> <i aria-hidden="true">×</i></button>`).join('')}<button type="button" class="navy" data-act="clear">Limpar tudo</button></div>`
-      : '') +
-    `</div>`
-  );
+  return `<div class="card bar"><label>Data<input type="date" id="f_d" value="${flt.d}"></label><label>Processo<select id="f_p">${opt(Object.keys(MACH), flt.p, 'Todos os processos')}</select></label><label>Máquina<select id="f_m">${opt(
+    MS.filter(x => !flt.p || x.p == flt.p).map(x => x.m),
+    flt.m,
+    'Todas as máquinas'
+  )}</select></label><label>Turno<select id="f_s">${opt(SH, flt.s, 'Todos os turnos')}</select></label>${pg == 'rep' ? `<label class="grow">Buscar<input id="f_q" value="${esc(flt.q)}" placeholder="Operador ou ocorrência"></label>` : ''}<button class="navy" data-act="clear">Remover filtros</button></div>`;
 }
 // Redesenha a página inteira conforme a tela atual (variável pg, em state.js).
 function draw() {
