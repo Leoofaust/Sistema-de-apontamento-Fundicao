@@ -1,0 +1,36 @@
+/* Exportar PDF do relatório do dia (A4). Só aparece na impressão. */
+#pdf-root{display:none}
+@media print{
+  @page{size:A4 portrait;margin:6mm}
+  body.printing > *:not(#pdf-root){display:none!important}
+  body.printing{background:#fff!important}
+  #pdf-root{display:block;font-family:Arial,Helvetica,sans-serif;color:#111;font-size:7.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #pdf-root .pp{page-break-after:always;break-after:page}
+  #pdf-root .pp:last-child{page-break-after:auto;break-after:auto}
+  #pdf-root table{border-collapse:collapse;width:100%;min-width:0!important;table-layout:fixed}
+  #pdf-root .pm{flex:1 1 0;min-width:0;width:50%}
+  #pdf-root td,#pdf-root th{overflow-wrap:anywhere}
+  #pdf-root td,#pdf-root th{border:.6pt solid #222!important;padding:1.4pt 2.5pt!important;text-align:center;font-size:7pt!important;line-height:1.25!important;border-radius:0!important;color:#111;background:transparent;text-transform:none!important;letter-spacing:0!important;font-weight:400}
+  #pdf-root th{font-weight:700!important}
+  #pdf-root .lb{text-align:left}
+  #pdf-root .ph td{padding:3pt 5pt}
+  #pdf-root .ph .lg{width:22mm}#pdf-root .ph .lg img{height:12mm;display:block;margin:auto}
+  #pdf-root .ph .tt{font-size:9pt;line-height:1.6}
+  #pdf-root .ph .mt{width:58mm;text-align:left;font-size:7pt;line-height:1.5}#pdf-root .ph .mt span{display:inline-block;width:14mm;color:#555}
+  #pdf-root .pd{background:#d9d9d9;border:.6pt solid #222;border-top:0;padding:2pt 4pt;font-size:8pt}
+  #pdf-root .pc{display:flex;gap:3mm;margin-top:3mm;align-items:flex-start}
+  #pdf-root .pt{background:#0000ff;color:#fff;font-weight:700;text-align:center;padding:2.5pt;font-size:8pt}
+  #pdf-root .pt2{background:#0000ff;color:#fff;font-weight:700;text-align:center;padding:2pt;font-size:7.5pt;margin-top:2mm}
+  #pdf-root .pr th{background:#4472c4!important;color:#fff!important}
+  #pdf-root .pr td.s{background:#e7e6e6!important;font-weight:700!important}
+  #pdf-root td.g,#pdf-root .g{background:#c6efce!important}
+  #pdf-root td.r,#pdf-root .r{background:#ffc7ce!important}
+  #pdf-root .pg{width:100%;height:32mm;margin:1.5mm 0;display:block}
+  #pdf-root .det td.lb{font-weight:600!important;white-space:normal}
+  #pdf-root .det td{font-size:6.8pt}
+  #pdf-root .sh{width:11mm;background:#4472c4!important;color:#fff!important;font-weight:700!important}
+  #pdf-root td.oc{text-align:left!important;height:22mm;vertical-align:top;font-size:7pt;white-space:pre-wrap}
+  #pdf-root .leg2{margin:3mm 0 2mm;font-size:7pt}
+  #pdf-root .leg2 span{padding:1pt 3pt;margin-left:2pt}
+  #pdf-root .rv{margin-top:1mm}#pdf-root .as td{text-align:left;height:10mm;vertical-align:top;font-size:7pt}
+}

@@ -4,12 +4,15 @@
    view() só redesenha a tela (usado quando os filtros mudam).
    ========================================================================== */
 // Monta a barra de filtros (data, processo, máquina, turno e, em Registros, a busca).
+// Estado do painel de filtros no celular (aberto ou recolhido). No computador fica sempre aberto.
+let fbOpen = false;
 function barHtml() {
-  return `<div class="card bar"><label>Data<input type="date" id="f_d" value="${flt.d}"></label><label>Processo<select id="f_p">${opt(Object.keys(MACH), flt.p, 'Todos os processos')}</select></label><label>Máquina<select id="f_m">${opt(
+  const n = ['d', 'p', 'm', 's', 'q'].filter(k => flt[k]).length;
+  return `<div class="card bar${fbOpen ? ' open' : ''}"><button type="button" class="fb-toggle" data-act="ftoggle" aria-expanded="${fbOpen}"><span>Filtros</span>${n ? `<b class="fb-n">${n}</b>` : ''}<i aria-hidden="true">▾</i></button><div class="bar-in"><label>Data<input type="date" id="f_d" value="${flt.d}"></label><label>Processo<select id="f_p">${opt(Object.keys(MACH), flt.p, 'Todos os processos')}</select></label><label>Máquina<select id="f_m">${opt(
     MS.filter(x => !flt.p || x.p == flt.p).map(x => x.m),
     flt.m,
     'Todas as máquinas'
-  )}</select></label><label>Turno<select id="f_s">${opt(SH, flt.s, 'Todos os turnos')}</select></label>${pg == 'rep' ? `<label class="grow">Buscar<input id="f_q" value="${esc(flt.q)}" placeholder="Operador ou ocorrência"></label>` : ''}<button class="navy" data-act="clear">Remover filtros</button></div>`;
+  )}</select></label><label>Turno<select id="f_s">${opt(SH, flt.s, 'Todos os turnos')}</select></label>${pg == 'rep' ? `<label class="grow">Buscar<input id="f_q" value="${esc(flt.q)}" placeholder="Operador ou ocorrência"></label>` : ''}<button class="navy" data-act="clear">Remover filtros</button></div></div>`;
 }
 // Redesenha a página inteira conforme a tela atual (variável pg, em state.js).
 function draw() {
