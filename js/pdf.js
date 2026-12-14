@@ -118,26 +118,25 @@ function pdfRodape() {
   );
 }
 
-// Monta as páginas (duas máquinas por página) e abre a impressão.
-function exportarPdf() {
-  const d = repDay(),
-    ms = scope(), // só o processo e a máquina escolhidos nos filtros
-    pgs = [];
-  if (!ms.length) return toast('Nenhuma máquina para exportar.');
+// HTML das páginas do PDF para um dia e uma lista de máquinas.
+function pdfHtml(d, ms) {
+  const pgs = [];
   for (let i = 0; i < ms.length; i += 2) pgs.push(ms.slice(i, i + 2));
   // Vergalhão (processo ou Properzi 3): usa o modelo próprio do formulário do Vergalhão (pdf-ver.js).
-  const soVer = ms.every(x => x.p == V);
-  const html = soVer
-    ? ms.map(x => pdfVergalhao(d, x.m)).join('')
-    : pgs
-        .map(
-          (g, i) =>
-            `<section class="pp">${pdfCabecalho(d, ms)}<div class="pc">${g.map(x => pdfMaquina(x, d)).join('')}</div>${i == pgs.length - 1 ? pdfRodape() : ''}</section>`
-        )
-        .join('');
+  if (ms.every(x => x.p == V)) return ms.map(x => pdfVergalhao(d, x.m)).join('');
+  return pgs
+    .map(
+      (g, i) =>
+        `<section class="pp">${pdfCabecalho(d, ms)}<div class="pc">${g.map(x => pdfMaquina(x, d)).join('')}</div>${i == pgs.length - 1 ? pdfRodape() : ''}</section>`
+    )
+    .join('');
+}
+
+// Imprime (ou salva em PDF) o dia e as máquinas escolhidos.
+function pdfImprimir(d, ms) {
   const raiz = document.createElement('div');
   raiz.id = 'pdf-root';
-  raiz.innerHTML = html;
+  raiz.innerHTML = pdfHtml(d, ms);
   document.body.appendChild(raiz);
   const limpa = () => {
     raiz.remove();
@@ -146,10 +145,122 @@ function exportarPdf() {
   };
   window.addEventListener('afterprint', limpa);
   document.body.classList.add('printing');
-  const t = document.title;
-  document.title = 'Relatorio-Fundicao-' + (flt.m || flt.p || 'Upstream').replace(/\s+/g, '') + '-' + d;
+  const t = document.title,
+    alvo = ms.length == 1 ? ms[0].m : [...new Set(ms.map(x => x.p))].length == 1 ? ms[0].p : 'Upstream';
+  document.title = 'Relatorio-Fundicao-' + alvo.replace(/\s+/g, '') + '-' + d;
   setTimeout(() => {
     window.print();
     document.title = t;
   }, 150);
+}
+
+// ---- Janela "Exportar PDF": escolher dia, processo e máquinas, ver a prévia e só então exportar ----
+const PDF_PROCS = [T, LI, V];
+let pdfSel = null; // {d, p, ms: [nomes de máquina marcadas]}
+
+function pdfMaquinasDe(p) {
+  return MS.filter(x => !p || x.p == p);
+}
+
+// Folha de estilo da prévia: copia o CSS da própria página para dentro do iframe.
+function pdfEstilos() {
+  return [...document.querySelectorAll('head link[rel=stylesheet], head style')]
+    .map(e => (e.tagName == 'LINK' ? `<link rel="stylesheet" href="${e.href}">` : e.outerHTML))
+    .join('');
+}
+
+function pdfPrevia() {
+  const f = document.getElementById('pdfm-fr'),
+    ms = MS.filter(x => pdfSel.ms.includes(x.m)),
+    ok = ms.length > 0;
+  document.getElementById('pdfm-go').disabled = !ok;
+  document.getElementById('pdfm-info').textContent = ok
+    ? ms.length + (ms.length == 1 ? ' máquina' : ' máquinas') + ' · ' + (ms.every(x => x.p == V) ? 'modelo do Vergalhão' : 'modelo padrão')
+    : 'Marque ao menos uma máquina.';
+  const css =
+    '<style>html,body{background:#d9dde3!important;margin:0}body{padding:14px 0}#pdf-root{display:block!important;zoom:var(--z,1)}' +
+    '#pdf-root .pp{box-sizing:border-box;width:210mm;min-height:297mm;padding:6mm;margin:0 auto 12px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25)}</style>';
+  f.srcdoc =
+    '<!doctype html><html><head><meta charset="utf-8">' + pdfEstilos() + css + '</head><body><div id="pdf-root">' +
+    (ok ? pdfHtml(pdfSel.d, ms) : '') + '</div></body></html>';
+  f.onload = pdfZoom;
+}
+
+// A prévia mostra a folha A4 inteira: reduz para caber na largura da janela (feito daqui, pois o CSP bloqueia script dentro do iframe).
+function pdfZoom() {
+  const f = document.getElementById('pdfm-fr');
+  if (!f || !f.contentDocument) return;
+  const w = f.clientWidth;
+  if (w > 50) f.contentDocument.documentElement.style.setProperty('--z', Math.min(1, (w - 24) / (210 * 3.7795)));
+}
+window.addEventListener('resize', pdfZoom);
+function pdfDesenhaOpcoes() {
+  const lista = pdfMaquinasDe(pdfSel.p);
+  document.getElementById('pdfm-maq').innerHTML = lista
+    .map(x => `<label class="pdfm-ck"><input type="checkbox" value="${esc(x.m)}" ${pdfSel.ms.includes(x.m) ? 'checked' : ''}> <span>${esc(x.m)}</span><small>${esc(x.p)}</small></label>`)
+    .join('');
+}
+
+function pdfFecha() {
+  const m = document.getElementById('pdfm');
+  if (m) m.remove();
+  document.removeEventListener('keydown', pdfTecla);
+}
+const pdfTecla = e => e.key == 'Escape' && pdfFecha();
+
+function exportarPdf() {
+  if (!MS.length) return toast('Nenhuma máquina para exportar.');
+  const ini = scope();
+  pdfSel = {d: repDay(), p: flt.p || '', ms: (ini.length ? ini : MS).map(x => x.m)};
+  pdfFecha();
+  const m = document.createElement('div');
+  m.id = 'pdfm';
+  m.className = 'pdfm';
+  m.innerHTML =
+    `<div class="pdfm-box" role="dialog" aria-modal="true" aria-label="Exportar PDF">` +
+    `<div class="pdfm-side"><h2>Exportar PDF</h2><p class="pdfm-sub">Relatório do dia</p>` +
+    `<label class="pdfm-l" for="pdfm-d">Data</label><input type="date" id="pdfm-d" value="${pdfSel.d}">` +
+    `<label class="pdfm-l" for="pdfm-p">Processo</label><select id="pdfm-p"><option value="">Todos os processos</option>${PDF_PROCS.map(p => `<option ${p == pdfSel.p ? 'selected' : ''}>${p}</option>`).join('')}</select>` +
+    `<div class="pdfm-l">Máquinas <button type="button" class="pdfm-all" id="pdfm-all">Marcar todas</button></div><div id="pdfm-maq" class="pdfm-maq"></div>` +
+    `<div class="pdfm-info" id="pdfm-info"></div>` +
+    `<div class="pdfm-act"><button type="button" class="sec" id="pdfm-x">Cancelar</button><button type="button" class="pri" id="pdfm-go">Exportar PDF</button></div></div>` +
+    `<div class="pdfm-pv"><div class="pdfm-pvt">Prévia</div><iframe id="pdfm-fr" title="Prévia do PDF"></iframe></div></div>`;
+  document.body.appendChild(m);
+  document.addEventListener('keydown', pdfTecla);
+  pdfDesenhaOpcoes();
+  pdfPrevia();
+  let tm;
+  const atualiza = () => {
+    clearTimeout(tm);
+    tm = setTimeout(pdfPrevia, 120);
+  };
+  m.addEventListener('mousedown', e => e.target === m && pdfFecha());
+  document.getElementById('pdfm-x').onclick = pdfFecha;
+  document.getElementById('pdfm-d').onchange = e => {
+    if (e.target.value) pdfSel.d = e.target.value;
+    atualiza();
+  };
+  document.getElementById('pdfm-p').onchange = e => {
+    pdfSel.p = e.target.value;
+    pdfSel.ms = pdfMaquinasDe(pdfSel.p).map(x => x.m); // trocar o processo marca todas as dele
+    pdfDesenhaOpcoes();
+    atualiza();
+  };
+  document.getElementById('pdfm-maq').onchange = () => {
+    pdfSel.ms = [...m.querySelectorAll('#pdfm-maq input:checked')].map(i => i.value);
+    atualiza();
+  };
+  document.getElementById('pdfm-all').onclick = () => {
+    const todas = pdfMaquinasDe(pdfSel.p).map(x => x.m);
+    pdfSel.ms = pdfSel.ms.length == todas.length ? [] : todas;
+    pdfDesenhaOpcoes();
+    atualiza();
+  };
+  document.getElementById('pdfm-go').onclick = () => {
+    const ms = MS.filter(x => pdfSel.ms.includes(x.m));
+    if (!ms.length) return;
+    const d = pdfSel.d;
+    pdfFecha();
+    pdfImprimir(d, ms);
+  };
 }
