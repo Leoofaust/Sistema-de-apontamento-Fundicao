@@ -53,10 +53,10 @@ function pdfVergalhao(d, m) {
     sp = P.reduce((a, b) => a + b, 0),
     sb = B.reduce((a, b) => a + b, 0),
     cor = (b, p) => (p > 0 ? (b / p >= 1 ? 'g' : 'r') : ''),
-    rt = (b, p) => (p > 0 ? n1((b / p) * 100, 1) + '%' : '#DIV/0!'),
+    rt = (b, p) => (p > 0 ? n1((b / p) * 100, 1) + '%' : ''),
     perdaTurno = col.map(r => (r ? PERNAS.reduce((a, [, k]) => a + (+r[k] || 0), 0) : 0)),
     rmDia = rmEst(sb, perdaTurno.reduce((a, b) => a + b, 0)),
-    pct = v => (v == null ? '#DIV/0!' : n1(v, 1) + '%'),
+    pct = v => (v == null ? '' : n1(v, 1) + '%'),
     rv = FORM_VER.revs[FORM_VER.revs.length - 1];
   const dataBr = fmt(d) + '/' + d.slice(0, 4);
 
@@ -74,7 +74,7 @@ function pdfVergalhao(d, m) {
     `<table class="pvt"><thead><tr><th>Indicador</th>${SH.map(s => `<th>${s}</th>`).join('')}<th>Resumo diário</th></tr></thead><tbody>` +
     `<tr><td class="lb">Prod. Planejada (t)</td>${P.map((v, i) => `<td>${col[i] ? n1(v, 1) : ''}</td>`).join('')}<td class="rs">${n1(sp, 0)}</td></tr>` +
     `<tr><td class="lb">Prod. Bruta (t)</td>${B.map((v, i) => `<td>${col[i] ? n1(v, 1) : ''}</td>`).join('')}<td class="rs">${n1(sb, 0)}</td></tr>` +
-    `<tr><td class="lb">Ritmo (%)</td>${P.map((p, i) => `<td class="${col[i] ? cor(B[i], p) : ''}">${col[i] ? rt(B[i], p) : '#DIV/0!'}</td>`).join('')}<td class="rs ${cor(sb, sp)}">${rt(sb, sp)}</td></tr>` +
+    `<tr><td class="lb">Ritmo (%)</td>${P.map((p, i) => `<td class="${col[i] ? cor(B[i], p) : ''}">${col[i] ? rt(B[i], p) : ''}</td>`).join('')}<td class="rs ${cor(sb, sp)}">${rt(sb, sp)}</td></tr>` +
     `</tbody></table>` +
     `<div class="pvlg"><div class="lgt">Legendas</div><div class="lgr"><span class="g">Igual/Acima de 100% : Executou mais que o planejado</span><span class="r">Abaixo de 100% : Executou abaixo do planejado</span></div></div>` +
     `<div class="pvbox">${pvGrafico([...SH, 'Resumo diário'], [{cor: '#000099', v: [...P, sp]}, {cor: '#8739c1', v: [...B, sb]}], 0)}</div>`;
