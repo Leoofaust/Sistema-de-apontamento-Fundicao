@@ -502,3 +502,6 @@ i.rd {
   border-color: var(--accent);
   box-shadow: 0 2px 10px rgba(30, 64, 200, 0.12);
 }
+.rep [data-act] {
+  cursor: pointer;
+}

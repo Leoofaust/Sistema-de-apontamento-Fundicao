@@ -11,8 +11,14 @@ function repHtml() {
   const f = (v, n) => (v == null ? '' : n1(v, n)); // formata número (vazio se nulo)
   const pc = (b, p) => (p > 0 ? (b / p) * 100 : 0); // ritmo em %
   const cl = v => (v >= 100 ? 'g' : 'r'); // classe do chip: verde (g) ou vermelho (r)
-  // Torna o elemento clicável: abre o detalhe do apontamento do turno (mesma tela aberta pelo Painel do dia).
-  const go = r => (r ? ` data-act="open" data-id="${r.id}" tabindex="0" role="button" title="Abrir o apontamento do turno"` : '');
+  // Torna o elemento clicável: abre o detalhe do apontamento do turno (mesma tela do Painel do dia) ou, se o turno não tem
+  // apontamento e o perfil pode registrar, abre o formulário já com máquina, dia e turno.
+  const go = (r, sh, m) =>
+    r
+      ? ` data-act="open" data-id="${r.id}" tabindex="0" role="button" title="Abrir o apontamento do turno"`
+      : m && canNew()
+        ? ` data-act="new" data-k="${d}|${sh || ''}|${m}" tabindex="0" role="button" title="Sem apontamento: registrar agora"`
+        : '';
 
   // Um cartão por máquina.
   const out = scope()
@@ -29,7 +35,7 @@ function repHtml() {
 
       // Linha de detalhe: rótulo + um valor por turno + célula vazia sob "Resumo diário".
       const row = (rotulo, fn) =>
-        `<tr><td>${rotulo}</td>${col.map(r => `<td${go(r)}>${r ? esc(fn(r) ?? '') : ''}</td>`).join('')}<td></td></tr>`;
+        `<tr><td>${rotulo}</td>${col.map((r, i) => `<td${go(r, SX[i], x.m)}>${r ? esc(fn(r) ?? '') : ''}</td>`).join('')}<td></td></tr>`;
 
       // ---- Linhas de detalhe, conforme o processo ----
       let det = '';
@@ -84,7 +90,7 @@ function repHtml() {
       const oc =
         col
           .map((r, i) =>
-            r && r.ocpv ? `<p class="note go"${go(r)}><b>${SX[i]}</b> · ${esc(r.op)}: ${esc(r.ocpv)}</p>` : ''
+            r && r.ocpv ? `<p class="note go"${go(r, SX[i], x.m)}><b>${SX[i]}</b> · ${esc(r.op)}: ${esc(r.ocpv)}</p>` : ''
           )
           .join('') || '<p class="note">Sem ocorrências registradas neste dia.</p>';
 
@@ -94,33 +100,33 @@ function repHtml() {
       // ---- Peças da tabela ----
       // Cabeçalho: Turno | turnos... | Resumo.
       const thead =
-        `<thead><tr><th>Turno</th>${SX.map((s, i) => `<th${go(col[i])}>${s}</th>`).join('')}` +
+        `<thead><tr><th>Turno</th>${SX.map((s, i) => `<th${go(col[i], SX[i], x.m)}>${s}</th>`).join('')}` +
         `<th>${flt.s ? 'Resumo do turno' : 'Resumo diário'}</th></tr></thead>`;
 
       // Linha "planejado": valores por turno + total.
       const linhaPlan =
         `<tr><td>${Tr ? 'Carga planejada' : 'Produção planejada (t)'}</td>` +
-        `${P.map((v, i) => `<td${go(col[i])}>${f(v, n)}</td>`).join('')}<td class="s">${f(sp, n)}</td></tr>`;
+        `${P.map((v, i) => `<td${go(col[i], SX[i], x.m)}>${f(v, n)}</td>`).join('')}<td class="s">${f(sp, n)}</td></tr>`;
 
       // Linha "bruta": valores por turno + total.
       const linhaBruta =
         `<tr><td>${Tr ? 'Carga bruta' : 'Produção bruta (t)'}</td>` +
-        `${B.map((v, i) => `<td${go(col[i])}>${f(v, n)}</td>`).join('')}<td class="s">${f(sb, n)}</td></tr>`;
+        `${B.map((v, i) => `<td${go(col[i], SX[i], x.m)}>${f(v, n)}</td>`).join('')}<td class="s">${f(sb, n)}</td></tr>`;
 
       // Linha "média ritmo": chip verde/vermelho por turno e para o total.
       const linhaRitmo =
         `<tr><td>Média ritmo (%)</td>` +
         P.map((p, i) =>
           B[i] == null
-            ? `<td${go(col[i])}>0,0%</td>`
-            : `<td${go(col[i])}><span class="chip ${cl(pc(B[i], p))}">${f(pc(B[i], p), 1)}%</span></td>`
+            ? `<td${go(col[i], SX[i], x.m)}>0,0%</td>`
+            : `<td${go(col[i], SX[i], x.m)}><span class="chip ${cl(pc(B[i], p))}">${f(pc(B[i], p), 1)}%</span></td>`
         ).join('') +
         `<td class="s">${sp ? `<span class="chip ${cl(pc(sb, sp))}">${f(pc(sb, sp), 1)}%</span>` : '–'}</td></tr>`;
 
       // Barras de planejado x bruto de cada turno.
       const barras = SX.map(
         (s, i) =>
-          `<div class="sh${col[i] ? ' go' : ''}"${go(col[i])}><div class="cap">${s}${col[i] ? ' <span class="ver">ver turno ›</span>' : ''}</div>` +
+          `<div class="sh${col[i] ? ' go' : ''}"${go(col[i], SX[i], x.m)}><div class="cap">${s}${col[i] ? ' <span class="ver">ver turno ›</span>' : ''}</div>` +
           bar('Plan.', P[i] || 0, mx, 'p', f(P[i] || 0, n)) +
           bar('Bruto', B[i] || 0, mx, 'b', f(B[i] || 0, n)) +
           `</div>`
@@ -128,7 +134,7 @@ function repHtml() {
 
       // ---- Cartão final da máquina ----
       return (
-        `<div class="card${tem.length ? ' go' : ''}"${tem.length ? ` data-act="open" data-id="${tem[0].id}"${tem.length > 1 ? ` data-ids="${tem.map(r => r.id).join(',')}"` : ''} title="Abrir o apontamento"` : ''}><div class="ch">${x.m} · ${x.p}</div>` +
+        `<div class="card${tem.length || canNew() ? ' go' : ''}"${tem.length ? ` data-act="open" data-id="${tem[0].id}"${tem.length > 1 ? ` data-ids="${tem.map(r => r.id).join(',')}"` : ''} title="Abrir o apontamento"` : canNew() ? ` data-act="new" data-k="${d}||${x.m}" title="Sem apontamento: registrar agora"` : ''}><div class="ch">${x.m} · ${x.p}</div>` +
         `<div class="tw"><table>${thead}<tbody>${linhaPlan}${linhaBruta}${linhaRitmo}${det}</tbody></table></div>` +
         `<div class="cg">${barras}</div>${oc}</div>`
       );
