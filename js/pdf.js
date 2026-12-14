@@ -37,10 +37,10 @@ function pdfDetalhe(x, col) {
   const row = (rot, fn) =>
     `<tr><td class="lb">${esc(rot)}</td>${col.map(r => `<td>${r ? esc(fn(r) ?? '') : ''}</td>`).join('')}<td></td></tr>`;
   let det = '';
-  if (x.p == T)
-    det = [1, 2, 3]
-      .map(i => row('Carga ' + i, r => [r['c' + i + 'c'], r['c' + i + 'l'], r['c' + i + 't']].filter(Boolean).join(' · ')))
-      .join('');
+  if (x.p == T) {
+    const nc = Math.max(1, ...col.map(r => (r ? ctArr(r).length : 0)));
+    det = Array.from({length: nc}, (_, i) => row('Carga ' + (i + 1), r => (ctArr(r)[i] ? ctTxt(ctArr(r)[i]) : ''))).join('');
+  }
   if (x.p == LI) {
     const nomes = [...new Set(col.flatMap(r => (r ? lgArr(r).map(a => a.liga) : [])))];
     det =

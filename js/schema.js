@@ -3,17 +3,10 @@
    Cada campo é uma lista: [chave, rótulo, tipo, processos em que aparece].
    Tipos: 'text', 'number', 'textarea', 'sel' (Sim/Não), 'sel2' (Conforme/Irregular),
           'h' (título de seção), 'calc' (campo calculado, somente leitura) 'ligas' (lista de ligas do Lingote, guardada
-          como [{liga, t}]) e 'cargas' (lista de cargas do Vergalhão, [{liga, resistencia, corrida, rolos}]).
+          como [{liga, t}]) e 'cargas' (lista de cargas: Vergalhão [{liga, resistencia, corrida, rolos}] ou Tarugo [{corrida, liga, pecas}]).
    Processos vazio ('') = aparece para todos. Um asterisco (*) no rótulo = obrigatório.
    ========================================================================== */
 
-// Campos de uma carga i (1 a 3): corrida, liga e tarugos liberados. Só para Tarugo.
-const L3 = i =>
-  [
-    ['c' + i + 'c', 'Carga ' + i + ' · corrida', 'text'],
-    ['c' + i + 'l', 'Carga ' + i + ' · liga', 'text'],
-    ['c' + i + 't', 'Carga ' + i + ' · tarugos liberados', 'number']
-  ].map(a => [...a, T]);
 // Vergalhão, "Pernas do RM": perdas e desvios do turno, em toneladas.
 const PERNAS = [
   ['Rejeição', 'q_rej'],
@@ -36,7 +29,7 @@ const FO = [0, 1].flatMap(i => [
 const F = [
   ['', 'Cargas', 'h', T],
   ['cp', 'Carga planejada *', 'number', T],
-  ...[1, 2, 3].flatMap(L3),
+  ['cargas_t', 'Cargas do turno', 'cargas', T],
   ['rlT', 'Carga realizada', 'calc', T],
   ['', 'Produção', 'h', LI + ',' + V],
   ['pp', 'Produção planejada (t) *', 'number', LI + ',' + V],

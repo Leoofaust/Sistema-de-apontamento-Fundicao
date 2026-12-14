@@ -31,7 +31,7 @@ if (!SB) {
         // pp = produção planejada do turno; q = produção realizada de exemplo (75% a 125% do planejado).
         const pp = [76, 77, 77][s],
           q = Math.round(pp * (0.75 + (k % 6) * 0.1));
-        // Um apontamento. As chaves seguem schema.js (cp/pp = planejado, c1c.. = cargas, ligas = lista de ligas, etc.).
+        // Um apontamento. As chaves seguem schema.js (cp/pp = planejado, cargas_t = cargas do Tarugo, ligas = lista de ligas, etc.).
         recs.push({
           id: id++,
           date: ds,
@@ -42,15 +42,13 @@ if (!SB) {
           cp: 2,
           pp,
           vb: M.p == V ? q : '',
-          c1c: '' + (1250 + k),
-          c1l: '6063/02',
-          c1t: 84,
-          c2c: k % 3 ? '' : '' + (1300 + k),
-          c2l: k % 3 ? '' : '6060/95',
-          c2t: k % 3 ? '' : 84,
-          c3c: '',
-          c3l: '',
-          c3t: '',
+          cargas_t:
+            M.p == T
+              ? [
+                  {corrida: '' + (1250 + k), liga: '6063/02', pecas: 84},
+                  ...(k % 3 ? [] : [{corrida: '' + (1300 + k), liga: '6060/95', pecas: 84}])
+                ]
+              : [],
           ligas: M.p == LI ? [{liga: 'P1020', t: q}] : [],
           ...(M.p == V
             ? {

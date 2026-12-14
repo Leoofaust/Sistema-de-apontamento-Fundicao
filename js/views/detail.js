@@ -55,21 +55,14 @@ function charts(r) {
         ? L.map(([a, v]) => bar(a, v, pb(r), 'b', n1(v))).join('')
         : '<p class="note">Nenhuma liga informada.</p>');
   }
-  // Tarugo: tarugos liberados em cada carga.
+  // Tarugo: peças vazadas em cada carga.
   if (r.proc == T) {
-    const L = [1, 2, 3].filter(i => r['c' + i + 'c']);
+    const L = ctArr(r).filter(x => x.corrida),
+      mx = Math.max(...L.map(x => +x.pecas || 0), 1);
     c +=
-      `<h3>Tarugos liberados por carga</h3>` +
+      `<h3>Peças vazadas por carga</h3>` +
       (L.length
-        ? L.map(i =>
-            bar(
-              'Carga ' + i,
-              +r['c' + i + 't'] || 0,
-              Math.max(...L.map(j => +r['c' + j + 't'] || 0), 1),
-              'b',
-              String(r['c' + i + 't'] || 0)
-            )
-          ).join('')
+        ? L.map((x, i) => bar('Carga ' + (i + 1), +x.pecas || 0, mx, 'b', String(x.pecas || 0))).join('')
         : '<p class="note">Nenhuma carga informada.</p>');
   }
   return c;
@@ -89,17 +82,9 @@ function detCard(r, multi) {
   let L = `<div class="grid2">${p('Data', fmt(r.date) + '/' + r.date.slice(0, 4))}${p('Turno', r.shift)}${p('Máquina', r.mach)}${p('Processo', r.proc)}${p('Operador', r.op)}${p('Registrado em', new Date(r.created).toLocaleString('pt-BR'))}</div>`;
   L += `<h3>Produção</h3><div class="grid2">${p(r.proc == T ? 'Carga planejada' : 'Produção planejada (t)', n1(plan(r), n))}${p(r.proc == T ? 'Carga bruta' : 'Produção bruta (t)', n1(bruta(r), n))}`;
   if (r.proc == T)
-    L += [1, 2, 3]
-      .map(i =>
-        p(
-          'Carga ' + i,
-          [r['c' + i + 'c'], r['c' + i + 'l'], r['c' + i + 't'] && r['c' + i + 't'] + ' tarugos']
-            .filter(Boolean)
-            .join(' · '),
-          1
-        )
-      )
-      .join('');
+    L += ctArr(r).length
+      ? ctArr(r).map((x, i) => p('Carga ' + (i + 1), ctTxt(x), 1)).join('')
+      : p('Cargas', 'Nenhuma carga informada.', 1);
   if (r.proc == LI)
     L += [...lgArr(r).map(x => [x.liga, x.t]), ['Concessões', r.lc]].map(([a, v]) => p(a + ' (t)', v)).join('');
   L += '</div>';

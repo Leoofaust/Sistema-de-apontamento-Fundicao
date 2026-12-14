@@ -25,6 +25,7 @@ function vForm() {
   // nm = nome do operador mostrado; lab = marca o asterisco de obrigatório; em = e-mail do operador.
   // Lista de ligas do Lingote: começa com as ligas do registro (edição) ou com uma linha vazia.
   LST.ligas = r && lgArr(r).length ? lgArr(r).map(x => ({n: x.liga, q: x.t})) : [vazia('ligas')];
+  LST.cargas_t = r && ctArr(r).length ? ctArr(r).map(x => ({c: x.corrida || '', l: x.liga || '', q: x.pecas ?? ''})) : [vazia('cargas_t')];
   LST.cargas_v = r && cvArr(r).length
     ? cvArr(r).map(x => ({n: x.liga, r: x.resistencia || '', c: x.corrida || '', q: x.rolos ?? ''}))
     : [vazia('cargas_v')];
@@ -67,7 +68,7 @@ function vForm() {
   const fields = secs
     .map(
       x =>
-        `<section class="card fsec" data-p="${x.p}"${x.t == 'Limpeza dos fornos' ? ' data-fo="1"' : ''}><h3 class="stt">${x.t}</h3><div class="${x.t == 'Limpeza dos fornos' ? 'frows' : x.t == 'Cargas' && x.p == T ? 'g3 cg' : x.t == 'Pernas do RM' ? 'g4' : 'grid2'}">${x.h}</div></section>`
+        `<section class="card fsec" data-p="${x.p}"${x.t == 'Limpeza dos fornos' ? ' data-fo="1"' : ''}><h3 class="stt">${x.t}</h3><div class="${x.t == 'Limpeza dos fornos' ? 'frows' : x.t == 'Pernas do RM' ? 'g4' : 'grid2'}">${x.h}</div></section>`
     )
     .join('');
   // Tela: à esquerda o cartão "Identificação" (operador, e-mail, data, turno, processo, máquina) + campos;
@@ -85,10 +86,10 @@ function vForm() {
 }
 // ---- Listas do formulário: ligas do Lingote e cargas do Vergalhão ----
 // LST[k] = linhas de cada lista: {n: liga, q: toneladas (ligas) ou rolos (cargas), r: resistência, c: corrida, nw: true enquanto digita uma liga nova}.
-const LISTAS = ['ligas', 'cargas_v'],
-  LISTAS_P = {ligas: LI, cargas_v: V};
-let LST = {ligas: [], cargas_v: []};
-const vazia = k => (k == 'ligas' ? {n: '', q: ''} : {n: '', r: '', c: '', q: ''});
+const LISTAS = ['ligas', 'cargas_v', 'cargas_t'],
+  LISTAS_P = {ligas: LI, cargas_v: V, cargas_t: T};
+let LST = {ligas: [], cargas_v: [], cargas_t: []};
+const vazia = k => (k == 'ligas' ? {n: '', q: ''} : k == 'cargas_t' ? {c: '', l: '', q: ''} : {n: '', r: '', c: '', q: ''});
 // Lê as linhas da tela para LST e guarda o resultado em texto no campo escondido f_<lista>.
 function lsRead() {
   LISTAS.forEach(k => {
@@ -102,10 +103,13 @@ function lsRead() {
       if (g('.lgq')) x.q = g('.lgq').value;
       if (g('.lgr')) x.r = g('.lgr').value;
       if (g('.lgc')) x.c = g('.lgc').value;
+      if (g('.lgl')) x.l = g('.lgl').value;
     });
     const ok = LST[k].filter(x => x.n && x.n != '__new' && !x.nw);
     $('f_' + k).value = JSON.stringify(
-      k == 'ligas'
+      k == 'cargas_t'
+        ? LST[k].filter(x => x.c.trim()).map(x => ({corrida: x.c.trim(), liga: x.l.trim(), pecas: x.q === '' ? null : +x.q}))
+        : k == 'ligas'
         ? ok.filter(x => x.q !== '').map(x => ({liga: x.n, t: +x.q}))
         : ok.map(x => ({liga: x.n, resistencia: x.r.trim(), corrida: x.c.trim(), rolos: x.q === '' ? null : +x.q}))
     );
@@ -116,6 +120,19 @@ function lsDraw(k) {
   const m = $('f_mach') ? $('f_mach').value : '',
     box = $('lw_' + k);
   if (!box) return;
+  if (k == 'cargas_t') {
+    // Tarugo: cada carga é um bloco com um cabeçalho pequeno (Carga N) e três campos com rótulo.
+    box.innerHTML = LST[k]
+      .map(
+        (x, i) =>
+          `<div class="lgrow lgtar"><div class="lgth"><span>Carga ${i + 1}</span><button type="button" class="lgx" data-act="lgdel" data-k="${k}" data-i="${i}" aria-label="Remover carga ${i + 1}">×</button></div>` +
+          `<label>Corrida | Lote<input class="lgc" maxlength="40" aria-label="Corrida | Lote" value="${esc(x.c)}"></label>` +
+          `<label>Liga<input class="lgl" maxlength="40" aria-label="Liga" value="${esc(x.l)}"></label>` +
+          `<label>Peças vazadas<input class="lgq" type="number" step="1" min="0" aria-label="Peças vazadas" value="${esc(x.q)}"></label></div>`
+      )
+      .join('');
+    return lsRead();
+  }
   if (!m) {
     box.innerHTML = '<p class="note">Selecione a máquina para escolher as ligas.</p>';
     return lsRead();
@@ -140,6 +157,10 @@ function lsDraw(k) {
 function lsCheck(k) {
   lsRead();
   for (const [i, x] of LST[k].entries()) {
+    if (k == 'cargas_t') {
+      if (!x.c.trim() && (x.l.trim() || x.q !== '')) return `Informe a corrida | lote da carga ${i + 1}.`;
+      continue;
+    }
     if (x.nw) return 'Conclua ou cancele a inclusão da nova liga.';
     if (k == 'ligas') {
       if (x.n && !(+x.q > 0)) return `Informe a quantidade da liga ${x.n}.`;
@@ -262,7 +283,7 @@ async function save() {
   if (Array.from({length: nf}, (_, i) => i).some(i => val('f' + i + 's') == 'Não' && !val('f' + i + 'o')))
     return toast('Informe a observação da limpeza não realizada.');
   if (val('em') == 'Irregular' && !val('emo')) return toast('Informe a observação do equipamento irregular.');
-  const lk = proc == LI ? 'ligas' : proc == V ? 'cargas_v' : '';
+  const lk = proc == LI ? 'ligas' : proc == V ? 'cargas_v' : proc == T ? 'cargas_t' : '';
   if (lk && lsCheck(lk)) return toast(lsCheck(lk));
   // Com Supabase: grava no banco (o banco confere permissões e registra o histórico).
   if (SB) return saveDb(r, date, shift, mach, proc, val);
@@ -291,7 +312,7 @@ async function save() {
   FF.filter(f => has(f, proc)).forEach(([k, l]) => {
     if (LISTAS.includes(k)) {
       const novo = listaArr({[k]: val(k)}, k),
-        txt = a => (k == 'ligas' ? lgTxt(a) : a.map(cvTxt).join(' | '));
+        txt = a => listaTxt(k, a);
       if (JSON.stringify(listaArr(r, k)) !== JSON.stringify(novo)) {
         ch.push([rotulo(k, l, mach), txt(listaArr(r, k)) || 'vazio', txt(novo) || 'vazio']);
         r[k] = novo;

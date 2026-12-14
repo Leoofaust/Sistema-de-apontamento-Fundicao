@@ -4,10 +4,7 @@
    Todas recebem um registro "r" (um apontamento de um turno/máquina).
    ========================================================================== */
 
-// Tarugo: número de cargas com corrida preenchida (0 a 3).
-const cb = r => [1, 2, 3].filter(i => r['c' + i + 'c']).length;
-
-// Lista guardada em um campo do registro (k = 'ligas' ou 'cargas_v') como array. No formulário ela vem como texto JSON.
+// Lista guardada em um campo do registro (k = 'ligas', 'cargas_v' ou 'cargas_t') como array. No formulário ela vem como texto JSON.
 const listaArr = (r, k) => {
   try {
     const a = typeof r[k] == 'string' ? JSON.parse(r[k] || '[]') : r[k];
@@ -19,6 +16,14 @@ const listaArr = (r, k) => {
 // Ligas do Lingote [{liga, t}] e cargas do Vergalhão [{liga, resistencia, corrida, rolos}].
 const lgArr = r => listaArr(r, 'ligas');
 const cvArr = r => listaArr(r, 'cargas_v');
+// Cargas do Tarugo [{corrida, liga, pecas}]: corrida ("Corrida | Lote"), liga e peças vazadas.
+const ctArr = r => listaArr(r, 'cargas_t');
+// Uma carga do Tarugo em texto: "1250 · 6063/02 · 84 peças".
+const ctTxt = x => [x.corrida, x.liga, x.pecas != null && x.pecas !== '' && x.pecas + ' peças'].filter(Boolean).join(' · ');
+// Tarugo: número de cargas realizadas (com corrida preenchida).
+const cb = r => ctArr(r).filter(x => x.corrida).length;
+// Texto de uma lista para o histórico de alterações, conforme o campo.
+const listaTxt = (k, a) => (k == 'ligas' ? lgTxt(a) : k == 'cargas_t' ? (a || []).map(ctTxt).join(' | ') : (a || []).map(cvTxt).join(' | '));
 // Uma carga do Vergalhão em texto: "1350 · H14 · 2501 · 6 rolos".
 const cvTxt = x => [x.liga, x.resistencia, x.corrida, x.rolos != null && x.rolos !== '' && x.rolos + ' rolos'].filter(Boolean).join(' · ');
 // Ligas em texto: "P1010: 20 t · P1020: 5 t" (histórico de alterações).

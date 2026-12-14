@@ -247,3 +247,11 @@
     display: flex;
   }
 }
+@media (max-width: 720px) {
+  .lgtar {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .lgtar label:first-of-type {
+    grid-column: 1 / -1;
+  }
+}
