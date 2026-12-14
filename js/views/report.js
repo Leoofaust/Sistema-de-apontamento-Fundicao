@@ -32,13 +32,10 @@ function repHtml() {
       // ---- Linhas de detalhe, conforme o processo ----
       let det = '';
       if (Tr) {
-        // Tarugo: Carga 1, 2 e 3 (corrida · liga · tarugos liberados).
-        det = [1, 2, 3]
-          .map(i =>
-            row('Carga ' + i, r =>
-              [r['c' + i + 'c'], r['c' + i + 'l'], r['c' + i + 't']].filter(Boolean).join(' · ')
-            )
-          )
+        // Tarugo: uma linha para cada carga do turno (corrida | lote · liga · peças vazadas).
+        const nc = Math.max(1, ...col.map(r => (r ? ctArr(r).length : 0)));
+        det = Array.from({length: nc}, (_, i) => i)
+          .map(i => row('Carga ' + (i + 1), r => (ctArr(r)[i] ? ctTxt(ctArr(r)[i]) : '')))
           .join('');
       }
       if (x.p == LI) {
