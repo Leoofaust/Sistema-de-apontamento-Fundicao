@@ -97,31 +97,42 @@
 #pdf-root .pv .pvas td{text-align:left!important;height:10mm;vertical-align:top;font-weight:700;border-top:1.2pt solid #000!important}
 #pdf-root .pv .pvrow,#pdf-root .pv .pvoc,#pdf-root .pv table,#pdf-root .pv .pvbox{break-inside:avoid;page-break-inside:avoid}
 
-/* Janela "Exportar PDF" (tela): escolhas à esquerda, prévia à direita */
-.pdfm{position:fixed;inset:0;z-index:1000;background:rgba(10,18,32,.55);display:flex;align-items:center;justify-content:center;padding:16px}
-.pdfm-box{background:var(--card);color:var(--ink);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.35);display:flex;width:min(1100px,100%);height:min(780px,100%);overflow:hidden}
-.pdfm-side{flex:0 0 280px;padding:18px;display:flex;flex-direction:column;gap:6px;border-right:1px solid var(--line);overflow-y:auto;min-height:0}
-.pdfm-side h2{margin:0;font-size:1.15rem}
-.pdfm-sub{margin:0 0 8px;color:var(--mut);font-size:.85rem}
-.pdfm-l{font-size:.78rem;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-top:8px;display:flex;justify-content:space-between;align-items:center}
-.pdfm-side select,.pdfm-side input[type=date]{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--sunk);color:var(--ink);font:inherit}
-.pdfm-all{border:0;background:none;color:var(--accent);font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;text-transform:none;letter-spacing:0}
-.pdfm-maq{display:flex;flex-direction:column;gap:4px}
-.pdfm-ck{display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--sunk)}
-.pdfm-ck span{flex:1;font-weight:600}.pdfm-ck small{color:var(--mut)}
-.pdfm-info{margin-top:10px;color:var(--mut);font-size:.82rem}
-.pdfm-act{margin-top:auto;padding-top:14px;display:flex;gap:8px;justify-content:flex-end}
-.pdfm-act button:disabled{opacity:.5;cursor:not-allowed}
-.pdfm-pv{flex:1 1 0;min-width:0;display:flex;flex-direction:column;background:#d9dde3}
-.pdfm-pvt{padding:8px 14px;font-size:.78rem;font-weight:700;color:#445;text-transform:uppercase;letter-spacing:.04em}
-#pdfm-fr{flex:1;width:100%;border:0;min-height:0}
+/* Janela "Exportar PDF" (tela): cabeçalho, escolhas, prévia e rodapé fixo com a ação */
+body.pdfm-open{overflow:hidden}
+.pdfm{position:fixed;inset:0;z-index:1000;background:rgba(10,18,32,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.pdfm-box{background:var(--card);color:var(--ink);border-radius:14px;box-shadow:0 16px 48px rgba(0,0,0,.35);display:flex;flex-direction:column;width:min(1120px,100%);height:min(800px,100%);overflow:hidden}
+.pdfm-h{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.pdfm-h h2{margin:0;font-size:1.1rem}.pdfm-h p{margin:2px 0 0;color:var(--mut);font-size:.82rem}
+.pdfm-x{width:36px;height:36px;border:0;border-radius:50%;background:var(--sunk);color:var(--ink);font-size:1rem;cursor:pointer;flex:none}
+.pdfm-body{flex:1;min-height:0;display:flex}
+.pdfm-side{flex:0 0 300px;padding:6px 18px 18px;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--line);overflow-y:auto}
+.pdfm-l{display:flex;justify-content:space-between;align-items:center;margin:14px 0 7px;font-size:.74rem;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.pdfm-lk{border:0;background:none;color:var(--accent);font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;padding:2px 0;text-transform:none;letter-spacing:0}
+.pdfm-dia{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pdfm-dia input{flex:1 1 130px;min-width:0;width:auto;padding:7px 9px;border:1px solid var(--line);border-radius:999px;background:var(--sunk);color:var(--ink);font:inherit;font-size:.9rem}
+.pdfm-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pdfm-seg button,.pdfm-chip{padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--sunk);color:var(--ink);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;width:auto;margin:0;line-height:1.2}
+.pdfm-seg button[aria-checked=true],.pdfm-chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--onacc)}
+.pdfm-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pdfm-pv{flex:1 1 0;min-width:0;display:flex;flex-direction:column;background:#e4e7ec}
+.pdfm-pvh{display:flex;justify-content:space-between;align-items:center;padding:8px 16px;font-size:.74rem;font-weight:700;color:#556;text-transform:uppercase;letter-spacing:.05em}
+#pdfm-fr{flex:1;width:100%;border:0;min-height:0;background:#e4e7ec}
+.pdfm-f{display:flex;align-items:center;gap:8px;padding:12px 18px;border-top:1px solid var(--line);padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}
+.pdfm-info{flex:1;min-width:0;color:var(--mut);font-size:.85rem}.pdfm-info b{color:var(--ink)}
+.pdfm-f button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:760px){
   .pdfm{padding:0}
-  .pdfm-box{flex-direction:column;height:100%;border-radius:0}
-  .pdfm-side{flex:0 0 auto;max-height:48%;border-right:0;border-bottom:1px solid var(--line)}
-  .pdfm-maq{flex-direction:row;flex-wrap:wrap}.pdfm-ck{flex:1 1 140px}
+  .pdfm-box{height:100%;border-radius:0;width:100%}
+  .pdfm-h{padding:10px 14px}
+  .pdfm-body{flex-direction:column}
+  .pdfm-side{flex:0 0 auto;max-height:44%;border-right:0;border-bottom:1px solid var(--line);padding:0 14px 12px}
+  .pdfm-l{margin:10px 0 6px}
+  .pdfm-seg{display:flex;overflow-x:auto;gap:6px;padding-bottom:2px}.pdfm-seg button{flex:none}
+  .pdfm-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.pdfm-chip{flex:none;white-space:nowrap}
+  .pdfm-dia{flex-wrap:nowrap}.pdfm-dia input{flex:1 1 0}
+  .pdfm-f{padding:10px 14px max(10px,env(safe-area-inset-bottom,0px))}
+  .pdfm-f #pdfm-c{display:none}
+  .pdfm-f #pdfm-go{flex:0 0 auto;padding:12px 22px}
+  .pdfm-info{font-size:.8rem}
 }
 @media print{.pdfm{display:none!important}}
-.pdfm-side .pdfm-ck{flex-direction:row;justify-content:flex-start;text-align:left;margin:0}
-.pdfm-side .pdfm-ck input{width:auto;flex:0 0 auto;margin:0}
-.pdfm-side .pdfm-ck span{text-align:left;white-space:nowrap}

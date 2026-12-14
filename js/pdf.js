@@ -155,55 +155,72 @@ function pdfImprimir(d, ms) {
 }
 
 // ---- Janela "Exportar PDF": escolher dia, processo e máquinas, ver a prévia e só então exportar ----
-const PDF_PROCS = [T, LI, V];
-let pdfSel = null; // {d, p, ms: [nomes de máquina marcadas]}
+const PDF_PROCS = [LI, T, V];
+let pdfSel = null; // {d, p, ms: [nomes de máquina marcadas], big: prévia ampliada}
 
-function pdfMaquinasDe(p) {
-  return MS.filter(x => !p || x.p == p);
-}
+const pdfMaquinasDe = p => MS.filter(x => !p || x.p == p);
+const pdfHoje = o => {
+  const t = new Date();
+  t.setDate(t.getDate() + o);
+  return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
+};
 
 // Folha de estilo da prévia: copia o CSS da própria página para dentro do iframe.
-function pdfEstilos() {
-  return [...document.querySelectorAll('head link[rel=stylesheet], head style')]
+const pdfEstilos = () =>
+  [...document.querySelectorAll('head link[rel=stylesheet], head style')]
     .map(e => (e.tagName == 'LINK' ? `<link rel="stylesheet" href="${e.href}">` : e.outerHTML))
     .join('');
-}
 
 function pdfPrevia() {
   const f = document.getElementById('pdfm-fr'),
     ms = MS.filter(x => pdfSel.ms.includes(x.m)),
     ok = ms.length > 0;
   document.getElementById('pdfm-go').disabled = !ok;
-  document.getElementById('pdfm-info').textContent = ok
-    ? ms.length + (ms.length == 1 ? ' máquina' : ' máquinas') + ' · ' + (ms.every(x => x.p == V) ? 'modelo do Vergalhão' : 'modelo padrão')
-    : 'Marque ao menos uma máquina.';
+  document.getElementById('pdfm-info').innerHTML = ok
+    ? `<b>${ms.length} ${ms.length == 1 ? 'máquina' : 'máquinas'}</b> · ${ms.every(x => x.p == V) ? 'modelo do Vergalhão' : 'modelo padrão'} · ${fmt(pdfSel.d)}`
+    : 'Marque ao menos uma máquina';
   const css =
-    '<style>html,body{background:#d9dde3!important;margin:0}body{padding:14px 0}#pdf-root{display:block!important;zoom:var(--z,1)}' +
-    '#pdf-root .pp{box-sizing:border-box;width:210mm;min-height:297mm;padding:6mm;margin:0 auto 12px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25)}</style>';
+    '<style>html,body{background:#e4e7ec!important;margin:0}body{padding:12px 0}#pdf-root{display:block!important;zoom:var(--z,1)}' +
+    '#pdf-root .pp{box-sizing:border-box;width:210mm;min-height:297mm;padding:6mm;margin:0 auto 12px;background:#fff;box-shadow:0 1px 8px rgba(0,0,0,.22)}</style>';
   f.srcdoc =
     '<!doctype html><html><head><meta charset="utf-8">' + pdfEstilos() + css + '</head><body><div id="pdf-root">' +
     (ok ? pdfHtml(pdfSel.d, ms) : '') + '</div></body></html>';
   f.onload = pdfZoom;
 }
 
-// A prévia mostra a folha A4 inteira: reduz para caber na largura da janela (feito daqui, pois o CSP bloqueia script dentro do iframe).
+// A prévia mostra a folha A4: ajusta à largura da janela (ou amplia). Feito daqui, pois o CSP bloqueia script no iframe.
 function pdfZoom() {
   const f = document.getElementById('pdfm-fr');
   if (!f || !f.contentDocument) return;
   const w = f.clientWidth;
-  if (w > 50) f.contentDocument.documentElement.style.setProperty('--z', Math.min(1, (w - 24) / (210 * 3.7795)));
+  if (w < 50) return;
+  const fit = Math.min(1, (w - 24) / (210 * 3.7795));
+  f.contentDocument.documentElement.style.setProperty('--z', pdfSel.big ? Math.min(1.4, fit * 2) : fit);
 }
 window.addEventListener('resize', pdfZoom);
-function pdfDesenhaOpcoes() {
-  const lista = pdfMaquinasDe(pdfSel.p);
-  document.getElementById('pdfm-maq').innerHTML = lista
-    .map(x => `<label class="pdfm-ck"><input type="checkbox" value="${esc(x.m)}" ${pdfSel.ms.includes(x.m) ? 'checked' : ''}> <span>${esc(x.m)}</span><small>${esc(x.p)}</small></label>`)
+
+function pdfDesenha() {
+  const q = id => document.getElementById(id),
+    lista = pdfMaquinasDe(pdfSel.p);
+  q('pdfm-proc').innerHTML = ['', ...PDF_PROCS]
+    .map(p => `<button type="button" role="radio" aria-checked="${p == pdfSel.p}" data-p="${p}">${p || 'Todos'}</button>`)
     .join('');
+  q('pdfm-maq').innerHTML = lista
+    .map(x => `<button type="button" class="pdfm-chip" aria-pressed="${pdfSel.ms.includes(x.m)}" data-m="${esc(x.m)}">${esc(x.m)}</button>`)
+    .join('');
+  q('pdfm-all').textContent = lista.every(x => pdfSel.ms.includes(x.m)) ? 'Limpar' : 'Marcar todas';
+  q('pdfm-zoom').textContent = pdfSel.big ? 'Ajustar à tela' : 'Ampliar';
+  const hj = pdfHoje(0),
+    on = pdfHoje(-1);
+  q('pdfm-hoje').setAttribute('aria-pressed', pdfSel.d == hj);
+  q('pdfm-ontem').setAttribute('aria-pressed', pdfSel.d == on);
+  q('pdfm-d').value = pdfSel.d;
 }
 
 function pdfFecha() {
   const m = document.getElementById('pdfm');
   if (m) m.remove();
+  document.body.classList.remove('pdfm-open');
   document.removeEventListener('keydown', pdfTecla);
 }
 const pdfTecla = e => e.key == 'Escape' && pdfFecha();
@@ -211,56 +228,71 @@ const pdfTecla = e => e.key == 'Escape' && pdfFecha();
 function exportarPdf() {
   if (!MS.length) return toast('Nenhuma máquina para exportar.');
   const ini = scope();
-  pdfSel = {d: repDay(), p: flt.p || '', ms: (ini.length ? ini : MS).map(x => x.m)};
+  pdfSel = {d: repDay(), p: flt.p || '', ms: (ini.length ? ini : MS).map(x => x.m), big: false};
   pdfFecha();
   const m = document.createElement('div');
   m.id = 'pdfm';
   m.className = 'pdfm';
   m.innerHTML =
     `<div class="pdfm-box" role="dialog" aria-modal="true" aria-label="Exportar PDF">` +
-    `<div class="pdfm-side"><h2>Exportar PDF</h2><p class="pdfm-sub">Relatório do dia</p>` +
-    `<label class="pdfm-l" for="pdfm-d">Data</label><input type="date" id="pdfm-d" value="${pdfSel.d}">` +
-    `<label class="pdfm-l" for="pdfm-p">Processo</label><select id="pdfm-p"><option value="">Todos os processos</option>${PDF_PROCS.map(p => `<option ${p == pdfSel.p ? 'selected' : ''}>${p}</option>`).join('')}</select>` +
-    `<div class="pdfm-l">Máquinas <button type="button" class="pdfm-all" id="pdfm-all">Marcar todas</button></div><div id="pdfm-maq" class="pdfm-maq"></div>` +
-    `<div class="pdfm-info" id="pdfm-info"></div>` +
-    `<div class="pdfm-act"><button type="button" class="sec" id="pdfm-x">Cancelar</button><button type="button" class="pri" id="pdfm-go">Exportar PDF</button></div></div>` +
-    `<div class="pdfm-pv"><div class="pdfm-pvt">Prévia</div><iframe id="pdfm-fr" title="Prévia do PDF"></iframe></div></div>`;
+    `<header class="pdfm-h"><div><h2>Exportar PDF</h2><p>Relatório do dia</p></div><button type="button" class="pdfm-x" id="pdfm-x" aria-label="Fechar">✕</button></header>` +
+    `<div class="pdfm-body"><div class="pdfm-side">` +
+    `<section><div class="pdfm-l">Dia</div><div class="pdfm-dia"><button type="button" class="pdfm-chip" id="pdfm-hoje">Hoje</button><button type="button" class="pdfm-chip" id="pdfm-ontem">Ontem</button><input type="date" id="pdfm-d" aria-label="Data"></div></section>` +
+    `<section><div class="pdfm-l">Processo</div><div class="pdfm-seg" id="pdfm-proc" role="radiogroup"></div></section>` +
+    `<section><div class="pdfm-l">Máquinas<button type="button" class="pdfm-lk" id="pdfm-all"></button></div><div class="pdfm-chips" id="pdfm-maq"></div></section>` +
+    `</div><div class="pdfm-pv"><div class="pdfm-pvh"><span>Prévia</span><button type="button" class="pdfm-lk" id="pdfm-zoom"></button></div><iframe id="pdfm-fr" title="Prévia do PDF"></iframe></div></div>` +
+    `<footer class="pdfm-f"><div class="pdfm-info" id="pdfm-info"></div><button type="button" class="sec" id="pdfm-c">Cancelar</button><button type="button" class="pri" id="pdfm-go">Exportar PDF</button></footer></div>`;
   document.body.appendChild(m);
+  document.body.classList.add('pdfm-open');
   document.addEventListener('keydown', pdfTecla);
-  pdfDesenhaOpcoes();
-  pdfPrevia();
+  const q = id => document.getElementById(id);
   let tm;
-  const atualiza = () => {
-    clearTimeout(tm);
-    tm = setTimeout(pdfPrevia, 120);
+  const muda = (previa = true) => {
+    pdfDesenha();
+    if (previa) {
+      clearTimeout(tm);
+      tm = setTimeout(pdfPrevia, 120);
+    }
   };
   m.addEventListener('mousedown', e => e.target === m && pdfFecha());
-  document.getElementById('pdfm-x').onclick = pdfFecha;
-  document.getElementById('pdfm-d').onchange = e => {
+  q('pdfm-x').onclick = q('pdfm-c').onclick = pdfFecha;
+  q('pdfm-hoje').onclick = () => ((pdfSel.d = pdfHoje(0)), muda());
+  q('pdfm-ontem').onclick = () => ((pdfSel.d = pdfHoje(-1)), muda());
+  q('pdfm-d').onchange = e => {
     if (e.target.value) pdfSel.d = e.target.value;
-    atualiza();
+    muda();
   };
-  document.getElementById('pdfm-p').onchange = e => {
-    pdfSel.p = e.target.value;
+  q('pdfm-proc').onclick = e => {
+    const b = e.target.closest('button[data-p]');
+    if (!b) return;
+    pdfSel.p = b.dataset.p;
     pdfSel.ms = pdfMaquinasDe(pdfSel.p).map(x => x.m); // trocar o processo marca todas as dele
-    pdfDesenhaOpcoes();
-    atualiza();
+    muda();
   };
-  document.getElementById('pdfm-maq').onchange = () => {
-    pdfSel.ms = [...m.querySelectorAll('#pdfm-maq input:checked')].map(i => i.value);
-    atualiza();
+  q('pdfm-maq').onclick = e => {
+    const b = e.target.closest('button[data-m]');
+    if (!b) return;
+    const n = b.dataset.m;
+    pdfSel.ms = pdfSel.ms.includes(n) ? pdfSel.ms.filter(x => x != n) : [...pdfSel.ms, n];
+    muda();
   };
-  document.getElementById('pdfm-all').onclick = () => {
+  q('pdfm-all').onclick = () => {
     const todas = pdfMaquinasDe(pdfSel.p).map(x => x.m);
-    pdfSel.ms = pdfSel.ms.length == todas.length ? [] : todas;
-    pdfDesenhaOpcoes();
-    atualiza();
+    pdfSel.ms = todas.every(n => pdfSel.ms.includes(n)) ? [] : todas;
+    muda();
   };
-  document.getElementById('pdfm-go').onclick = () => {
+  q('pdfm-zoom').onclick = () => {
+    pdfSel.big = !pdfSel.big;
+    pdfDesenha();
+    pdfZoom();
+  };
+  q('pdfm-go').onclick = () => {
     const ms = MS.filter(x => pdfSel.ms.includes(x.m));
     if (!ms.length) return;
     const d = pdfSel.d;
     pdfFecha();
     pdfImprimir(d, ms);
   };
+  pdfDesenha();
+  pdfPrevia();
 }
