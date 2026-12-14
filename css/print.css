@@ -33,4 +33,65 @@
   #pdf-root .leg2{margin:3mm 0 2mm;font-size:7pt}
   #pdf-root .leg2 span{padding:1pt 3pt;margin-left:2pt}
   #pdf-root .rv{margin-top:1mm}#pdf-root .as td{text-align:left;height:10mm;vertical-align:top;font-size:7pt}
+
+  /* ===== Vergalhão (Properzi 3): modelo do formulário FGQ-CBA-AL-VER-2289 ===== */
+  #pdf-root .pv{font-size:7pt}
+  #pdf-root .pv table{table-layout:auto;margin:0}
+  #pdf-root .pv .pvh td{border:.9pt solid #000!important;padding:2.5pt 4pt!important}
+  #pdf-root .pv .pvh .lg{width:32mm;text-align:center}
+  #pdf-root .pv .pvh .tt1{text-align:center;font-weight:700;font-size:7.5pt!important;height:9mm}
+  #pdf-root .pv .pvh .tt2{text-align:center;font-size:7.5pt!important}
+  #pdf-root .pv .pvh .mk{width:15mm;text-align:right;font-size:7pt!important}
+  #pdf-root .pv .pvh .mv{width:44mm;text-align:center;font-size:7pt!important}
+  #pdf-root .pv .pvdt{border:1.2pt solid #000;margin-top:1.5mm}
+  #pdf-root .pv .pvdt .dl{background:#8739c1!important;color:#fff!important;font-style:italic;font-weight:700;text-align:right;width:25mm}
+  #pdf-root .pv .pvdt .dv{text-align:left;border-left:0!important}
+  #pdf-root .pv .pvb{background:#c0e6f5;border:1.2pt solid #000;font-style:italic;font-weight:700;text-align:center;padding:2.2pt;margin-top:2mm;font-size:7.5pt}
+  #pdf-root .pv .pvb.rox{background:#8739c1;color:#fff;margin-top:0}
+  #pdf-root .pv .pvrow{display:flex;gap:2mm;margin-top:2mm;align-items:flex-start}
+  #pdf-root .pv .pvl{flex:0 0 46%;min-width:0}
+  #pdf-root .pv .pvr{flex:1 1 0;min-width:0}
+  #pdf-root .pv .pvt th{background:#000099!important;color:#fff!important;font-weight:700!important}
+  #pdf-root .pv .pvt th i{color:#ffd400;font-style:normal}
+  #pdf-root .pv .pvt .am{color:#ffd400}
+  #pdf-root .pv .pvt td.lb{background:#c0e6f5!important;font-weight:700!important;text-align:right}
+  #pdf-root .pv .pvt td.rs{background:#e8e8e8!important;font-weight:700!important;font-style:italic}
+  #pdf-root .pv .pvt td.g{background:#c6efce!important}
+  #pdf-root .pv .pvt td.r{background:#ffc7ce!important}
+  #pdf-root .pv .pvlg{border:.6pt solid #222;border-top:0}
+  #pdf-root .pv .pvlg .lgt{text-align:center;font-style:italic;font-weight:700;font-size:6.5pt;background:#e8e8e8;border-bottom:.6pt solid #222;padding:1pt}
+  #pdf-root .pv .pvlg .lgr{display:flex}
+  #pdf-root .pv .pvlg .lgr span{flex:1;font-size:5.8pt;font-style:italic;font-weight:700;padding:2pt 3pt;text-align:center}
+  #pdf-root .pv .pvlg .g{background:#c6efce;color:#1a7a1a}
+  #pdf-root .pv .pvlg .r{background:#ffc7ce;color:#c00000}
+  #pdf-root .pv .pvbox{border:.6pt solid #999;border-radius:6px;margin-top:2mm;padding:2mm 2mm 1mm}
+  #pdf-root .pv .pvg{width:100%;height:30mm;display:block}
+  #pdf-root .pv .pvbig .pvg{height:42mm}
+  #pdf-root .pv .pvct{text-align:center;color:#777;font-size:8pt;margin-bottom:1mm}
+  #pdf-root .pv .pvc .cv{background:#000099!important;color:#fff;width:5mm;padding:0!important}
+  #pdf-root .pv .pvc .cv span{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700;display:block;margin:auto}
+  #pdf-root .pv .pvc .cn{background:#000099!important;color:#fff;font-weight:700;width:5mm}
+  #pdf-root .pv .pvc .cl{font-style:italic;width:18mm}
+  #pdf-root .pv .pvc .dot,#pdf-root .pv .pvp .dot{border-style:dotted!important}
+  #pdf-root .pv .pvc .rmv{font-size:11pt!important;font-weight:700;font-style:italic;vertical-align:middle;width:20mm}
+  #pdf-root .pv .pvc .sq td{background:#e8e8e8!important}
+  #pdf-root .pv .pvc .sq td.hd{background:#000099!important;color:#fff}
+  #pdf-root .pv .pvp td{height:5mm}
+  #pdf-root .pv .pu{background:#8739c1!important;color:#fff!important}
+  #pdf-root .pv .pvt td.turno{font-weight:700}
+  #pdf-root .pv .pvt td.ok{background:#c6efce!important}
+  #pdf-root .pv .pvt td.ob{text-align:left}
+  #pdf-root .pv .pvf td,#pdf-root .pv .pve td{height:4.6mm}
+  #pdf-root .pv .pvoc{margin-top:2mm}
+  #pdf-root .pv .pvocs{background:#000099;color:#fff;text-align:center;font-size:7pt;padding:1.6pt;border:.6pt solid #000}
+  #pdf-root .pv .pvoct{border:.6pt solid #000;border-top:0;min-height:20mm;padding:2pt 3pt;font-size:7.5pt;white-space:pre-wrap}
+  #pdf-root .pv .pvnt{font-size:6pt;text-align:right;margin:1mm 0 0}
+  #pdf-root .pv .pvsb{background:#e8e8e8;border:.6pt solid #222;font-style:italic;font-weight:700;text-align:center;padding:1.5pt;font-size:7pt}
+  #pdf-root .pv .pvrmm{border:.6pt solid #888;border-radius:6px;margin-top:2mm;padding:3mm;text-align:center;font-size:8pt}
+  #pdf-root .pv .pvrmm span{display:block;color:#c00000;font-weight:700;font-size:13pt;margin-top:1.5mm}
+  #pdf-root .pv .pvrv{margin-top:3mm}
+  #pdf-root .pv .pvrv td:nth-child(3){text-align:center}
+  #pdf-root .pv .pvas{margin-top:0}
+  #pdf-root .pv .pvas td{text-align:left!important;height:10mm;vertical-align:top;font-weight:700;border-top:1.2pt solid #000!important}
+  #pdf-root .pv .pvrow,#pdf-root .pv .pvoc,#pdf-root .pv table,#pdf-root .pv .pvbox{break-inside:avoid;page-break-inside:avoid}
 }

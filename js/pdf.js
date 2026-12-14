@@ -125,12 +125,16 @@ function exportarPdf() {
     pgs = [];
   if (!ms.length) return toast('Nenhuma máquina para exportar.');
   for (let i = 0; i < ms.length; i += 2) pgs.push(ms.slice(i, i + 2));
-  const html = pgs
-    .map(
-      (g, i) =>
-        `<section class="pp">${pdfCabecalho(d, ms)}<div class="pc">${g.map(x => pdfMaquina(x, d)).join('')}</div>${i == pgs.length - 1 ? pdfRodape() : ''}</section>`
-    )
-    .join('');
+  // Vergalhão (processo ou Properzi 3): usa o modelo próprio do formulário do Vergalhão (pdf-ver.js).
+  const soVer = ms.every(x => x.p == V);
+  const html = soVer
+    ? ms.map(x => pdfVergalhao(d, x.m)).join('')
+    : pgs
+        .map(
+          (g, i) =>
+            `<section class="pp">${pdfCabecalho(d, ms)}<div class="pc">${g.map(x => pdfMaquina(x, d)).join('')}</div>${i == pgs.length - 1 ? pdfRodape() : ''}</section>`
+        )
+        .join('');
   const raiz = document.createElement('div');
   raiz.id = 'pdf-root';
   raiz.innerHTML = html;
