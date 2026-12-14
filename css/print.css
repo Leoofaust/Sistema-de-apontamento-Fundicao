@@ -4,33 +4,160 @@
   @page{size:A4 portrait;margin:6mm}
   body.printing > *:not(#pdf-root){display:none!important}
   body.printing{background:#fff!important}
-  #pdf-root{display:block;font-family:Arial,Helvetica,sans-serif;color:#111;font-size:7.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  #pdf-root .pp{page-break-after:always;break-after:page}
-  #pdf-root .pp:last-child{page-break-after:auto;break-after:auto}
-  #pdf-root table{border-collapse:collapse;width:100%;min-width:0!important;table-layout:fixed}
-  #pdf-root .pm{flex:1 1 0;min-width:0;width:50%}
-  #pdf-root td,#pdf-root th{overflow-wrap:anywhere}
-  #pdf-root td,#pdf-root th{border:.6pt solid #222!important;padding:1.4pt 2.5pt!important;text-align:center;font-size:7pt!important;line-height:1.25!important;border-radius:0!important;color:#111;background:transparent;text-transform:none!important;letter-spacing:0!important;font-weight:400}
-  #pdf-root th{font-weight:700!important}
-  #pdf-root .lb{text-align:left}
-  #pdf-root .ph td{padding:3pt 5pt}
-  #pdf-root .ph .lg{width:22mm}#pdf-root .ph .lg img{height:12mm;display:block;margin:auto}
-  #pdf-root .ph .tt{font-size:9pt;line-height:1.6}
-  #pdf-root .ph .mt{width:58mm;text-align:left;font-size:7pt;line-height:1.5}#pdf-root .ph .mt span{display:inline-block;width:14mm;color:#555}
-  #pdf-root .pd{background:#d9d9d9;border:.6pt solid #222;border-top:0;padding:2pt 4pt;font-size:8pt}
-  #pdf-root .pc{display:flex;gap:3mm;margin-top:3mm;align-items:flex-start}
-  #pdf-root .pt{background:#0000ff;color:#fff;font-weight:700;text-align:center;padding:2.5pt;font-size:8pt}
-  #pdf-root .pt2{background:#0000ff;color:#fff;font-weight:700;text-align:center;padding:2pt;font-size:7.5pt;margin-top:2mm}
-  #pdf-root .pr th{background:#4472c4!important;color:#fff!important}
-  #pdf-root .pr td.s{background:#e7e6e6!important;font-weight:700!important}
-  #pdf-root td.g,#pdf-root .g{background:#c6efce!important}
-  #pdf-root td.r,#pdf-root .r{background:#ffc7ce!important}
-  #pdf-root .pg{width:100%;height:32mm;margin:1.5mm 0;display:block}
-  #pdf-root .det td.lb{font-weight:600!important;white-space:normal}
-  #pdf-root .det td{font-size:6.8pt}
-  #pdf-root .sh{width:11mm;background:#4472c4!important;color:#fff!important;font-weight:700!important}
-  #pdf-root td.oc{text-align:left!important;height:22mm;vertical-align:top;font-size:7pt;white-space:pre-wrap}
-  #pdf-root .leg2{margin:3mm 0 2mm;font-size:7pt}
-  #pdf-root .leg2 span{padding:1pt 3pt;margin-left:2pt}
-  #pdf-root .rv{margin-top:1mm}#pdf-root .as td{text-align:left;height:10mm;vertical-align:top;font-size:7pt}
+  body.printing #pdf-root{display:block}
 }
+#pdf-root{font-family:Arial,Helvetica,sans-serif;color:#111;font-size:7.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#pdf-root .pp{page-break-after:always;break-after:page}
+#pdf-root .pp:last-child{page-break-after:auto;break-after:auto}
+#pdf-root table{border-collapse:collapse;width:100%;min-width:0!important;table-layout:fixed}
+#pdf-root .pm{flex:1 1 0;min-width:0;width:50%}
+#pdf-root td,#pdf-root th{overflow-wrap:anywhere}
+#pdf-root td,#pdf-root th{border:.6pt solid #222!important;padding:1.4pt 2.5pt!important;text-align:center;font-size:7pt!important;line-height:1.25!important;border-radius:0!important;color:#111;background:transparent;text-transform:none!important;letter-spacing:0!important;font-weight:400}
+#pdf-root th{font-weight:700!important}
+#pdf-root .lb{text-align:left}
+#pdf-root .ph td{padding:3pt 5pt}
+#pdf-root .ph .lg{width:22mm}#pdf-root .ph .lg img{height:12mm;display:block;margin:auto}
+#pdf-root .ph .tt{font-size:9pt;line-height:1.6}
+#pdf-root .ph .mt{width:58mm;text-align:left;font-size:7pt;line-height:1.5}#pdf-root .ph .mt span{display:inline-block;width:14mm;color:#555}
+#pdf-root .pd{background:#d9d9d9;border:.6pt solid #222;border-top:0;padding:2pt 4pt;font-size:8pt}
+#pdf-root .pc{display:flex;gap:3mm;margin-top:3mm;align-items:flex-start}
+#pdf-root .pt{background:#0000ff;color:#fff;font-weight:700;text-align:center;padding:2.5pt;font-size:8pt}
+#pdf-root .pt2{background:#0000ff;color:#fff;font-weight:700;text-align:center;padding:2pt;font-size:7.5pt;margin-top:2mm}
+#pdf-root .pr th{background:#4472c4!important;color:#fff!important}
+#pdf-root .pr td.s{background:#e7e6e6!important;font-weight:700!important}
+#pdf-root td.g,#pdf-root .g{background:#c6efce!important}
+#pdf-root td.r,#pdf-root .r{background:#ffc7ce!important}
+#pdf-root .pg{width:100%;height:32mm;margin:1.5mm 0;display:block}
+#pdf-root .det td.lb{font-weight:600!important;white-space:normal}
+#pdf-root .det td{font-size:6.8pt}
+#pdf-root .sh{width:11mm;background:#4472c4!important;color:#fff!important;font-weight:700!important}
+#pdf-root td.oc{text-align:left!important;height:22mm;vertical-align:top;font-size:7pt;white-space:pre-wrap}
+#pdf-root .leg2{margin:3mm 0 2mm;font-size:7pt}
+#pdf-root .leg2 span{padding:1pt 3pt;margin-left:2pt}
+#pdf-root .rv{margin-top:1mm}#pdf-root .as td{text-align:left;height:10mm;vertical-align:top;font-size:7pt}
+
+/* ===== Vergalhão (Properzi 3): modelo do formulário FGQ-CBA-AL-VER-2289 ===== */
+#pdf-root .pv{font-size:7pt}
+#pdf-root .pv table{table-layout:auto;margin:0}
+#pdf-root .pv .pvh td{border:.9pt solid #000!important;padding:2.5pt 4pt!important}
+#pdf-root .pv .pvh .lg{width:32mm;text-align:center}
+#pdf-root .pv .pvh .tt1{text-align:center;font-weight:700;font-size:7.5pt!important;height:9mm}
+#pdf-root .pv .pvh .tt2{text-align:center;font-size:7.5pt!important}
+#pdf-root .pv .pvh .mk{width:15mm;text-align:right;font-size:7pt!important}
+#pdf-root .pv .pvh .mv{width:44mm;text-align:center;font-size:7pt!important}
+#pdf-root .pv .pvdt{border:1.2pt solid #000;margin-top:1.5mm}
+#pdf-root .pv .pvdt .dl{background:#8739c1!important;color:#fff!important;font-style:italic;font-weight:700;text-align:right;width:25mm}
+#pdf-root .pv .pvdt .dv{text-align:left;border-left:0!important}
+#pdf-root .pv .pvb{background:#c0e6f5;border:1.2pt solid #000;font-style:italic;font-weight:700;text-align:center;padding:2.2pt;margin-top:2mm;font-size:7.5pt}
+#pdf-root .pv .pvb.rox{background:#8739c1;color:#fff;margin-top:0}
+#pdf-root .pv .pvrow{display:flex;gap:2mm;margin-top:2mm;align-items:flex-start}
+#pdf-root .pv .pvl{flex:0 0 46%;min-width:0}
+#pdf-root .pv .pvr{flex:1 1 0;min-width:0}
+#pdf-root .pv .pvt th{background:#000099!important;color:#fff!important;font-weight:700!important}
+#pdf-root .pv .pvt th i{color:#ffd400;font-style:normal}
+#pdf-root .pv .pvt .am{color:#ffd400}
+#pdf-root .pv .pvt td.lb{background:#c0e6f5!important;font-weight:700!important;text-align:right}
+#pdf-root .pv .pvt td.rs{background:#e8e8e8!important;font-weight:700!important;font-style:italic}
+#pdf-root .pv .pvt td.g{background:#c6efce!important}
+#pdf-root .pv .pvt td.r{background:#ffc7ce!important}
+#pdf-root .pv .pvlg{border:.6pt solid #222;border-top:0}
+#pdf-root .pv .pvlg .lgt{text-align:center;font-style:italic;font-weight:700;font-size:6.5pt;background:#e8e8e8;border-bottom:.6pt solid #222;padding:1pt}
+#pdf-root .pv .pvlg .lgr{display:flex}
+#pdf-root .pv .pvlg .lgr span{flex:1;font-size:5.8pt;font-style:italic;font-weight:700;padding:2pt 3pt;text-align:center}
+#pdf-root .pv .pvlg .g{background:#c6efce;color:#1a7a1a}
+#pdf-root .pv .pvlg .r{background:#ffc7ce;color:#c00000}
+#pdf-root .pv .pvbox{border:.6pt solid #999;border-radius:6px;margin-top:2mm;padding:2mm 2mm 1mm}
+#pdf-root .pv .pvg{width:100%;height:30mm;display:block}
+#pdf-root .pv .pvbig .pvg{height:42mm}
+#pdf-root .pv .pvct{text-align:center;color:#777;font-size:8pt;margin-bottom:1mm}
+#pdf-root .pv .pvc .cv{background:#000099!important;color:#fff;width:5mm;padding:0!important}
+#pdf-root .pv .pvc .cv span{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700;display:block;margin:auto}
+#pdf-root .pv .pvc .cn{background:#000099!important;color:#fff;font-weight:700;width:5mm}
+#pdf-root .pv .pvc .cl{font-style:italic;width:18mm}
+#pdf-root .pv .pvc .dot,#pdf-root .pv .pvp .dot{border-style:dotted!important}
+#pdf-root .pv .pvc .rmv{font-size:11pt!important;font-weight:700;font-style:italic;vertical-align:middle;width:20mm}
+#pdf-root .pv .pvc .sq td{background:#e8e8e8!important}
+#pdf-root .pv .pvc .sq td.hd{background:#000099!important;color:#fff}
+#pdf-root .pv .pvp td{height:5mm}
+#pdf-root .pv .pu{background:#8739c1!important;color:#fff!important}
+#pdf-root .pv .pvt td.turno{font-weight:700}
+#pdf-root .pv .pvt td.ok{background:#c6efce!important}
+#pdf-root .pv .pvt td.ob{text-align:left}
+#pdf-root .pv .pvf td,#pdf-root .pv .pve td{height:4.6mm}
+#pdf-root .pv .pvoc{margin-top:2mm}
+#pdf-root .pv .pvocs{background:#000099;color:#fff;text-align:center;font-size:7pt;padding:1.6pt;border:.6pt solid #000}
+#pdf-root .pv .pvoct{border:.6pt solid #000;border-top:0;min-height:20mm;padding:2pt 3pt;font-size:7.5pt;white-space:pre-wrap}
+#pdf-root .pv .pvnt{font-size:6pt;text-align:right;margin:1mm 0 0}
+#pdf-root .pv .pvsb{background:#e8e8e8;border:.6pt solid #222;font-style:italic;font-weight:700;text-align:center;padding:1.5pt;font-size:7pt}
+#pdf-root .pv .pvrmm{border:.6pt solid #888;border-radius:6px;margin-top:2mm;padding:3mm;text-align:center;font-size:8pt}
+#pdf-root .pv .pvrmm span{display:block;color:#c00000;font-weight:700;font-size:13pt;margin-top:1.5mm}
+#pdf-root .pv .pvrv{margin-top:3mm}
+#pdf-root .pv .pvrv td:nth-child(3){text-align:center}
+#pdf-root .pv .pvas{margin-top:0}
+#pdf-root .pv .pvas td{text-align:left!important;height:10mm;vertical-align:top;font-weight:700;border-top:1.2pt solid #000!important}
+#pdf-root .pv .pvrow,#pdf-root .pv .pvoc,#pdf-root .pv table,#pdf-root .pv .pvbox{break-inside:avoid;page-break-inside:avoid}
+
+/* Janela "Exportar PDF" (tela): cabeçalho, painel de opções, prévia e rodapé fixo com a ação */
+body.pdfm-open{overflow:hidden}
+.pdfm{position:fixed;inset:0;z-index:1000;background:rgba(10,18,32,.6);display:flex;align-items:center;justify-content:center;padding:24px}
+.pdfm button{font-family:inherit}
+.pdfm-box{background:var(--card);color:var(--ink);border-radius:16px;box-shadow:0 24px 64px rgba(0,0,0,.4);display:flex;flex-direction:column;width:min(1180px,100%);height:min(820px,100%);overflow:hidden}
+.pdfm-h{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.pdfm-ico{width:40px;height:40px;border-radius:10px;background:var(--accentbg);color:var(--accent);display:grid;place-items:center;flex:none}
+.pdfm-ht{flex:1;min-width:0}.pdfm-h h2{margin:0;font-size:1.05rem;font-weight:700}
+.pdfm-h p{margin:2px 0 0;color:var(--mut);font-size:.78rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pdfm-x{width:36px;height:36px;border:0;border-radius:8px;background:transparent;color:var(--mut);cursor:pointer;display:grid;place-items:center;flex:none}
+.pdfm-x:hover{background:var(--sunk);color:var(--ink)}
+.pdfm-sum{display:none}
+.pdfm-body{flex:1;min-height:0;display:flex}
+.pdfm-side{flex:0 0 320px;padding:4px 20px 20px;display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--line);overflow-y:auto;background:var(--card)}
+.pdfm-l{display:flex;justify-content:space-between;align-items:center;margin:18px 0 8px;font-size:.72rem;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.pdfm-l em{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;margin-left:6px;color:var(--mut);opacity:.8}
+.pdfm-lk{border:0;background:none;color:var(--accent);font-size:.8rem;font-weight:600;cursor:pointer;padding:2px 0;text-transform:none;letter-spacing:0}
+.pdfm-lk:hover{text-decoration:underline}
+.pdfm-step{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+.pdfm-step button{flex:0 0 42px;border:0;background:var(--sunk);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0;margin:0}
+.pdfm-step button:hover{background:var(--accentbg);color:var(--accent)}
+.pdfm-step input{flex:1;min-width:0;width:auto;border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);border-radius:0;text-align:center;padding:10px 6px;background:var(--card);color:var(--ink);font:inherit;font-weight:600;margin:0}
+.pdfm-seg{display:grid;grid-template-columns:repeat(4,auto);gap:2px;padding:3px;border-radius:10px;background:var(--sunk);border:1px solid var(--line)}
+.pdfm-seg button{border:0;background:transparent;color:var(--mut);padding:8px 4px;border-radius:7px;font-size:.8rem;font-weight:600;cursor:pointer;width:auto;margin:0;white-space:nowrap}
+.pdfm-seg button[aria-checked=true]{background:var(--card);color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.pdfm-list{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.pdfm-list button{display:flex;align-items:center;gap:10px;width:100%;margin:0;padding:11px 12px;border:0;border-bottom:1px solid var(--line2);background:var(--card);color:var(--ink);font-size:.92rem;text-align:left;cursor:pointer}
+.pdfm-list button:last-child{border-bottom:0}
+.pdfm-list button:hover{background:var(--sunk)}
+.pdfm-list i{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line);display:grid;place-items:center;color:transparent;flex:none;background:var(--card)}
+.pdfm-list button[aria-checked=true] i{background:var(--accent);border-color:var(--accent);color:var(--onacc)}
+.pdfm-list span{flex:1;font-weight:600}.pdfm-list small{color:var(--mut);font-size:.78rem}
+.pdfm-pv{flex:1 1 0;min-width:0;display:flex;flex-direction:column;background:#e6e9ee}
+.pdfm-pvh{display:flex;justify-content:space-between;align-items:center;padding:8px 16px;font-size:.72rem;font-weight:700;color:#5a6577;text-transform:uppercase;letter-spacing:.06em;background:#eef0f4;border-bottom:1px solid #d6dae1}
+.pdfm-zm{display:flex;align-items:center;gap:4px;text-transform:none;letter-spacing:0}
+.pdfm-zm button:not(.pdfm-lk){width:28px;height:28px;border:1px solid #cdd2db;border-radius:7px;background:#fff;color:#334;cursor:pointer;display:grid;place-items:center;padding:0}
+.pdfm-zm output{min-width:44px;text-align:center;font-size:.8rem;font-weight:600;color:#334}
+.pdfm-zm .pdfm-lk{margin-left:8px}
+#pdfm-fr{flex:1;width:100%;border:0;min-height:0;background:#e6e9ee}
+.pdfm-f{display:flex;align-items:center;gap:10px;padding:14px 20px;border-top:1px solid var(--line);background:var(--card);padding-bottom:max(14px,env(safe-area-inset-bottom,0px))}
+.pdfm-info{flex:1;min-width:0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:.86rem;color:var(--mut)}.pdfm-info b{color:var(--ink)}
+.pdfm-info span::before{content:"·";margin-right:10px}
+.pdfm-f .pri{display:inline-flex;align-items:center;gap:8px}
+.pdfm-f button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:760px){
+  .pdfm{padding:0}
+  .pdfm-box{height:100%;border-radius:0;width:100%}
+  .pdfm-h{padding:10px 12px;gap:10px}.pdfm-ico{width:36px;height:36px}
+  .pdfm-sum{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin:0;padding:11px 14px;border:0;border-bottom:1px solid var(--line);background:var(--sunk);color:var(--ink);font-size:.88rem;text-align:left;cursor:pointer}
+  .pdfm-sum span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pdfm-sum svg{flex:none;transition:transform .2s;color:var(--mut)}.pdfm-sum.open svg{transform:rotate(180deg)}
+  .pdfm-body{flex-direction:column;position:relative}
+  .pdfm-side{display:none;flex:0 0 auto;max-height:62%;border-right:0;border-bottom:1px solid var(--line);padding:0 14px 14px;box-shadow:0 8px 16px rgba(0,0,0,.08);position:relative;z-index:2}
+  .pdfm-side.open{display:flex}
+  .pdfm-l{margin:14px 0 7px}
+  .pdfm-seg{grid-template-columns:repeat(4,1fr)}.pdfm-seg button{font-size:.78rem;padding:9px 2px}
+  .pdfm-pvh{padding:6px 12px}
+  .pdfm-f{padding:10px 12px max(10px,env(safe-area-inset-bottom,0px))}
+  .pdfm-f #pdfm-c{display:none}
+  .pdfm-info{flex-direction:column;gap:0;font-size:.78rem}.pdfm-info span::before{content:none}
+  .pdfm-f .pri{padding:12px 18px}
+}
+@media(prefers-reduced-motion:reduce){.pdfm-sum svg{transition:none}}
+@media print{.pdfm{display:none!important}}
