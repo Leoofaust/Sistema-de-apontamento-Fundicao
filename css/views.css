@@ -467,3 +467,26 @@ i.rd {
   color: var(--mut);
   min-width: 0;
 }
+
+/* Relatório do dia: turnos clicáveis abrem o detalhe do apontamento. */
+.rep th[data-act],
+.rep .sh.go,
+.rep .note.go {
+  cursor: pointer;
+}
+.rep th[data-act]:hover {
+  text-decoration: underline;
+}
+.rep .sh.go:hover {
+  background: var(--accentbg);
+  border-radius: 8px;
+}
+.rep .note.go:hover {
+  color: var(--accent);
+}
+.rep .ver {
+  font-weight: 500;
+  font-size: 11px;
+  color: var(--accent);
+  margin-left: 4px;
+}

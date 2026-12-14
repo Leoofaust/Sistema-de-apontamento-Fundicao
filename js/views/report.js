@@ -11,6 +11,8 @@ function repHtml() {
   const f = (v, n) => (v == null ? '' : n1(v, n)); // formata número (vazio se nulo)
   const pc = (b, p) => (p > 0 ? (b / p) * 100 : 0); // ritmo em %
   const cl = v => (v >= 100 ? 'g' : 'r'); // classe do chip: verde (g) ou vermelho (r)
+  // Torna o elemento clicável: abre o detalhe do apontamento do turno (mesma tela aberta pelo Painel do dia).
+  const go = r => (r ? ` data-act="open" data-id="${r.id}" tabindex="0" role="button" title="Abrir o apontamento do turno"` : '');
 
   // Um cartão por máquina.
   const out = scope()
@@ -82,14 +84,14 @@ function repHtml() {
       const oc =
         col
           .map((r, i) =>
-            r && r.ocpv ? `<p class="note"><b>${SX[i]}</b> · ${esc(r.op)}: ${esc(r.ocpv)}</p>` : ''
+            r && r.ocpv ? `<p class="note go"${go(r)}><b>${SX[i]}</b> · ${esc(r.op)}: ${esc(r.ocpv)}</p>` : ''
           )
           .join('') || '<p class="note">Sem ocorrências registradas neste dia.</p>';
 
       // ---- Peças da tabela ----
       // Cabeçalho: Turno | turnos... | Resumo.
       const thead =
-        `<thead><tr><th>Turno</th>${SX.map(s => `<th>${s}</th>`).join('')}` +
+        `<thead><tr><th>Turno</th>${SX.map((s, i) => `<th${go(col[i])}>${s}</th>`).join('')}` +
         `<th>${flt.s ? 'Resumo do turno' : 'Resumo diário'}</th></tr></thead>`;
 
       // Linha "planejado": valores por turno + total.
@@ -115,7 +117,7 @@ function repHtml() {
       // Barras de planejado x bruto de cada turno.
       const barras = SX.map(
         (s, i) =>
-          `<div class="sh"><div class="cap">${s}</div>` +
+          `<div class="sh${col[i] ? ' go' : ''}"${go(col[i])}><div class="cap">${s}${col[i] ? ' <span class="ver">ver turno ›</span>' : ''}</div>` +
           bar('Plan.', P[i] || 0, mx, 'p', f(P[i] || 0, n)) +
           bar('Bruto', B[i] || 0, mx, 'b', f(B[i] || 0, n)) +
           `</div>`
