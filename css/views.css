@@ -470,6 +470,7 @@ i.rd {
 
 /* Relatório do dia: turnos clicáveis abrem o detalhe do apontamento. */
 .rep th[data-act],
+.rep td[data-act],
 .rep .sh.go,
 .rep .note.go {
   cursor: pointer;
@@ -489,4 +490,7 @@ i.rd {
   font-size: 11px;
   color: var(--accent);
   margin-left: 4px;
+}
+.rep td[data-act]:hover {
+  background: var(--accentbg);
 }

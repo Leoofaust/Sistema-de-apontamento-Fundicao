@@ -29,7 +29,7 @@ function repHtml() {
 
       // Linha de detalhe: rótulo + um valor por turno + célula vazia sob "Resumo diário".
       const row = (rotulo, fn) =>
-        `<tr><td>${rotulo}</td>${col.map(r => `<td>${r ? esc(fn(r) ?? '') : ''}</td>`).join('')}<td></td></tr>`;
+        `<tr><td>${rotulo}</td>${col.map(r => `<td${go(r)}>${r ? esc(fn(r) ?? '') : ''}</td>`).join('')}<td></td></tr>`;
 
       // ---- Linhas de detalhe, conforme o processo ----
       let det = '';
@@ -97,20 +97,20 @@ function repHtml() {
       // Linha "planejado": valores por turno + total.
       const linhaPlan =
         `<tr><td>${Tr ? 'Carga planejada' : 'Produção planejada (t)'}</td>` +
-        `${P.map(v => `<td>${f(v, n)}</td>`).join('')}<td class="s">${f(sp, n)}</td></tr>`;
+        `${P.map((v, i) => `<td${go(col[i])}>${f(v, n)}</td>`).join('')}<td class="s">${f(sp, n)}</td></tr>`;
 
       // Linha "bruta": valores por turno + total.
       const linhaBruta =
         `<tr><td>${Tr ? 'Carga bruta' : 'Produção bruta (t)'}</td>` +
-        `${B.map(v => `<td>${f(v, n)}</td>`).join('')}<td class="s">${f(sb, n)}</td></tr>`;
+        `${B.map((v, i) => `<td${go(col[i])}>${f(v, n)}</td>`).join('')}<td class="s">${f(sb, n)}</td></tr>`;
 
       // Linha "média ritmo": chip verde/vermelho por turno e para o total.
       const linhaRitmo =
         `<tr><td>Média ritmo (%)</td>` +
         P.map((p, i) =>
           B[i] == null
-            ? '<td>0,0%</td>'
-            : `<td><span class="chip ${cl(pc(B[i], p))}">${f(pc(B[i], p), 1)}%</span></td>`
+            ? `<td${go(col[i])}>0,0%</td>`
+            : `<td${go(col[i])}><span class="chip ${cl(pc(B[i], p))}">${f(pc(B[i], p), 1)}%</span></td>`
         ).join('') +
         `<td class="s">${sp ? `<span class="chip ${cl(pc(sb, sp))}">${f(pc(sb, sp), 1)}%</span>` : '–'}</td></tr>`;
 
