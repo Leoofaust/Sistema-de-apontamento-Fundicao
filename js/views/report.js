@@ -88,6 +88,9 @@ function repHtml() {
           )
           .join('') || '<p class="note">Sem ocorrências registradas neste dia.</p>';
 
+      // Apontamentos da máquina no dia: o card inteiro abre o detalhe (se há mais de um turno, abre todos empilhados).
+      const tem = col.filter(Boolean);
+
       // ---- Peças da tabela ----
       // Cabeçalho: Turno | turnos... | Resumo.
       const thead =
@@ -125,7 +128,7 @@ function repHtml() {
 
       // ---- Cartão final da máquina ----
       return (
-        `<div class="card"><div class="ch">${x.m} · ${x.p}</div>` +
+        `<div class="card${tem.length ? ' go' : ''}"${tem.length ? ` data-act="open" data-id="${tem[0].id}"${tem.length > 1 ? ` data-ids="${tem.map(r => r.id).join(',')}"` : ''} title="Abrir o apontamento"` : ''}><div class="ch">${x.m} · ${x.p}</div>` +
         `<div class="tw"><table>${thead}<tbody>${linhaPlan}${linhaBruta}${linhaRitmo}${det}</tbody></table></div>` +
         `<div class="cg">${barras}</div>${oc}</div>`
       );
