@@ -1,156 +1,248 @@
-# Relatório de turno · Fundição (Upstream)
+<div align="center">
 
-Aplicação web para substituir o envio de relatórios de turno em PDF por e-mail. Os operadores registram o apontamento de cada máquina e a liderança consulta, abre o detalhe e acompanha os indicadores.
+# 🏭 Relatório de turno · Fundição
 
-- **Processos e máquinas:** Lingote (Lingoteira 1 e 2), Tarugo (Poço 5, 6 e 7) e Vergalhão (Properzi 3).
-- **Turnos:** 22x06, 06x14 e 14x22.
-- **Ritmo:** realizado (bruta) ÷ planejado, em %. Verde a partir de 100%, vermelho abaixo.
+**Registre cada turno, acompanhe o ritmo da produção e exporte o relatório do dia em PDF.**<br>
+Tudo em um só lugar, no computador ou no celular.
 
-## Como abrir
+[![Abrir o sistema](https://img.shields.io/badge/ABRIR_O_SISTEMA-1d4ed8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://leoofaust.github.io/Sistema-de-apontamento-Fundicao/)
 
-Dê dois cliques em `index.html`. Não precisa instalar nada nem usar servidor. Os dados são de exemplo e ficam na memória da página: ao recarregar, voltam ao padrão.
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![PWA](https://img.shields.io/badge/PWA-5A0FC8?style=for-the-badge&logo=pwa&logoColor=white)
+![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?style=for-the-badge&logo=githubpages&logoColor=white)
 
-## Telas do sistema
+<br>
 
-| Tela | O que mostra | Arquivo |
+<img src="docs/img/painel.png" alt="Painel do dia" width="880">
+
+</div>
+
+---
+
+## ✨ O que é
+
+O sistema substitui o envio de relatórios de turno em PDF por e-mail. O **operador** registra o apontamento de cada máquina ao fim do turno; a **liderança** acompanha o ritmo, abre o detalhe de cada turno e exporta o relatório do dia pronto para imprimir.
+
+| | |
+|---|---|
+| 🔧 **Processos e máquinas** | Lingote (Lingoteira 1 e 2) · Tarugo (Poço 5, 6 e 7) · Vergalhão (Properzi 3) |
+| 🕐 **Turnos** | 22×06 · 06×14 · 14×22 |
+| 📈 **Ritmo** | produção realizada ÷ planejada. 🟢 verde a partir de 100% · 🔴 vermelho abaixo |
+
+## 📑 Sumário
+
+[Primeiros passos](#-primeiros-passos) · [Enviar um relatório](#-enviar-um-relatório) · [Acompanhar](#-acompanhar-a-produção) · [Exportar PDF](#-exportar-pdf) · [No celular](#-no-celular) · [Perfis](#-perfis-e-permissões) · [Dúvidas](#-dúvidas-frequentes) · [Tecnologias](#-tecnologias)
+
+---
+
+## 🚀 Primeiros passos
+
+1. Abra o endereço do sistema: **<https://leoofaust.github.io/Sistema-de-apontamento-Fundicao/>**
+2. Entre com o seu e-mail e a sua senha. Se ainda não tem conta, toque em **Criar conta** com o e-mail corporativo e confirme pelo link que chega no e-mail.
+3. Esqueceu a senha? Use **Esqueci minha senha**.
+
+<div align="center">
+<img src="docs/img/login.png" alt="Tela de login" width="760">
+</div>
+
+> 💡 **Quer testar sem medo?** Abrindo o arquivo `index.html` direto no computador, o sistema roda em **modo demonstração**, com dados de exemplo e três contas de teste (senha `demo123`): Operador, Usuário mestre e Gestor, que aparecem como botões embaixo do login.
+
+O sistema pode ser **instalado como aplicativo** (veja [No celular](#-no-celular)).
+
+---
+
+## 📝 Enviar um relatório
+
+Toque em **Enviar relatório** no menu. Escolha **processo**, **máquina**, **data** e **turno**; o formulário mostra os campos de cada processo. À direita, o **resumo** mostra o ritmo previsto e as **pendências** (o que ainda falta). Quando tudo estiver certo, toque em **Enviar relatório**.
+
+- Cada máquina tem **um apontamento por turno e por dia**.
+- A **produção/carga planejada é opcional**. Sem ela, o ritmo não é calculado.
+- O que for obrigatório é avisado na hora, antes de enviar.
+
+### Tarugo
+
+<img src="docs/img/form-tarugo.png" alt="Formulário do Tarugo" width="860">
+
+- **Cargas do turno:** quantas linhas precisar. Toque em **+ Adicionar outra carga** para abrir outra, e no **×** para remover.
+- Cada carga tem **Corrida | Lote**, **Liga**, **Peças vazadas**, **OP**, **Bitola**, **Comprimento** e **Peso bruto**.
+- **Liga:** digite e o sistema **sugere** as ligas da máquina, ou toque no **▾** ao lado para **escolher na lista**. Se a liga não existir, o sistema avisa *"Liga nova: será incluída na lista"* e ela **entra na lista ao enviar**, valendo para todos.
+- A **carga realizada** é calculada sozinha pelo número de cargas informadas.
+
+### Vergalhão (Properzi 3)
+
+<img src="docs/img/form-vergalhao.png" alt="Formulário do Vergalhão" width="860">
+
+- **Cargas:** liga, resistência, corrida e rolos, em quantas linhas precisar.
+- **Pernas do RM:** as 8 pernas (Rejeição, Rolinho, Barra, Bloco, Picotado, Setup, Escória e Retrabalho) numa **linha só**. Precisa de mais? **+ Adicionar linha de pernas** abre outra linha embaixo, e o sistema **soma** cada perna.
+
+### Lingote
+
+- **Produção por liga:** escolha a liga na lista da máquina e informe as toneladas. Dá para incluir uma liga nova, e informar as **concessões**. A produção realizada é a soma.
+
+### Em todos os processos
+
+- **Limpeza dos fornos:** realizada? quantidade e observação (a observação é obrigatória se a limpeza **não** foi realizada).
+- **Empilhadeira:** conforme ou irregular (observação obrigatória se irregular).
+- **Ocorrências:** descreva o que aconteceu no turno.
+
+> ✏️ **Errou algo?** O operador edita o próprio apontamento por até **24 horas**. Toda alteração fica registrada no histórico (quem, quando e o que mudou).
+
+---
+
+## 📊 Acompanhar a produção
+
+### Painel do dia
+
+Mostra quantos turnos foram **realizados**, **pendentes** e **alterados**, o ritmo médio e a grade dos últimos 3 dias. Use os filtros (data, processo, máquina e turno) para fechar o foco. No celular, os filtros ficam recolhidos para sobrar espaço.
+
+### Relatório do dia
+
+<img src="docs/img/relatorio-dia.png" alt="Relatório do dia" width="860">
+
+Abaixo da grade, o resumo de cada máquina: planejado, bruto, ritmo por turno, cargas, pernas, fornos, empilhadeira e ocorrências. **Clique em qualquer lugar do cartão** para abrir o apontamento do turno. Onde ainda não existe apontamento, o clique abre o formulário já preenchido com a máquina e o dia (para quem pode enviar).
+
+### Registros e detalhe
+
+<table>
+<tr>
+<td width="50%"><img src="docs/img/registros.png" alt="Registros"></td>
+<td width="50%"><img src="docs/img/detalhe.png" alt="Detalhe do apontamento"></td>
+</tr>
+<tr>
+<td align="center"><b>Registros</b>: lista com ritmo e situação (o operador vê só os dele)</td>
+<td align="center"><b>Detalhe</b>: dados, gráficos do turno e histórico de alterações</td>
+</tr>
+</table>
+
+### Insights
+
+<img src="docs/img/insights.png" alt="Insights" width="860">
+
+Painel de gráficos: **planejado × realizado** por turno, ritmo por máquina, turno e processo, turnos pendentes, limpezas não realizadas e empilhadeiras irregulares. Abra pelo botão **Insights** no Painel do dia.
+
+---
+
+## 🖨️ Exportar PDF
+
+No Painel do dia, toque em **Exportar PDF**. Uma janela deixa você escolher o que vai no relatório e **ver a prévia antes de exportar**:
+
+<img src="docs/img/exportar-pdf.png" alt="Janela Exportar PDF" width="860">
+
+1. **Dia do relatório**: use as setas ‹ › ou a data.
+2. **Processo**: Todos, Lingote, Tarugo ou Vergalhão.
+3. **Máquinas**: marque as que entram no PDF.
+4. Confira a **prévia** (dá para aproximar com o zoom) e toque em **Exportar PDF**. Na tela de impressão, escolha **Salvar como PDF**. O nome do arquivo já vem sugerido, como `Relatorio-Fundicao-Properzi3-2026-12-15`.
+
+**Dois modelos:** um padrão para Lingote e Tarugo (duas máquinas por página, com gráfico, ocorrências, histórico de revisões e campos de assinatura), e o do **Vergalhão / Properzi 3**, que segue o formulário oficial **FGQ-CBA-AL-VER-2289**, com as mesmas cores:
+
+<div align="center">
+<img src="docs/img/pdf-vergalhao.png" alt="PDF do Vergalhão" width="520">
+</div>
+
+---
+
+## 📱 No celular
+
+O sistema foi feito para funcionar bem no celular: menu na parte de baixo, filtros recolhíveis, formulários em coluna única e janela de PDF com os filtros recolhidos para a prévia ocupar a tela.
+
+<img src="docs/img/celular.png" alt="Sistema no celular" width="900">
+
+### Instalar como aplicativo
+
+| Aparelho | Como instalar |
+|---|---|
+| **Android (Chrome)** | Toque em **Instalar app** (no topo ou na tela de login) ou em ⋮ › **Instalar app** |
+| **iPhone / iPad (Safari)** | **Compartilhar** › **Adicionar à Tela de Início** |
+| **Computador (Chrome ou Edge)** | Ícone de instalar na barra de endereço |
+
+Depois de instalado, abre em tela cheia, com ícone próprio.
+
+---
+
+## 👥 Perfis e permissões
+
+| Perfil | O que pode fazer |
+|---|---|
+| 👷 **Operador** | Enviar apontamentos; editar os **próprios** por até 24 horas; ver os próprios registros |
+| 🧑‍💼 **Usuário mestre** | Tudo do operador; editar **qualquer** apontamento; definir o perfil de cada pessoa (menu **Membros**); incluir revisões do formulário |
+| 📋 **Analista** | Consultar tudo; incluir revisões do formulário |
+| 👀 **Gestor** | Consultar apontamentos, relatórios e indicadores |
+
+Quem só consulta não vê o botão de novo apontamento. Contas novas nascem como **Operador** até o usuário mestre confirmar o perfil.
+
+---
+
+## ❓ Dúvidas frequentes
+
+<details>
+<summary><b>Já enviei e preciso corrigir. E agora?</b></summary>
+
+Abra o apontamento (pelo Relatório do dia ou em Registros) e toque em **Editar apontamento**. Você tem 24 horas para editar o que enviou; depois disso, peça ao usuário mestre. Toda alteração fica no histórico.
+</details>
+
+<details>
+<summary><b>Apareceu "Já existe apontamento desta máquina neste turno".</b></summary>
+
+Cada máquina tem um apontamento por turno e por dia. Abra o que já existe e edite.
+</details>
+
+<details>
+<summary><b>A liga que preciso não está na lista.</b></summary>
+
+No Tarugo, digite o nome da liga no campo: o sistema avisa que é nova e a inclui na lista ao enviar. No Lingote, use a opção de incluir nova liga. Ela passa a valer para todos os operadores.
+</details>
+
+<details>
+<summary><b>Por que o ritmo aparece vazio?</b></summary>
+
+O ritmo é a produção realizada dividida pela planejada. Sem planejado informado, o sistema não calcula.
+</details>
+
+<details>
+<summary><b>O PDF saiu cortado ou com cores apagadas.</b></summary>
+
+Na tela de impressão do navegador, deixe a **escala em 100%** (ou "Padrão"), as **margens em Padrão** e ligue **Gráficos de plano de fundo** (Chrome/Edge). Assim as cores do modelo saem como na prévia.
+</details>
+
+<details>
+<summary><b>Esqueci a senha.</b></summary>
+
+Na tela de login, toque em **Esqueci minha senha** e siga o link enviado ao seu e-mail.
+</details>
+
+---
+
+## 🧰 Tecnologias
+
+O sistema é simples de propósito: abre em qualquer navegador, sem instalar nada e sem etapa de compilação.
+
+| | Tecnologia | Para que serve |
 |---|---|---|
-| Login | Entrar, criar conta e recuperar senha, com a cena animada | `index.html`, `js/auth.js`, `css/auth.css` |
-| Painel do dia | Indicadores, grade dos últimos 3 dias, Relatório do dia e estoque de tarugos | `js/views/home.js`, `report.js`, `stock.js` |
-| Insights | Dashboard só de visualização: Planejado vs Realizado por turno, ritmo por máquina, turno e processo | `js/views/insights.js` |
-| Membros (só mestre) | Novos usuários para confirmar o perfil e lista de todos | `js/views/members.js` |
-| Registros | Tabela de apontamentos e pendências (o operador vê só os dele) | `js/views/records.js` |
-| Detalhe | Informações do apontamento, gráficos do turno e histórico de alterações | `js/views/detail.js` |
-| Enviar relatório | Formulário de novo apontamento ou edição | `js/views/form.js` |
-| Estoque de tarugos | Edição do estoque (só aparece para Tarugo) | `js/views/stock.js` |
+| 🌐 | **HTML5, CSS3 e JavaScript** puro | Telas, estilos (tema claro e escuro) e regras, sem frameworks |
+| 🗄️ | **Supabase** | Login, e-mails de confirmação e regras de acesso |
+| 🐘 | **PostgreSQL** | Banco de dados, com regras e histórico de alterações |
+| 🔒 | **Row Level Security** | Cada perfil só enxerga e altera o que pode, garantido pelo próprio banco |
+| 📲 | **PWA** (manifest + service worker) | Instalar como aplicativo |
+| 🖨️ | **CSS de impressão** (A4) | PDF idêntico ao modelo do formulário |
+| 🚀 | **GitHub Pages** | Hospedagem; cada atualização é publicada automaticamente |
 
-## Estrutura de pastas
+---
 
-```
-index.html            Estrutura da página e ordem de carregamento
-css/
-├─ tokens.css         Cores e fonte (tema claro e escuro)
-├─ base.css           Reset, campos, menu lateral, cabeçalho
-├─ components.css     Cartões, botões, tabelas, chips, indicadores
-├─ views.css          Estilos de cada tela
-├─ auth.css           Login, cena animada e área do usuário
-└─ responsive.css     Tablet e celular
-js/
-├─ config.js          Turnos, processos e máquinas
-├─ utils.js           Datas, números e proteção de HTML
-├─ schema.js          Campos do formulário por processo
-├─ domain.js          Cálculo de planejado, realizado e ritmo
-├─ data.js            Dados de exemplo (trocar pelo Supabase)
-├─ state.js           Estado, filtros e permissões
-├─ ui.js              Aviso, navegação, chip de ritmo, barra de gráfico
-├─ router.js          Barra de filtros e troca de telas
-├─ views/             Uma função por tela (veja a tabela acima)
-├─ auth.js            Login, cadastro e sessão
-└─ main.js            Eventos (cliques, filtros, teclado) e início
-docs/
-├─ ficha-do-projeto.md
-└─ modelo-relatorio-fundicao.pdf
-```
+## 📚 Para saber mais
 
-Os scripts são carregados em sequência no `index.html`, sem módulos ES, para funcionar ao abrir o arquivo direto do disco. **A ordem importa**: o que vem depois usa o que vem antes (configuração, utilitários, campos, cálculos, dados, estado, interface, roteador, telas, login e `main.js`).
-
-## Como o código funciona (visão geral)
-
-1. `main.js` termina abrindo o login (`authView('login')`).
-2. Ao entrar (`enter()` em `auth.js`), a sessão é guardada em `SESSION` e o Painel do dia abre com `go('list')`.
-3. `go(tela)` (em `ui.js`) muda a variável `pg` (tela atual, em `state.js`) e chama `draw()` (em `router.js`).
-4. `draw()` atualiza títulos e a barra de filtros e chama `view()`, que executa a função da tela atual (`vHome`, `vReg`, `vIns`, `vDet`, `vForm` ou `vEst`).
-5. Cada função de tela monta um texto HTML e o coloca em `<div id="view">`.
-6. Os botões usam `data-act="..."`. Um único ouvinte de clique em `main.js` lê o `data-act` e executa a ação (abrir detalhe, salvar, voltar, escolher o dia do relatório etc.).
-7. Os filtros da barra superior ficam em `flt` (`state.js`). Mudou um filtro, a tela é redesenhada.
-
-### Palavras que aparecem muito no código
-
-| Nome | Significado |
+| Documento | Conteúdo |
 |---|---|
-| `recs` | Lista de todos os apontamentos (em `data.js`) |
-| `r` | Um apontamento (registro) |
-| `flt` | Filtros ativos: `d` data, `p` processo, `m` máquina, `s` turno, `q` busca, `r` dia do relatório |
-| `scope()` | Máquinas que passam pelos filtros de processo e máquina |
-| `SH` | Os três turnos |
-| `T`, `LI`, `V` | Tarugo, Lingote e Vergalhão |
-| `plan(r)` / `bruta(r)` / `rit(r)` | Planejado, realizado e ritmo (%) de um apontamento |
-| `repDay()` | Dia mostrado no Relatório do dia |
-| `esc(texto)` | Protege texto digitado antes de colocá-lo em HTML |
+| [`docs/desenvolvimento.md`](docs/desenvolvimento.md) | Guia para quem vai mexer no código: estrutura, fluxo e onde alterar cada coisa |
+| [`docs/banco-de-dados.md`](docs/banco-de-dados.md) | Tabelas, permissões e segurança do banco |
+| [`docs/ficha-do-projeto.md`](docs/ficha-do-projeto.md) | Ficha do projeto, escopo e pendências |
+| [`SECURITY.md`](SECURITY.md) | Segurança e como avisar sobre uma falha |
 
-### Como é um apontamento
+<div align="center">
 
-Cada registro em `recs` é um objeto com estas chaves principais:
+<sub>Fundição · Relatório de turno</sub>
 
-| Chave | Conteúdo |
-|---|---|
-| `id`, `date`, `shift`, `mach`, `proc` | Número, data (AAAA-MM-DD), turno, máquina e processo |
-| `op`, `email`, `created` | Operador, e-mail e momento do envio |
-| `cp`, `pp` | Carga planejada (Tarugo) e produção planejada (Lingote e Vergalhão) |
-| `pernas_v` | Vergalhão: linhas de pernas do RM `[{q_rej, q_rol, ...}]`; os campos `q_*` guardam a soma das linhas |
-| `cargas_t` | Tarugo: lista de cargas do turno `[{corrida, liga, pecas, op, bitola, comprimento, peso_bruto}]` |
-| `ligas`, `lc` | Lingote: lista de ligas `[{liga, t}]` e concessões (t) |
-| `vb` | Produção realizada do Vergalhão (t) |
-| `f0s`, `f0q`, `f0o`, `f1s`… | Limpeza dos fornos 20.1 e 36.5: situação, quantidade e observação |
-| `em`, `emo` | Empilhadeira: situação e observação |
-| `ocpv` | Ocorrências do turno |
-| `hist` | Histórico de alterações: quem, quando e o que mudou |
-
-## Como fazer mudanças comuns
-
-| Quero… | Onde mexer |
-|---|---|
-| Incluir uma máquina | `MACH` (e os fornos dela em `FORNOS`) em `js/config.js`; no banco, tabela `maquinas` |
-| Incluir um campo no formulário | Lista `F` em `js/schema.js` (e, se aparecer no detalhe ou no relatório, `detail.js` e `report.js`) |
-| Mudar a regra de ritmo ou de realizado | `js/domain.js` |
-| Mudar cores | `css/tokens.css` |
-| Mudar quem pode editar | `canEdit` e `canNew` em `js/state.js` |
-| Mudar a janela de 24 horas de edição | `WIN` em `js/config.js` |
-| Mudar o texto de um aviso | Procure o texto no arquivo da tela correspondente |
-| Ajustar o celular | `css/responsive.css` |
-
-## Acesso (protótipo)
-
-A tela de login usa contas de demonstração (senha `demo123`). Os botões abaixo do formulário preenchem os dados.
-
-| Conta | Perfil |
-|---|---|
-| carlos.mendes@demo.com | Operador |
-| marta.souza@demo.com | Usuário mestre |
-| rafael.lima@demo.com | Gestor / Consulta |
-
-"Criar conta" cadastra um operador novo, só até recarregar a página. "Esqueci minha senha" apenas mostra a mensagem. Em produção, `js/auth.js` passa a usar o Supabase Auth.
-
-## Perfis
-
-| Perfil | Permissões |
-|---|---|
-| Operador | Cria apontamentos e edita os próprios em até 24 horas |
-| Usuário mestre | Edita qualquer apontamento a qualquer momento |
-| Gestor / Consulta | Visualiza apontamentos e indicadores |
-
-## Próximos passos
-
-1. Trocar `js/data.js` por chamadas ao Supabase (login, banco PostgreSQL e regras de acesso por perfil).
-2. Definir com a liderança os pontos pendentes da ficha (prazo de edição, campos obrigatórios, aprovação, indicadores).
-3. Levantar os formulários de Vergalhão, Poço 5, Poço 6 e Lingoteira 2.
-4. Integrar com Power BI e migrar a interface para React e TypeScript.
-
-
-## Banco de dados (Supabase)
-
-O sistema usa o Supabase para login e dados (veja `docs/banco-de-dados.md`).
-
-- `js/supabase-config.js`: endereço do projeto e chave pública. Deixe `SUPABASE_URL` vazio para o modo demonstração.
-- `js/db.js`: leitura e gravação (converte entre banco e telas, carrega 90 dias, grava apontamentos e estoque).
-- `js/auth.js`: login, criar conta, recuperar senha e nova senha pelo Supabase Auth.
-- `vendor/supabase.js`: biblioteca oficial do Supabase (cópia local, o sistema funciona abrindo o `index.html`).
-- Nunca coloque senhas nem a chave `service_role` no código.
-
-
-## Instalar como aplicativo (PWA)
-
-O site pode ser instalado no celular e no computador: `manifest.webmanifest` (nome, cores e ícones), `sw.js` (service worker, rede primeiro com cópia reserva) e `js/pwa.js` (botão **Instalar app**).
-- **Android/Chrome:** aparece o botão "Instalar app" (topo) e "Instalar como aplicativo" (login). Também vale o menu ⋮ › Instalar app.
-- **iPhone/iPad (Safari):** o botão mostra o passo a passo: Compartilhar › Adicionar à Tela de Início.
-- Só funciona em `https` (o GitHub Pages serve). Abrindo o arquivo direto no computador, o botão não aparece.
-- Ícones em `img/icon-192.png`, `icon-512.png` e `icon-maskable-512.png`. Ao trocar arquivos, aumente o `?v=` do `index.html`.
+</div>

@@ -10,10 +10,10 @@ A proteção dos dados é feita pelo próprio banco (RLS, restrições e gatilho
 |---|---|
 | `maquinas` | As 6 máquinas e o processo de cada uma (Lingote, Tarugo, Vergalhão). |
 | `perfis` | Um perfil por conta de login: nome, e-mail e papel (`op`, `mestre`, `gestor`). Criado automaticamente. |
-| `apontamentos` | Um apontamento por data + turno + máquina (único). Colunas com os mesmos nomes das chaves do JS (`cp`, `pp`, `l1020`…). |
+| `apontamentos` | Um apontamento por data + turno + máquina (único). Colunas com os mesmos nomes das chaves do JS (`cp`, `pp`…). Listas em `jsonb` validadas pelo banco: `ligas`, `cargas_v`, `cargas_t` (Tarugo) e `pernas_v` (linhas de pernas do RM; `q_*` guardam a soma). O planejado é opcional. |
 | `historico_alteracoes` | Quem alterou, quando e o que mudou (campo, antes, depois). Gravado por gatilho, o app não escreve nela. |
 | `estoque_tarugos` | Estoque por dia, 8 boxes (chave `dia + box`). |
-| `ligas_maquina` | Ligas incluídas pelos operadores na lista de cada lingoteira e do Properzi 3 (valem para todos). Operador e mestre incluem; ninguém edita ou apaga pelo sistema. |
+| `ligas_maquina` | Ligas incluídas pelos operadores na lista de cada lingoteira, do Properzi 3 e dos poços do Tarugo (valem para todos). Operador e mestre incluem; ninguém edita ou apaga pelo sistema. |
 | `revisoes_procedimento` | Histórico de revisões do formulário. Só mestre e analista incluem; ninguém altera ou apaga. Número, responsável e autor vêm do banco. |
 | `perfil_inicial` | E-mails que já nascem com um papel (hoje: o usuário mestre). Sem acesso pela API. |
 | `dominios_permitidos` | Domínios de e-mail que podem criar conta (hoje: `cba.com.br`). Sem acesso pela API. |
