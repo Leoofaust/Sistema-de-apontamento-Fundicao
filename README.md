@@ -86,7 +86,7 @@ Cada registro em `recs` é um objeto com estas chaves principais:
 | `id`, `date`, `shift`, `mach`, `proc` | Número, data (AAAA-MM-DD), turno, máquina e processo |
 | `op`, `email`, `created` | Operador, e-mail e momento do envio |
 | `cp`, `pp` | Carga planejada (Tarugo) e produção planejada (Lingote e Vergalhão) |
-| `cargas_t` | Tarugo: lista de cargas do turno `[{corrida, liga, pecas, op, comprimento, peso_bruto}]` |
+| `cargas_t` | Tarugo: lista de cargas do turno `[{corrida, liga, pecas, op, bitola, comprimento, peso_bruto}]` |
 | `ligas`, `lc` | Lingote: lista de ligas `[{liga, t}]` e concessões (t) |
 | `vb` | Produção realizada do Vergalhão (t) |
 | `f0s`, `f0q`, `f0o`, `f1s`… | Limpeza dos fornos 20.1 e 36.5: situação, quantidade e observação |

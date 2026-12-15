@@ -16,7 +16,7 @@ const listaArr = (r, k) => {
 // Ligas do Lingote [{liga, t}] e cargas do Vergalhão [{liga, resistencia, corrida, rolos}].
 const lgArr = r => listaArr(r, 'ligas');
 const cvArr = r => listaArr(r, 'cargas_v');
-// Cargas do Tarugo [{corrida, liga, pecas, op, comprimento, peso_bruto}]: corrida ("Corrida | Lote"), liga, peças vazadas, OP, comprimento e peso bruto.
+// Cargas do Tarugo [{corrida, liga, pecas, op, bitola, comprimento, peso_bruto}]: corrida ("Corrida | Lote"), liga, peças vazadas, OP, bitola, comprimento e peso bruto.
 const ctArr = r => listaArr(r, 'cargas_t');
 // Uma carga do Tarugo em texto: "1250 · 6063/02 · 84 peças".
 const ctTxt = x =>
@@ -25,6 +25,7 @@ const ctTxt = x =>
     x.liga,
     x.pecas != null && x.pecas !== '' && x.pecas + ' peças',
     x.op && 'OP ' + x.op,
+    x.bitola && 'bitola ' + x.bitola,
     x.comprimento != null && x.comprimento !== '' && 'comp. ' + x.comprimento,
     x.peso_bruto != null && x.peso_bruto !== '' && 'peso bruto ' + x.peso_bruto
   ]
