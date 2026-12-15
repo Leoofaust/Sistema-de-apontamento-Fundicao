@@ -65,7 +65,8 @@ function repHtml() {
           Array.from({length: nc}, (_, i) => i)
             .map(i => row('Carga ' + (i + 1), r => (cvArr(r)[i] ? cvTxt(cvArr(r)[i]) : '')))
             .join('') +
-          PERNAS.map(([nome, k]) => row(nome + ' (t)', r => r[k])).join('') +
+          PERNAS.map(pp => row(pp[0] + ' (t)', r => pernaT(r, pp))).join('') +
+          (col.some(r => r && pernaOutras(r).length) ? row('Outras pernas (t)', r => pernaOutras(r).map(pvTxt).join(' · ')) : '') +
           row('Rolos enviados para embalagem', r => r.rol_emb) +
           row('Rolos para resfriamento', r => r.rol_res);
       }

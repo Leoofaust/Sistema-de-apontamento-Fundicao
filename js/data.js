@@ -56,6 +56,7 @@ if (!SB) {
                   {liga: '1350', resistencia: 'H14', corrida: '' + (2300 + k), rolos: 6},
                   ...(k % 3 ? [] : [{liga: '8176', resistencia: 'H14', corrida: '' + (2400 + k), rolos: 5}])
                 ],
+                pernas_v: k % 6 ? [] : [{perna: 'Rejeição', t: 0.4}, {perna: 'Troca de bitola', t: 0.7}],
                 q_rej: k % 4 ? '' : 0.8,
                 q_rol: 0.3,
                 q_set: k % 5 ? '' : 1.2,

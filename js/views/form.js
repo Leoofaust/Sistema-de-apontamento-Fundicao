@@ -26,6 +26,7 @@ function vForm() {
   // Lista de ligas do Lingote: começa com as ligas do registro (edição) ou com uma linha vazia.
   LST.ligas = r && lgArr(r).length ? lgArr(r).map(x => ({n: x.liga, q: x.t})) : [vazia('ligas')];
   LST.cargas_t = r && ctArr(r).length ? ctArr(r).map(x => ({c: x.corrida || '', l: x.liga || '', q: x.pecas ?? '', op: x.op || '', bt: x.bitola || '', cp: x.comprimento ?? '', pb: x.peso_bruto ?? ''})) : [vazia('cargas_t')];
+  LST.pernas_v = r && pvArr(r).length ? pvArr(r).map(x => ({p: x.perna || '', t: x.t ?? ''})) : [vazia('pernas_v')];
   LST.cargas_v = r && cvArr(r).length
     ? cvArr(r).map(x => ({n: x.liga, r: x.resistencia || '', c: x.corrida || '', q: x.rolos ?? ''}))
     : [vazia('cargas_v')];
@@ -37,8 +38,8 @@ function vForm() {
   // Tipos: calc = calculado, sel/sel2 = lista (Sim/Não ou Conforme/Irregular),
   // textarea = texto longo, demais = <input>.
   const field = ([k, l, t, p]) =>
-    t == 'ligas' || t == 'cargas'
-      ? `<div class="fg wide lgw" data-p="${p}"><div class="fl">${l}</div><div id="lw_${k}" class="lw"></div><button type="button" class="sec lgadd" data-act="lgadd" data-k="${k}">${t == 'cargas' ? '+ Adicionar outra carga' : '+ Adicionar outra liga'}</button><input type="hidden" id="f_${k}"></div>`
+    t == 'ligas' || t == 'cargas' || t == 'pernas'
+      ? `<div class="fg wide lgw" data-p="${p}"><div class="fl">${l}</div><div id="lw_${k}" class="lw"></div><button type="button" class="sec lgadd" data-act="lgadd" data-k="${k}">${t == 'pernas' ? '+ Adicionar linha' : t == 'cargas' ? '+ Adicionar outra carga' : '+ Adicionar outra liga'}</button><input type="hidden" id="f_${k}"></div>`
       : `<div class="fg ${t == 'textarea' ? 'wide' : ''}" data-p="${p}"><label class="fl">${lab(l)}` +
     (t == 'calc'
       ? `<input id="f_${k}" disabled placeholder="Calculado automaticamente">`
@@ -86,12 +87,12 @@ function vForm() {
 }
 // ---- Listas do formulário: ligas do Lingote e cargas do Vergalhão ----
 // LST[k] = linhas de cada lista: {n: liga, q: toneladas (ligas) ou rolos (cargas), r: resistência, c: corrida, nw: true enquanto digita uma liga nova}.
-const LISTAS = ['ligas', 'cargas_v', 'cargas_t'],
-  LISTAS_P = {ligas: LI, cargas_v: V, cargas_t: T};
-let LST = {ligas: [], cargas_v: [], cargas_t: []};
+const LISTAS = LISTAS_K,
+  LISTAS_P = {ligas: LI, cargas_v: V, cargas_t: T, pernas_v: V};
+let LST = {ligas: [], cargas_v: [], cargas_t: [], pernas_v: []};
 // Nome de liga como o banco exige: sem espaços sobrando e em maiúsculas.
 const normLiga = v => String(v || '').trim().replace(/\s+/g, ' ').toUpperCase();
-const vazia = k => (k == 'ligas' ? {n: '', q: ''} : k == 'cargas_t' ? {c: '', l: '', q: '', op: '', bt: '', cp: '', pb: ''} : {n: '', r: '', c: '', q: ''});
+const vazia = k => (k == 'ligas' ? {n: '', q: ''} : k == 'pernas_v' ? {p: '', t: ''} : k == 'cargas_t' ? {c: '', l: '', q: '', op: '', bt: '', cp: '', pb: ''} : {n: '', r: '', c: '', q: ''});
 // Lê as linhas da tela para LST e guarda o resultado em texto no campo escondido f_<lista>.
 function lsRead() {
   LISTAS.forEach(k => {
@@ -106,6 +107,8 @@ function lsRead() {
       if (g('.lgr')) x.r = g('.lgr').value;
       if (g('.lgc')) x.c = g('.lgc').value;
       if (g('.lgl')) x.l = g('.lgl').value;
+      if (g('.lgpn')) x.p = g('.lgpn').value;
+      if (g('.lgpt')) x.t = g('.lgpt').value;
       if (g('.lgo')) x.op = g('.lgo').value;
       if (g('.lgbt')) x.bt = g('.lgbt').value;
       if (g('.lgcp')) x.cp = g('.lgcp').value;
@@ -113,7 +116,9 @@ function lsRead() {
     });
     const ok = LST[k].filter(x => x.n && x.n != '__new' && !x.nw);
     $('f_' + k).value = JSON.stringify(
-      k == 'cargas_t'
+      k == 'pernas_v'
+        ? LST[k].filter(x => x.p.trim() && x.t !== '').map(x => ({perna: x.p.trim().replace(/\s+/g, ' '), t: +x.t}))
+        : k == 'cargas_t'
         ? LST[k].filter(x => x.c.trim()).map(x => ({corrida: x.c.trim(), liga: normLiga(x.l), pecas: x.q === '' ? null : +x.q, op: x.op.trim(), bitola: x.bt.trim(), comprimento: x.cp === '' ? null : +x.cp, peso_bruto: x.pb === '' ? null : +x.pb}))
         : k == 'ligas'
         ? ok.filter(x => x.q !== '').map(x => ({liga: x.n, t: +x.q}))
@@ -137,9 +142,10 @@ document.addEventListener('change', e => {
   const t = e.target;
   if (!t.classList || !t.classList.contains('lgp')) return;
   const row = t.closest('.lgrow');
-  if (t.value) row.querySelector('.lgl').value = t.value;
+  const alvo = row.querySelector('.lgl') || row.querySelector('.lgpn');
+  if (t.value) alvo.value = t.value;
   t.value = '';
-  lgHint(row);
+  if (row.querySelector('.lgl')) lgHint(row);
   lsRead();
   live();
 });
@@ -152,6 +158,21 @@ function lsDraw(k) {
   const m = $('f_mach') ? $('f_mach').value : '',
     box = $('lw_' + k);
   if (!box) return;
+  if (k == 'pernas_v') {
+    // Vergalhão, linhas adicionais das pernas do RM: nome da perna (digitar ou escolher na lista ao lado) e toneladas.
+    box.innerHTML =
+      `<datalist id="dl_pernas">${PERNAS.map(([n]) => `<option value="${esc(n)}">`).join('')}</datalist>` +
+      LST[k]
+        .map(
+          (x, i) =>
+            `<div class="lgrow lgper"><div class="lgcb"><input class="lgpn" maxlength="30" list="dl_pernas" autocomplete="off" placeholder="Perna (digite ou escolha)" aria-label="Perna" value="${esc(x.p)}">` +
+            `<select class="lgp" aria-label="Escolher perna da lista"><option value="">▾</option>${PERNAS.map(([n]) => `<option>${esc(n)}</option>`).join('')}</select></div>` +
+            `<input class="lgpt" type="number" step="any" min="0" placeholder="Toneladas" aria-label="Toneladas" value="${esc(x.t)}">` +
+            `<button type="button" class="lgx" data-act="lgdel" data-k="${k}" data-i="${i}" aria-label="Remover linha">×</button></div>`
+        )
+        .join('');
+    return lsRead();
+  }
   if (k == 'cargas_t') {
     // Tarugo: cada carga é um bloco com um cabeçalho pequeno (Carga N) e três campos com rótulo.
     // A liga aceita texto livre (com sugestão das ligas da máquina) ou escolha na lista ao lado; liga nova é incluída ao salvar.
@@ -199,6 +220,11 @@ function lsDraw(k) {
 function lsCheck(k) {
   lsRead();
   for (const [i, x] of LST[k].entries()) {
+    if (k == 'pernas_v') {
+      if (x.p.trim() && x.t === '') return `Informe as toneladas da perna ${x.p.trim()}.`;
+      if (!x.p.trim() && x.t !== '') return 'Informe o nome da perna da linha com toneladas.';
+      continue;
+    }
     if (k == 'cargas_t') {
       if (!x.c.trim() && (x.l.trim() || x.q !== '')) return `Informe a corrida | lote da carga ${i + 1}.`;
       if (x.c.trim() && x.l.trim() && normLiga(x.l).length < 2) return `Liga da carga ${i + 1}: mínimo de 2 caracteres.`;
@@ -327,7 +353,7 @@ async function save() {
     return toast('Informe a observação da limpeza não realizada.');
   if (val('em') == 'Irregular' && !val('emo')) return toast('Informe a observação do equipamento irregular.');
   const lk = proc == LI ? 'ligas' : proc == V ? 'cargas_v' : proc == T ? 'cargas_t' : '';
-  if (lk && lsCheck(lk)) return toast(lsCheck(lk));
+  for (const k of proc == V ? ['cargas_v', 'pernas_v'] : lk ? [lk] : []) if (lsCheck(k)) return toast(lsCheck(k));
   // Tarugo: ligas digitadas que não estão na lista da máquina entram na lista (vale para todos) antes de gravar.
   const novas =
     lk == 'cargas_t'

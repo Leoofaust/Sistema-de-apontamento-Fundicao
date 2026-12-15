@@ -3,7 +3,7 @@
    Cada campo é uma lista: [chave, rótulo, tipo, processos em que aparece].
    Tipos: 'text', 'number', 'textarea', 'sel' (Sim/Não), 'sel2' (Conforme/Irregular),
           'h' (título de seção), 'calc' (campo calculado, somente leitura) 'ligas' (lista de ligas do Lingote, guardada
-          como [{liga, t}]) e 'cargas' (lista de cargas: Vergalhão [{liga, resistencia, corrida, rolos}] ou Tarugo [{corrida, liga, pecas}]).
+          como [{liga, t}]) 'pernas' (linhas adicionais de pernas do RM, [{perna, t}]) e 'cargas' (lista de cargas: Vergalhão [{liga, resistencia, corrida, rolos}] ou Tarugo [{corrida, liga, pecas}]).
    Processos vazio ('') = aparece para todos. Um asterisco (*) no rótulo = obrigatório.
    ========================================================================== */
 
@@ -41,6 +41,7 @@ const F = [
   ['cargas_v', 'Cargas do turno', 'cargas', V],
   ['', 'Pernas do RM', 'h', V],
   ...PERNAS.map(([n, k]) => [k, n + ' (t)', 'number', V]),
+  ['pernas_v', 'Mais pernas do RM (linhas adicionais)', 'pernas', V],
   ['', 'Rolos', 'h', V],
   ['rol_emb', 'Rolos enviados para embalagem', 'number', V],
   ['rol_res', 'Rolos para resfriamento', 'number', V],

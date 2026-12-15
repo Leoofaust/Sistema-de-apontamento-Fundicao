@@ -475,6 +475,9 @@ i.rd {
 .lgtar label:nth-of-type(2) {
   grid-column: span 5;
 }
+.lgper {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) auto;
+}
 /* Liga do Tarugo: campo de texto com sugestão + escolha na lista ao lado. */
 .lgcb {
   display: flex;
@@ -536,6 +539,11 @@ i.rd {
 .rep [data-act] {
   cursor: pointer;
 }
+.lgcb .lgpn {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.lgcb .lgpn::-webkit-calendar-picker-indicator,
 .lgcb .lgl::-webkit-calendar-picker-indicator {
   display: none !important;
 }

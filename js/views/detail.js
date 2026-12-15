@@ -94,8 +94,9 @@ function detCard(r, multi) {
     L += `<h3>Cargas</h3><div class="grid2">${
       cg.length ? cg.map((x, i) => p('Carga ' + (i + 1), cvTxt(x), 1)).join('') : p('Cargas', 'Nenhuma carga informada.', 1)
     }</div>`;
-    const pn = PERNAS.filter(([, k]) => +r[k] > 0);
-    L += `<h3>Pernas do RM (t)</h3><div class="grid2">${pn.length ? pn.map(([a, k]) => p(a, n1(+r[k]))).join('') : p('Pernas do RM', 'Nenhuma informada.', 1)}</div>`;
+    const pn = PERNAS.filter(pp => +pernaT(r, pp) > 0),
+      po = pernaOutras(r);
+    L += `<h3>Pernas do RM (t)</h3><div class="grid2">${pn.length || po.length ? pn.map(pp => p(pp[0], n1(+pernaT(r, pp)))).join('') + po.map(x => p(x.perna, n1(+x.t))).join('') : p('Pernas do RM', 'Nenhuma informada.', 1)}</div>`;
     L += `<h3>Rolos</h3><div class="grid2">${p('Enviados para embalagem', r.rol_emb)}${p('Para resfriamento', r.rol_res)}</div>`;
   }
   if (fornos(r.mach).length)

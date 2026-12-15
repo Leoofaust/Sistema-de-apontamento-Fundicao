@@ -19,6 +19,9 @@ const FORM_VER = {
 // RM estimada (%): produção bruta ÷ (produção bruta + soma das pernas do RM). Ajuste aqui se a fórmula oficial for outra.
 const rmEst = (bruta, perdas) => (bruta + perdas > 0 ? (bruta / (bruta + perdas)) * 100 : null);
 
+// Colunas das pernas do RM: as 8 fixas (somadas às linhas adicionais de mesmo nome) e "Outras" (linhas adicionais com outro nome).
+const PCOL = [...PERNAS.map(pp => [pp[0], r => pernaT(r, pp)]), ['Outras', r => (pernaOutras(r).length ? pernaSoma(pernaOutras(r)) : '')]];
+
 // Gráfico de barras agrupadas em SVG. cats = nomes, series = [{cor, v: [...]}], dec = casas decimais dos rótulos.
 function pvGrafico(cats, series, dec, alt) {
   const W = 300,
@@ -54,7 +57,7 @@ function pdfVergalhao(d, m) {
     sb = B.reduce((a, b) => a + b, 0),
     cor = (b, p) => (p > 0 ? (b / p >= 1 ? 'g' : 'r') : ''),
     rt = (b, p) => (p > 0 ? n1((b / p) * 100, 1) + '%' : ''),
-    perdaTurno = col.map(r => (r ? PERNAS.reduce((a, [, k]) => a + (+r[k] || 0), 0) : 0)),
+    perdaTurno = col.map(r => (r ? pernaTotal(r) : 0)),
     rmDia = rmEst(sb, perdaTurno.reduce((a, b) => a + b, 0)),
     pct = v => (v == null ? '' : n1(v, 1) + '%'),
     rv = FORM_VER.revs[FORM_VER.revs.length - 1];
@@ -93,12 +96,12 @@ function pdfVergalhao(d, m) {
   h += `<div class="pvrow"><div class="pvl">${ind}</div><div class="pvr">${cg}</div></div>`;
 
   // ---- Pernas do RM ----
-  const tot = PERNAS.map(([, k]) => col.reduce((a, r) => a + (r ? +r[k] || 0 : 0), 0));
+  const tot = PCOL.map(([, f]) => col.reduce((a, r) => a + (r ? +f(r) || 0 : 0), 0));
   h +=
-    `<div class="pvb">Pernas do RM</div><table class="pvt pvp"><thead><tr><th>Turno</th>${PERNAS.map(([n]) => `<th>${n}</th>`).join('')}</tr></thead><tbody>` +
-    SH.map((s, i) => `<tr><td class="lb">${s}</td>${PERNAS.map(([, k]) => `<td class="dot">${col[i] && col[i][k] !== '' && col[i][k] != null ? n1(+col[i][k], 2) : ''}</td>`).join('')}</tr>`).join('') +
+    `<div class="pvb">Pernas do RM</div><table class="pvt pvp"><thead><tr><th>Turno</th>${PCOL.map(([n]) => `<th>${n}</th>`).join('')}</tr></thead><tbody>` +
+    SH.map((s, i) => `<tr><td class="lb">${s}</td>${PCOL.map(([, f]) => `<td class="dot">${col[i] && f(col[i]) !== '' ? n1(+f(col[i]), 2) : ''}</td>`).join('')}</tr>`).join('') +
     `<tr><td class="lb">Σ Resumo</td>${tot.map(v => `<td class="rs">${n1(v, 2)}</td>`).join('')}</tr></tbody></table>` +
-    `<div class="pvbox pvbig"><div class="pvct">Pernas do RM</div>${pvGrafico([...PERNAS.map(([n]) => n), 'Prod. Bruta'], [{cor: '#000099', v: [...tot, null]}, {cor: '#8739c1', v: [...PERNAS.map(() => null), sb]}], 2, 110)}</div>`;
+    `<div class="pvbox pvbig"><div class="pvct">Pernas do RM</div>${pvGrafico([...PCOL.map(([n]) => n), 'Prod. Bruta'], [{cor: '#000099', v: [...tot, null]}, {cor: '#8739c1', v: [...PCOL.map(() => null), sb]}], 2, 110)}</div>`;
 
   // ---- Fornos e empilhadeira ----
   const fo = fornos(m);
@@ -122,7 +125,7 @@ function pdfVergalhao(d, m) {
     MB = SH.map(s => soma(s, bruta)),
     mp = MP.reduce((a, b) => a + b, 0),
     mb = MB.reduce((a, b) => a + b, 0),
-    MPe = PERNAS.map(([, k]) => SH.map(s => soma(s, r => +r[k] || 0))),
+    MPe = PCOL.map(([, f]) => SH.map(s => soma(s, r => +f(r) || 0))),
     perdasMes = MPe.flat().reduce((a, b) => a + b, 0);
   h +=
     `<div class="pvb pvq">Dashboard geral: acumulado do mês</div><p class="pvnt">*Dados do início do mês atual até a data deste relatório. Podem variar conforme lançamentos realizados; para dados mais assertivos, consultar a Engenharia de Produção e de Processos.</p>` +
@@ -132,7 +135,7 @@ function pdfVergalhao(d, m) {
     `<tr><td class="lb">Ritmo (%)</td>${MP.map((p, i) => `<td class="${cor(MB[i], p)}">${rt(MB[i], p)}</td>`).join('')}<td class="rs ${cor(mb, mp)}">${rt(mb, mp)}</td></tr></tbody></table>` +
     `<div class="pvbox">${pvGrafico([...SH, 'Resumo'], [{cor: '#000099', v: [...MP, mp]}, {cor: '#8739c1', v: [...MB, mb]}], 0)}</div></div>` +
     `<div class="pvr"><div class="pvsb">Pernas do RM (acumulado)</div><table class="pvt"><thead><tr><th>Indicador</th>${SH.map(s => `<th>${s}</th>`).join('')}<th>Total</th></tr></thead><tbody>` +
-    PERNAS.map(([n], i) => `<tr><td class="lb">${n}</td>${MPe[i].map(v => `<td>${n1(v, 2)}</td>`).join('')}<td class="rs">${n1(MPe[i].reduce((a, b) => a + b, 0), 2)}</td></tr>`).join('') +
+    PCOL.map(([n], i) => `<tr><td class="lb">${n}</td>${MPe[i].map(v => `<td>${n1(v, 2)}</td>`).join('')}<td class="rs">${n1(MPe[i].reduce((a, b) => a + b, 0), 2)}</td></tr>`).join('') +
     `</tbody></table><div class="pvrmm"><b>RM estimada do mês</b><span>${pct(rmEst(mb, perdasMes))}</span></div></div></div>`;
 
   // ---- Histórico de revisões e assinaturas ----

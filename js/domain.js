@@ -13,9 +13,27 @@ const listaArr = (r, k) => {
     return [];
   }
 };
+// Campos que são listas (guardados como array; no formulário viram texto JSON).
+const LISTAS_K = ['ligas', 'cargas_v', 'cargas_t', 'pernas_v'];
 // Ligas do Lingote [{liga, t}] e cargas do Vergalhão [{liga, resistencia, corrida, rolos}].
 const lgArr = r => listaArr(r, 'ligas');
 const cvArr = r => listaArr(r, 'cargas_v');
+// Pernas do RM adicionais do Vergalhão [{perna, t}]: linhas extras além dos 8 campos fixos (PERNAS).
+// O nome que coincide com uma perna fixa (ex.: "Rejeição") soma nela; os demais viram "Outras".
+const pvArr = r => listaArr(r, 'pernas_v');
+const pvTxt = x => x.perna + ' ' + x.t + ' t';
+const pernaChave = n => String(n || '').trim().toLowerCase();
+const pernaFixa = x => PERNAS.some(([n]) => pernaChave(n) == pernaChave(x.perna));
+const pernaOutras = r => pvArr(r).filter(x => !pernaFixa(x));
+const pernaSoma = a => a.reduce((s, x) => s + (+x.t || 0), 0);
+// Valor de uma perna fixa [nome, chave] no registro: campo fixo + linhas adicionais de mesmo nome ('' se nada foi informado).
+const pernaT = (r, [nome, k]) => {
+  const ext = pernaSoma(pvArr(r).filter(x => pernaChave(x.perna) == pernaChave(nome))),
+    fx = r[k] === '' || r[k] == null ? null : +r[k];
+  return fx == null && !ext ? '' : (fx || 0) + ext;
+};
+// Soma de todas as pernas do registro (fixas e adicionais), em toneladas.
+const pernaTotal = r => PERNAS.reduce((s, [, k]) => s + (+r[k] || 0), 0) + pernaSoma(pvArr(r));
 // Cargas do Tarugo [{corrida, liga, pecas, op, bitola, comprimento, peso_bruto}]: corrida ("Corrida | Lote"), liga, peças vazadas, OP, bitola, comprimento e peso bruto.
 const ctArr = r => listaArr(r, 'cargas_t');
 // Uma carga do Tarugo em texto: "1250 · 6063/02 · 84 peças".
@@ -34,7 +52,7 @@ const ctTxt = x =>
 // Tarugo: número de cargas realizadas (com corrida preenchida).
 const cb = r => ctArr(r).filter(x => x.corrida).length;
 // Texto de uma lista para o histórico de alterações, conforme o campo.
-const listaTxt = (k, a) => (k == 'ligas' ? lgTxt(a) : k == 'cargas_t' ? (a || []).map(ctTxt).join(' | ') : (a || []).map(cvTxt).join(' | '));
+const listaTxt = (k, a) => (k == 'ligas' ? lgTxt(a) : k == 'cargas_t' ? (a || []).map(ctTxt).join(' | ') : k == 'pernas_v' ? (a || []).map(pvTxt).join(' | ') : (a || []).map(cvTxt).join(' | '));
 // Uma carga do Vergalhão em texto: "1350 · H14 · 2501 · 6 rolos".
 const cvTxt = x => [x.liga, x.resistencia, x.corrida, x.rolos != null && x.rolos !== '' && x.rolos + ' rolos'].filter(Boolean).join(' · ');
 // Ligas em texto: "P1010: 20 t · P1020: 5 t" (histórico de alterações).

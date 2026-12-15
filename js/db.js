@@ -36,7 +36,7 @@ function toDb(val, proc) {
   const o = {};
   FF.filter(f => has(f, proc)).forEach(([k]) => {
     const v = val(k);
-    o[k] = k == 'ligas' || k == 'cargas_v' || k == 'cargas_t' ? listaArr({[k]: v}, k) : v === '' ? null : DB_NUM.includes(k) ? Number(v) : v;
+    o[k] = LISTAS_K.includes(k) ? listaArr({[k]: v}, k) : v === '' ? null : DB_NUM.includes(k) ? Number(v) : v;
   });
   return o;
 }
@@ -61,7 +61,7 @@ function dbErro(e) {
   return 'Não foi possível concluir. Tente novamente.';
 }
 // Valor de um campo no histórico de alterações, em texto (a lista de ligas vira "P1010: 20 t · ...").
-const dbVal = (campo, v) => (v == null ? 'vazio' : campo == 'ligas' || campo == 'cargas_v' || campo == 'cargas_t' ? listaTxt(campo, v) || 'vazio' : String(v));
+const dbVal = (campo, v) => (v == null ? 'vazio' : LISTAS_K.includes(campo) ? listaTxt(campo, v) || 'vazio' : String(v));
 // Carrega apontamentos, histórico e estoque para a memória (recs e stock).
 async function dbLoad() {
   const ini = iso(day(DB_DIAS));
