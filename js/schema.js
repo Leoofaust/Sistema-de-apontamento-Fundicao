@@ -3,7 +3,7 @@
    Cada campo é uma lista: [chave, rótulo, tipo, processos em que aparece].
    Tipos: 'text', 'number', 'textarea', 'sel' (Sim/Não), 'sel2' (Conforme/Irregular),
           'h' (título de seção), 'calc' (campo calculado, somente leitura) 'ligas' (lista de ligas do Lingote, guardada
-          como [{liga, t}]) 'pernas' (linhas adicionais de pernas do RM, [{perna, t}]) e 'cargas' (lista de cargas: Vergalhão [{liga, resistencia, corrida, rolos}] ou Tarugo [{corrida, liga, pecas}]).
+          como [{liga, t}]) 'pernas' (linhas de pernas do RM, [{q_rej, q_rol, ...}]), 'oculto' (campo guardado sem aparecer, calculado por outro) e 'cargas' (lista de cargas: Vergalhão [{liga, resistencia, corrida, rolos}] ou Tarugo [{corrida, liga, pecas}]).
    Processos vazio ('') = aparece para todos. Um asterisco (*) no rótulo = obrigatório.
    ========================================================================== */
 
@@ -40,8 +40,8 @@ const F = [
   ['', 'Cargas', 'h', V],
   ['cargas_v', 'Cargas do turno', 'cargas', V],
   ['', 'Pernas do RM', 'h', V],
-  ...PERNAS.map(([n, k]) => [k, n + ' (t)', 'number', V]),
-  ['pernas_v', 'Mais pernas do RM (linhas adicionais)', 'pernas', V],
+  ...PERNAS.map(([n, k]) => [k, n + ' (t)', 'oculto', V]), // soma das linhas (calculada em form.js)
+  ['pernas_v', 'Toneladas por perna (t)', 'pernas', V],
   ['', 'Rolos', 'h', V],
   ['rol_emb', 'Rolos enviados para embalagem', 'number', V],
   ['rol_res', 'Rolos para resfriamento', 'number', V],

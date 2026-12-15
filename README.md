@@ -86,7 +86,7 @@ Cada registro em `recs` é um objeto com estas chaves principais:
 | `id`, `date`, `shift`, `mach`, `proc` | Número, data (AAAA-MM-DD), turno, máquina e processo |
 | `op`, `email`, `created` | Operador, e-mail e momento do envio |
 | `cp`, `pp` | Carga planejada (Tarugo) e produção planejada (Lingote e Vergalhão) |
-| `pernas_v` | Vergalhão: linhas adicionais das pernas do RM `[{perna, t}]` (mesmo nome de uma perna fixa soma nela; outros nomes viram "Outras") |
+| `pernas_v` | Vergalhão: linhas de pernas do RM `[{q_rej, q_rol, ...}]`; os campos `q_*` guardam a soma das linhas |
 | `cargas_t` | Tarugo: lista de cargas do turno `[{corrida, liga, pecas, op, bitola, comprimento, peso_bruto}]` |
 | `ligas`, `lc` | Lingote: lista de ligas `[{liga, t}]` e concessões (t) |
 | `vb` | Produção realizada do Vergalhão (t) |

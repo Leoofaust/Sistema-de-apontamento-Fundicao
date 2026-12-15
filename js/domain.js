@@ -18,22 +18,10 @@ const LISTAS_K = ['ligas', 'cargas_v', 'cargas_t', 'pernas_v'];
 // Ligas do Lingote [{liga, t}] e cargas do Vergalhão [{liga, resistencia, corrida, rolos}].
 const lgArr = r => listaArr(r, 'ligas');
 const cvArr = r => listaArr(r, 'cargas_v');
-// Pernas do RM adicionais do Vergalhão [{perna, t}]: linhas extras além dos 8 campos fixos (PERNAS).
-// O nome que coincide com uma perna fixa (ex.: "Rejeição") soma nela; os demais viram "Outras".
+// Pernas do RM do Vergalhão em linhas [{q_rej, q_rol, ...}]: cada linha tem as 8 pernas (PERNAS).
+// Os campos q_* do registro guardam a SOMA de todas as linhas; pernas_v guarda as linhas para editar.
 const pvArr = r => listaArr(r, 'pernas_v');
-const pvTxt = x => x.perna + ' ' + x.t + ' t';
-const pernaChave = n => String(n || '').trim().toLowerCase();
-const pernaFixa = x => PERNAS.some(([n]) => pernaChave(n) == pernaChave(x.perna));
-const pernaOutras = r => pvArr(r).filter(x => !pernaFixa(x));
-const pernaSoma = a => a.reduce((s, x) => s + (+x.t || 0), 0);
-// Valor de uma perna fixa [nome, chave] no registro: campo fixo + linhas adicionais de mesmo nome ('' se nada foi informado).
-const pernaT = (r, [nome, k]) => {
-  const ext = pernaSoma(pvArr(r).filter(x => pernaChave(x.perna) == pernaChave(nome))),
-    fx = r[k] === '' || r[k] == null ? null : +r[k];
-  return fx == null && !ext ? '' : (fx || 0) + ext;
-};
-// Soma de todas as pernas do registro (fixas e adicionais), em toneladas.
-const pernaTotal = r => PERNAS.reduce((s, [, k]) => s + (+r[k] || 0), 0) + pernaSoma(pvArr(r));
+const pvTxt = x => PERNAS.filter(([, k]) => x[k] != null && x[k] !== '').map(([n, k]) => n + ' ' + x[k]).join(', ');
 // Cargas do Tarugo [{corrida, liga, pecas, op, bitola, comprimento, peso_bruto}]: corrida ("Corrida | Lote"), liga, peças vazadas, OP, bitola, comprimento e peso bruto.
 const ctArr = r => listaArr(r, 'cargas_t');
 // Uma carga do Tarugo em texto: "1250 · 6063/02 · 84 peças".

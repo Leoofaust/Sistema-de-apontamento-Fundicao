@@ -4,7 +4,7 @@
    dados e grava apontamentos e estoque. Só é usado quando SB existe (ver supabase-config.js).
    ========================================================================== */
 // Campos numéricos do apontamento (o resto é texto).
-const DB_NUM = FF.filter(f => f[2] == 'number').map(f => f[0]);
+const DB_NUM = FF.filter(f => f[2] == 'number' || f[2] == 'oculto').map(f => f[0]);
 // Rótulo legível de cada campo, usado no histórico de alterações.
 const DB_LABEL = Object.fromEntries(
   FF.map(f => [f[0], f[1].replace(' *', '').replace(' (obrigatória se não realizada)', '')])

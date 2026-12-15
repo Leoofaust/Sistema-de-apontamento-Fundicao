@@ -476,7 +476,29 @@ i.rd {
   grid-column: span 5;
 }
 .lgper {
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) auto;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 6px 10px;
+  padding: 10px 12px 12px;
+  border: 1px solid var(--line2);
+  border-radius: 10px;
+  background: var(--sunk);
+}
+.lgper label {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--mut);
+  min-width: 0;
+}
+.lgper .lgth {
+  grid-column: 1 / -1;
+}
+.lgper input {
+  padding-left: 8px;
+  padding-right: 4px;
+  min-width: 0;
+  width: 100%;
 }
 /* Liga do Tarugo: campo de texto com sugestão + escolha na lista ao lado. */
 .lgcb {
@@ -539,11 +561,6 @@ i.rd {
 .rep [data-act] {
   cursor: pointer;
 }
-.lgcb .lgpn {
-  flex: 1 1 0;
-  min-width: 0;
-}
-.lgcb .lgpn::-webkit-calendar-picker-indicator,
 .lgcb .lgl::-webkit-calendar-picker-indicator {
   display: none !important;
 }

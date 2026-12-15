@@ -248,6 +248,9 @@
   }
 }
 @media (max-width: 720px) {
+  .lgper {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
   .lgtar label {
     grid-column: span 6;
   }
