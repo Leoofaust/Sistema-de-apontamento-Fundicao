@@ -28,11 +28,11 @@ const FO = [0, 1].flatMap(i => [
 // Lista completa de campos, na ordem em que aparecem no formulário.
 const F = [
   ['', 'Cargas', 'h', T],
-  ['cp', 'Carga planejada *', 'number', T],
+  ['cp', 'Carga planejada', 'number', T],
   ['cargas_t', 'Cargas do turno', 'cargas', T],
   ['rlT', 'Carga realizada', 'calc', T],
   ['', 'Produção', 'h', LI + ',' + V],
-  ['pp', 'Produção planejada (t) *', 'number', LI + ',' + V],
+  ['pp', 'Produção planejada (t)', 'number', LI + ',' + V],
   ['ligas', 'Produção por liga (t)', 'ligas', LI],
   ['lc', 'Concessões (t)', 'number', LI],
   ['rlL', 'Produção realizada (t)', 'calc', LI],

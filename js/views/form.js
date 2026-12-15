@@ -329,7 +329,6 @@ function live() {
   $('ck').innerHTML = [
     ['Processo e máquina', !!(p && m)],
     ['Data e turno', !!(dt && sh)],
-    [p == T ? 'Carga planejada' : 'Produção planejada', plan(t) > 0],
     ['Observações obrigatórias', obsOk]
   ]
     .map(([a, ok]) => `<li class="${ok ? 'ok' : ''}">${ok ? '✓' : '○'} ${a}</li>`)
@@ -351,8 +350,6 @@ async function save() {
   if (!proc) return toast('Selecione o processo e a máquina.');
   if (!date) return toast('Informe a data do turno.');
   if (!shift) return toast('Selecione o turno.');
-  if (!(+val(proc == T ? 'cp' : 'pp') > 0))
-    return toast(proc == T ? 'Informe a carga planejada.' : 'Informe a produção planejada.');
   if (Array.from({length: nf}, (_, i) => i).some(i => val('f' + i + 's') == 'Não' && !val('f' + i + 'o')))
     return toast('Informe a observação da limpeza não realizada.');
   if (val('em') == 'Irregular' && !val('emo')) return toast('Informe a observação do equipamento irregular.');

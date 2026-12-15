@@ -27,7 +27,7 @@ A proteção dos dados é feita pelo próprio banco (RLS, restrições e gatilho
 - **Ninguém apaga apontamentos** (não existe permissão de DELETE).
 - Operador, nome, e-mail e horário do apontamento vêm do login (gatilho): o app não consegue falsificar.
 - Data, turno, máquina, processo e operador de um apontamento não mudam depois de criados.
-- Regras de dados no banco: planejado > 0, números não negativos, observação obrigatória (forno "Não", fusão/empilhadeira "Irregular"), limites de tamanho de texto, máquina compatível com o processo.
+- Regras de dados no banco: números não negativos, observação obrigatória (forno "Não", fusão/empilhadeira "Irregular"), limites de tamanho de texto, máquina compatível com o processo.
 - Funções internas ficam no schema `private` e não são chamáveis pela API.
 - Nenhuma senha é guardada no código ou no banco (o Supabase Auth guarda só o hash).
 
