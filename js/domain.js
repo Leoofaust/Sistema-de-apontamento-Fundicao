@@ -16,10 +16,20 @@ const listaArr = (r, k) => {
 // Ligas do Lingote [{liga, t}] e cargas do Vergalhão [{liga, resistencia, corrida, rolos}].
 const lgArr = r => listaArr(r, 'ligas');
 const cvArr = r => listaArr(r, 'cargas_v');
-// Cargas do Tarugo [{corrida, liga, pecas}]: corrida ("Corrida | Lote"), liga e peças vazadas.
+// Cargas do Tarugo [{corrida, liga, pecas, op, comprimento, peso_bruto}]: corrida ("Corrida | Lote"), liga, peças vazadas, OP, comprimento e peso bruto.
 const ctArr = r => listaArr(r, 'cargas_t');
 // Uma carga do Tarugo em texto: "1250 · 6063/02 · 84 peças".
-const ctTxt = x => [x.corrida, x.liga, x.pecas != null && x.pecas !== '' && x.pecas + ' peças'].filter(Boolean).join(' · ');
+const ctTxt = x =>
+  [
+    x.corrida,
+    x.liga,
+    x.pecas != null && x.pecas !== '' && x.pecas + ' peças',
+    x.op && 'OP ' + x.op,
+    x.comprimento != null && x.comprimento !== '' && 'comp. ' + x.comprimento,
+    x.peso_bruto != null && x.peso_bruto !== '' && 'peso bruto ' + x.peso_bruto
+  ]
+    .filter(Boolean)
+    .join(' · ');
 // Tarugo: número de cargas realizadas (com corrida preenchida).
 const cb = r => ctArr(r).filter(x => x.corrida).length;
 // Texto de uma lista para o histórico de alterações, conforme o campo.

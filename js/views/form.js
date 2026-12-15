@@ -25,7 +25,7 @@ function vForm() {
   // nm = nome do operador mostrado; lab = marca o asterisco de obrigatório; em = e-mail do operador.
   // Lista de ligas do Lingote: começa com as ligas do registro (edição) ou com uma linha vazia.
   LST.ligas = r && lgArr(r).length ? lgArr(r).map(x => ({n: x.liga, q: x.t})) : [vazia('ligas')];
-  LST.cargas_t = r && ctArr(r).length ? ctArr(r).map(x => ({c: x.corrida || '', l: x.liga || '', q: x.pecas ?? ''})) : [vazia('cargas_t')];
+  LST.cargas_t = r && ctArr(r).length ? ctArr(r).map(x => ({c: x.corrida || '', l: x.liga || '', q: x.pecas ?? '', op: x.op || '', cp: x.comprimento ?? '', pb: x.peso_bruto ?? ''})) : [vazia('cargas_t')];
   LST.cargas_v = r && cvArr(r).length
     ? cvArr(r).map(x => ({n: x.liga, r: x.resistencia || '', c: x.corrida || '', q: x.rolos ?? ''}))
     : [vazia('cargas_v')];
@@ -91,7 +91,7 @@ const LISTAS = ['ligas', 'cargas_v', 'cargas_t'],
 let LST = {ligas: [], cargas_v: [], cargas_t: []};
 // Nome de liga como o banco exige: sem espaços sobrando e em maiúsculas.
 const normLiga = v => String(v || '').trim().replace(/\s+/g, ' ').toUpperCase();
-const vazia = k => (k == 'ligas' ? {n: '', q: ''} : k == 'cargas_t' ? {c: '', l: '', q: ''} : {n: '', r: '', c: '', q: ''});
+const vazia = k => (k == 'ligas' ? {n: '', q: ''} : k == 'cargas_t' ? {c: '', l: '', q: '', op: '', cp: '', pb: ''} : {n: '', r: '', c: '', q: ''});
 // Lê as linhas da tela para LST e guarda o resultado em texto no campo escondido f_<lista>.
 function lsRead() {
   LISTAS.forEach(k => {
@@ -106,11 +106,14 @@ function lsRead() {
       if (g('.lgr')) x.r = g('.lgr').value;
       if (g('.lgc')) x.c = g('.lgc').value;
       if (g('.lgl')) x.l = g('.lgl').value;
+      if (g('.lgo')) x.op = g('.lgo').value;
+      if (g('.lgcp')) x.cp = g('.lgcp').value;
+      if (g('.lgpb')) x.pb = g('.lgpb').value;
     });
     const ok = LST[k].filter(x => x.n && x.n != '__new' && !x.nw);
     $('f_' + k).value = JSON.stringify(
       k == 'cargas_t'
-        ? LST[k].filter(x => x.c.trim()).map(x => ({corrida: x.c.trim(), liga: normLiga(x.l), pecas: x.q === '' ? null : +x.q}))
+        ? LST[k].filter(x => x.c.trim()).map(x => ({corrida: x.c.trim(), liga: normLiga(x.l), pecas: x.q === '' ? null : +x.q, op: x.op.trim(), comprimento: x.cp === '' ? null : +x.cp, peso_bruto: x.pb === '' ? null : +x.pb}))
         : k == 'ligas'
         ? ok.filter(x => x.q !== '').map(x => ({liga: x.n, t: +x.q}))
         : ok.map(x => ({liga: x.n, resistencia: x.r.trim(), corrida: x.c.trim(), rolos: x.q === '' ? null : +x.q}))
@@ -161,7 +164,10 @@ function lsDraw(k) {
           `<label>Corrida | Lote<input class="lgc" maxlength="40" aria-label="Corrida | Lote" value="${esc(x.c)}"></label>` +
           `<label>Liga<div class="lgcb"><input class="lgl" maxlength="30" list="dl_ligas_t" autocomplete="off" placeholder="Digite ou escolha" aria-label="Liga" value="${esc(x.l)}">` +
           `<select class="lgp" aria-label="Escolher liga da lista" ${base.length ? '' : 'disabled'}><option value="">▾</option>${base.map(o => `<option>${esc(o)}</option>`).join('')}</select></div><span class="lgh" hidden></span></label>` +
-          `<label>Peças vazadas<input class="lgq" type="number" step="1" min="0" placeholder="Peças" aria-label="Peças vazadas" value="${esc(x.q)}"></label></div>`
+          `<label>Peças vazadas<input class="lgq" type="number" step="1" min="0" placeholder="Peças" aria-label="Peças vazadas" value="${esc(x.q)}"></label>`+
+          `<label>OP<input class="lgo" maxlength="30" placeholder="OP" aria-label="OP" value="${esc(x.op)}"></label>` +
+          `<label>Comprimento<input class="lgcp" type="number" step="any" min="0" placeholder="Comprimento" aria-label="Comprimento" value="${esc(x.cp)}"></label>` +
+          `<label>Peso bruto<input class="lgpb" type="number" step="any" min="0" placeholder="Peso bruto" aria-label="Peso bruto" value="${esc(x.pb)}"></label></div>`
       )
         .join('');
     box.querySelectorAll('.lgrow').forEach(lgHint);
