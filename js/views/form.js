@@ -25,7 +25,13 @@ function vForm() {
   // nm = nome do operador mostrado; lab = marca o asterisco de obrigatório; em = e-mail do operador.
   // Lista de ligas do Lingote: começa com as ligas do registro (edição) ou com uma linha vazia.
   LST.ligas = r && lgArr(r).length ? lgArr(r).map(x => ({n: x.liga, q: x.t})) : [vazia('ligas')];
-  LST.cargas_t = r && ctArr(r).length ? ctArr(r).map(x => ({c: x.corrida || '', l: x.liga || '', q: x.pecas ?? ''})) : [vazia('cargas_t')];
+  LST.cargas_t = r && ctArr(r).length ? ctArr(r).map(x => ({c: x.corrida || '', l: x.liga || '', q: x.pecas ?? '', op: x.op || '', bt: x.bitola || '', cp: x.comprimento ?? '', pb: x.peso_bruto ?? ''})) : [vazia('cargas_t')];
+  // Pernas do RM: uma linha com as 8 pernas; apontamento já salvo traz as linhas dele (ou, se antigo, uma linha com os totais q_*).
+  LST.pernas_v = r
+    ? pvArr(r).length
+      ? pvArr(r).map(x => ({...vazia('pernas_v'), ...x}))
+      : [Object.fromEntries(PERNAS.map(([, k]) => [k, r[k] ?? '']))]
+    : [vazia('pernas_v')];
   LST.cargas_v = r && cvArr(r).length
     ? cvArr(r).map(x => ({n: x.liga, r: x.resistencia || '', c: x.corrida || '', q: x.rolos ?? ''}))
     : [vazia('cargas_v')];
@@ -37,8 +43,10 @@ function vForm() {
   // Tipos: calc = calculado, sel/sel2 = lista (Sim/Não ou Conforme/Irregular),
   // textarea = texto longo, demais = <input>.
   const field = ([k, l, t, p]) =>
-    t == 'ligas' || t == 'cargas'
-      ? `<div class="fg wide lgw" data-p="${p}"><div class="fl">${l}</div><div id="lw_${k}" class="lw"></div><button type="button" class="sec lgadd" data-act="lgadd" data-k="${k}">${t == 'cargas' ? '+ Adicionar outra carga' : '+ Adicionar outra liga'}</button><input type="hidden" id="f_${k}"></div>`
+    t == 'oculto'
+      ? `<input type="hidden" id="f_${k}" value="${esc(v[k])}">`
+      : t == 'ligas' || t == 'cargas' || t == 'pernas'
+      ? `<div class="fg wide lgw" data-p="${p}"><div class="fl">${l}</div><div id="lw_${k}" class="lw"></div><button type="button" class="sec lgadd" data-act="lgadd" data-k="${k}">${t == 'pernas' ? '+ Adicionar linha de pernas' : t == 'cargas' ? '+ Adicionar outra carga' : '+ Adicionar outra liga'}</button><input type="hidden" id="f_${k}"></div>`
       : `<div class="fg ${t == 'textarea' ? 'wide' : ''}" data-p="${p}"><label class="fl">${lab(l)}` +
     (t == 'calc'
       ? `<input id="f_${k}" disabled placeholder="Calculado automaticamente">`
@@ -86,10 +94,12 @@ function vForm() {
 }
 // ---- Listas do formulário: ligas do Lingote e cargas do Vergalhão ----
 // LST[k] = linhas de cada lista: {n: liga, q: toneladas (ligas) ou rolos (cargas), r: resistência, c: corrida, nw: true enquanto digita uma liga nova}.
-const LISTAS = ['ligas', 'cargas_v', 'cargas_t'],
-  LISTAS_P = {ligas: LI, cargas_v: V, cargas_t: T};
-let LST = {ligas: [], cargas_v: [], cargas_t: []};
-const vazia = k => (k == 'ligas' ? {n: '', q: ''} : k == 'cargas_t' ? {c: '', l: '', q: ''} : {n: '', r: '', c: '', q: ''});
+const LISTAS = LISTAS_K,
+  LISTAS_P = {ligas: LI, cargas_v: V, cargas_t: T, pernas_v: V};
+let LST = {ligas: [], cargas_v: [], cargas_t: [], pernas_v: []};
+// Nome de liga como o banco exige: sem espaços sobrando e em maiúsculas.
+const normLiga = v => String(v || '').trim().replace(/\s+/g, ' ').toUpperCase();
+const vazia = k => (k == 'ligas' ? {n: '', q: ''} : k == 'pernas_v' ? Object.fromEntries(PERNAS.map(([, c]) => [c, ''])) : k == 'cargas_t' ? {c: '', l: '', q: '', op: '', bt: '', cp: '', pb: ''} : {n: '', r: '', c: '', q: ''});
 // Lê as linhas da tela para LST e guarda o resultado em texto no campo escondido f_<lista>.
 function lsRead() {
   LISTAS.forEach(k => {
@@ -104,33 +114,95 @@ function lsRead() {
       if (g('.lgr')) x.r = g('.lgr').value;
       if (g('.lgc')) x.c = g('.lgc').value;
       if (g('.lgl')) x.l = g('.lgl').value;
+      e.querySelectorAll('.lgpv').forEach(i => (x[i.dataset.k] = i.value));
+      if (g('.lgo')) x.op = g('.lgo').value;
+      if (g('.lgbt')) x.bt = g('.lgbt').value;
+      if (g('.lgcp')) x.cp = g('.lgcp').value;
+      if (g('.lgpb')) x.pb = g('.lgpb').value;
     });
     const ok = LST[k].filter(x => x.n && x.n != '__new' && !x.nw);
+    if (k == 'pernas_v')
+      // q_* = soma das linhas ('' se nenhuma linha informou aquela perna)
+      PERNAS.forEach(([, c]) => {
+        const v = LST[k].map(x => x[c]).filter(y => y !== '' && y != null);
+        if ($('f_' + c)) $('f_' + c).value = v.length ? String(Math.round(v.reduce((a, y) => a + +y, 0) * 1e6) / 1e6) : '';
+      });
     $('f_' + k).value = JSON.stringify(
-      k == 'cargas_t'
-        ? LST[k].filter(x => x.c.trim()).map(x => ({corrida: x.c.trim(), liga: x.l.trim(), pecas: x.q === '' ? null : +x.q}))
+      k == 'pernas_v'
+        ? LST[k].map(x => Object.fromEntries(PERNAS.filter(([, c]) => x[c] !== '' && x[c] != null).map(([, c]) => [c, +x[c]]))).filter(x => Object.keys(x).length)
+        : k == 'cargas_t'
+        ? LST[k].filter(x => x.c.trim()).map(x => ({corrida: x.c.trim(), liga: normLiga(x.l), pecas: x.q === '' ? null : +x.q, op: x.op.trim(), bitola: x.bt.trim(), comprimento: x.cp === '' ? null : +x.cp, peso_bruto: x.pb === '' ? null : +x.pb}))
         : k == 'ligas'
         ? ok.filter(x => x.q !== '').map(x => ({liga: x.n, t: +x.q}))
         : ok.map(x => ({liga: x.n, resistencia: x.r.trim(), corrida: x.c.trim(), rolos: x.q === '' ? null : +x.q}))
     );
   });
 }
+// Aviso embaixo do campo Liga do Tarugo: liga fora da lista da máquina será incluída ao salvar.
+function lgHint(row) {
+  const i = row.querySelector('.lgl'),
+    h = row.querySelector('.lgh'),
+    m = $('f_mach') ? $('f_mach').value : '';
+  if (!i || !h) return;
+  const v = normLiga(i.value),
+    novo = m && v.length >= 2 && !ligasDe(m).includes(v);
+  h.hidden = !novo;
+  h.textContent = novo ? `Liga nova: será incluída na lista do ${m} ao salvar.` : '';
+}
+// Escolha na lista ao lado do campo Liga (Tarugo) e aviso enquanto digita.
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (!t.classList || !t.classList.contains('lgp')) return;
+  const row = t.closest('.lgrow');
+  if (t.value) row.querySelector('.lgl').value = t.value;
+  t.value = '';
+  lgHint(row);
+  lsRead();
+  live();
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.classList && t.classList.contains('lgl')) lgHint(t.closest('.lgrow'));
+});
 // Desenha as linhas da lista k: liga (lista da máquina), os outros campos e o botão de remover.
 function lsDraw(k) {
   const m = $('f_mach') ? $('f_mach').value : '',
     box = $('lw_' + k);
   if (!box) return;
+  if (k == 'pernas_v') {
+    // Vergalhão: cada linha tem as 8 pernas lado a lado (uma linha no computador); "+ Adicionar linha de pernas" abre outra embaixo.
+    // O valor de cada perna no apontamento é a soma das linhas.
+    box.innerHTML = LST[k]
+      .map(
+        (x, i) =>
+          `<div class="lgrow lgper">${LST[k].length > 1 ? `<div class="lgth"><span>Linha ${i + 1}</span><button type="button" class="lgx" data-act="lgdel" data-k="${k}" data-i="${i}" aria-label="Remover linha ${i + 1}">×</button></div>` : ''}` +
+          PERNAS.map(([n, c]) => `<label>${n}<input class="lgpv" data-k="${c}" type="number" step="any" min="0" aria-label="${n} (t)" value="${esc(x[c])}"></label>`).join('') +
+          `</div>`
+      )
+      .join('');
+    return lsRead();
+  }
   if (k == 'cargas_t') {
     // Tarugo: cada carga é um bloco com um cabeçalho pequeno (Carga N) e três campos com rótulo.
-    box.innerHTML = LST[k]
+    // A liga aceita texto livre (com sugestão das ligas da máquina) ou escolha na lista ao lado; liga nova é incluída ao salvar.
+    const base = ligasDe(m);
+    box.innerHTML =
+      `<datalist id="dl_ligas_t">${base.map(o => `<option value="${esc(o)}">`).join('')}</datalist>` +
+      LST[k]
       .map(
         (x, i) =>
           `<div class="lgrow lgtar"><div class="lgth"><span>Carga ${i + 1}</span><button type="button" class="lgx" data-act="lgdel" data-k="${k}" data-i="${i}" aria-label="Remover carga ${i + 1}">×</button></div>` +
           `<label>Corrida | Lote<input class="lgc" maxlength="40" aria-label="Corrida | Lote" value="${esc(x.c)}"></label>` +
-          `<label>Liga<input class="lgl" maxlength="40" aria-label="Liga" value="${esc(x.l)}"></label>` +
-          `<label>Peças vazadas<input class="lgq" type="number" step="1" min="0" aria-label="Peças vazadas" value="${esc(x.q)}"></label></div>`
+          `<label>Liga<div class="lgcb"><input class="lgl" maxlength="30" list="dl_ligas_t" autocomplete="off" placeholder="Digite ou escolha" aria-label="Liga" value="${esc(x.l)}">` +
+          `<select class="lgp" aria-label="Escolher liga da lista" ${base.length ? '' : 'disabled'}><option value="">▾</option>${base.map(o => `<option>${esc(o)}</option>`).join('')}</select></div><span class="lgh" hidden></span></label>` +
+          `<label>Peças vazadas<input class="lgq" type="number" step="1" min="0" placeholder="Peças" aria-label="Peças vazadas" value="${esc(x.q)}"></label>`+
+          `<label>OP<input class="lgo" maxlength="30" placeholder="OP" aria-label="OP" value="${esc(x.op)}"></label>` +
+          `<label>Bitola<input class="lgbt" maxlength="20" placeholder="Bitola" aria-label="Bitola" value="${esc(x.bt)}"></label>` +
+          `<label>Comprimento<input class="lgcp" type="number" step="any" min="0" placeholder="Comprimento" aria-label="Comprimento" value="${esc(x.cp)}"></label>` +
+          `<label>Peso bruto<input class="lgpb" type="number" step="any" min="0" placeholder="Peso bruto" aria-label="Peso bruto" value="${esc(x.pb)}"></label></div>`
       )
-      .join('');
+        .join('');
+    box.querySelectorAll('.lgrow').forEach(lgHint);
     return lsRead();
   }
   if (!m) {
@@ -159,6 +231,7 @@ function lsCheck(k) {
   for (const [i, x] of LST[k].entries()) {
     if (k == 'cargas_t') {
       if (!x.c.trim() && (x.l.trim() || x.q !== '')) return `Informe a corrida | lote da carga ${i + 1}.`;
+      if (x.c.trim() && x.l.trim() && normLiga(x.l).length < 2) return `Liga da carga ${i + 1}: mínimo de 2 caracteres.`;
       continue;
     }
     if (x.nw) return 'Conclua ou cancele a inclusão da nova liga.';
@@ -256,7 +329,6 @@ function live() {
   $('ck').innerHTML = [
     ['Processo e máquina', !!(p && m)],
     ['Data e turno', !!(dt && sh)],
-    [p == T ? 'Carga planejada' : 'Produção planejada', plan(t) > 0],
     ['Observações obrigatórias', obsOk]
   ]
     .map(([a, ok]) => `<li class="${ok ? 'ok' : ''}">${ok ? '✓' : '○'} ${a}</li>`)
@@ -278,15 +350,19 @@ async function save() {
   if (!proc) return toast('Selecione o processo e a máquina.');
   if (!date) return toast('Informe a data do turno.');
   if (!shift) return toast('Selecione o turno.');
-  if (!(+val(proc == T ? 'cp' : 'pp') > 0))
-    return toast(proc == T ? 'Informe a carga planejada.' : 'Informe a produção planejada.');
   if (Array.from({length: nf}, (_, i) => i).some(i => val('f' + i + 's') == 'Não' && !val('f' + i + 'o')))
     return toast('Informe a observação da limpeza não realizada.');
   if (val('em') == 'Irregular' && !val('emo')) return toast('Informe a observação do equipamento irregular.');
   const lk = proc == LI ? 'ligas' : proc == V ? 'cargas_v' : proc == T ? 'cargas_t' : '';
   if (lk && lsCheck(lk)) return toast(lsCheck(lk));
+  // Tarugo: ligas digitadas que não estão na lista da máquina entram na lista (vale para todos) antes de gravar.
+  const novas =
+    lk == 'cargas_t'
+      ? [...new Set(JSON.parse(val('cargas_t') || '[]').map(x => x.liga).filter(l => l.length >= 2 && !ligasDe(mach).includes(l)))]
+      : [];
   // Com Supabase: grava no banco (o banco confere permissões e registra o histórico).
-  if (SB) return saveDb(r, date, shift, mach, proc, val);
+  if (SB) return Promise.all(novas.map(n => dbAddLiga(mach, n))).then(() => saveDb(r, date, shift, mach, proc, val)).catch(e => toast(dbErro(e)));
+  novas.forEach(n => dbAddLiga(mach, n));
   // Novo apontamento: não pode repetir máquina/turno/dia; cria o registro com os campos digitados.
   if (!r) {
     if (recs.some(x => x.date == date && x.shift == shift && x.mach == mach))
