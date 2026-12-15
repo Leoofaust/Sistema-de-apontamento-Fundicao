@@ -161,7 +161,7 @@ function lsDraw(k) {
           `<label>Corrida | Lote<input class="lgc" maxlength="40" aria-label="Corrida | Lote" value="${esc(x.c)}"></label>` +
           `<label>Liga<div class="lgcb"><input class="lgl" maxlength="30" list="dl_ligas_t" autocomplete="off" placeholder="Digite ou escolha" aria-label="Liga" value="${esc(x.l)}">` +
           `<select class="lgp" aria-label="Escolher liga da lista" ${base.length ? '' : 'disabled'}><option value="">▾</option>${base.map(o => `<option>${esc(o)}</option>`).join('')}</select></div><span class="lgh" hidden></span></label>` +
-          `<label>Peças vazadas<input class="lgq" type="number" step="1" min="0" aria-label="Peças vazadas" value="${esc(x.q)}"></label></div>`
+          `<label>Peças vazadas<input class="lgq" type="number" step="1" min="0" placeholder="Peças" aria-label="Peças vazadas" value="${esc(x.q)}"></label></div>`
       )
         .join('');
     box.querySelectorAll('.lgrow').forEach(lgHint);
