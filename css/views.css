@@ -438,11 +438,22 @@ i.rd {
 /* Cargas do Tarugo: cada carga é um bloco com cabeçalho pequeno (Carga N e botão de remover) e três campos com rótulo. */
 .lgtar {
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 8px 12px;
-  padding: 10px 12px 12px;
-  border: 1px solid var(--line2);
-  border-radius: 10px;
+  gap: 12px 14px;
+  padding: 14px 16px 16px;
+  margin-bottom: 20px;
+  border: 1px solid var(--line, #d6dbe8);
+  border-radius: 12px;
   background: var(--sunk);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+}
+.lgtar:last-child {
+  margin-bottom: 10px;
+}
+.lgtar .lgth {
+  padding-bottom: 10px;
+  margin-bottom: 2px;
+  border-bottom: 1px solid var(--line, #d6dbe8);
+  font-size: 12px;
 }
 .lgth {
   grid-column: 1 / -1;
@@ -578,3 +589,49 @@ i.rd {
   font-weight: 700;
 }
 input.lgpb[readonly]{background:var(--bg2,#f1f3f7);color:var(--ink,inherit);font-weight:600;cursor:default}
+
+/* Cálculo ao passar o mouse ou tocar (peso bruto e RM da mesa). */
+.tipw {
+  position: relative;
+  cursor: help;
+  outline: none;
+}
+.tipw::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 6px);
+  z-index: 30;
+  min-width: 200px;
+  max-width: 340px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #1c2434;
+  color: #fff;
+  font: 500 12px/1.4 var(--b);
+  letter-spacing: 0;
+  text-transform: none;
+  box-shadow: 0 6px 18px rgba(16, 24, 40, 0.25);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(3px);
+  transition: opacity 0.12s, transform 0.12s;
+  pointer-events: none;
+}
+.tipw:hover::after,
+.tipw:focus::after,
+.tipw:focus-within::after {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.tipw[data-tip='']::after {
+  display: none;
+}
+label.tipw::after {
+  left: auto;
+  right: 0;
+  width: 280px;
+  max-width: calc(100vw - 48px);
+}

@@ -122,6 +122,8 @@ function lsRead() {
         // Peso bruto automático: fator da bitola × comprimento × peças vazadas
         const pb = pesoBruto(x.bt, x.cp, x.q);
         g('.lgpb').value = x.pb = pb == null ? '' : String(pb);
+        const lb = g('.lgpb').closest('label');
+        if (lb) lb.dataset.tip = pesoTip(x.bt, x.cp, x.q);
       }
     });
     const ok = LST[k].filter(x => x.n && x.n != '__new' && !x.nw);
@@ -204,7 +206,7 @@ function lsDraw(k) {
           `<label>OP<input class="lgo" maxlength="30" placeholder="OP" aria-label="OP" value="${esc(x.op)}"></label>` +
           `<label>Bitola<input class="lgbt" maxlength="20" list="dl_bitola" autocomplete="off" placeholder="Bitola" aria-label="Bitola" value="${esc(x.bt)}"></label>` +
           `<label>Comprimento<input class="lgcp" type="number" step="any" min="0" placeholder="Comprimento" aria-label="Comprimento" value="${esc(x.cp)}"></label>` +
-          `<label>Peso bruto (kg)<input class="lgpb" type="text" readonly tabindex="-1" placeholder="Automático" title="Calculado: fator da bitola × comprimento × peças vazadas" aria-label="Peso bruto, calculado automaticamente" value="${esc(x.pb)}"></label></div>`
+          `<label class="tipw" data-tip="${esc(pesoTip(x.bt, x.cp, x.q))}">Peso bruto (kg)<input class="lgpb" type="text" readonly tabindex="-1" placeholder="Automático" title="Calculado: fator da bitola × comprimento × peças vazadas" aria-label="Peso bruto, calculado automaticamente" value="${esc(x.pb)}"></label></div>`
       )
         .join('');
     box.querySelectorAll('.lgrow').forEach(lgHint);
@@ -334,8 +336,8 @@ function live() {
       `<h4 class="rmh">RM da mesa</h4>` +
       (rm == null
         ? '<p class="note">Informe a bitola (6 a 10) e as peças vazadas para calcular o RM da mesa.</p>'
-        : `<div class="big ${rm >= 100 ? 'g' : 'r'}">${n1(rm)}%</div>` +
-          bar('RM mesa', rm, 140, rm >= 100 ? 'gd' : 'rd', '', (100 / 140) * 100) +
+        : `<div class="tipw" tabindex="0" data-tip="${esc(rmTip(cs))}"><div class="big ${rm >= 100 ? 'g' : 'r'}">${n1(rm)}%</div>` +
+          bar('RM mesa', rm, 140, rm >= 100 ? 'gd' : 'rd', '', (100 / 140) * 100) + '</div>' +
           `<p class="note">${cs.reduce((a, c) => a + +c.pecas, 0)} peças vazadas de ${cs.reduce((a, c) => a + mesaCap(c), 0)} possíveis na mesa (${cs.length} ${cs.length == 1 ? 'carga' : 'cargas'}). ${rm >= 100 ? 'Igual ou acima de 100%.' : 'Abaixo de 100%.'}</p>`);
   }
   // obsOk = observações obrigatórias preenchidas (forno não limpo ou equipamento irregular exigem observação).

@@ -57,7 +57,7 @@ function charts(r) {
       `<h3>RM da mesa do turno</h3>` +
       (rm == null
         ? '<p class="note">Sem cálculo: informe a bitola (6 a 10) e as peças vazadas de cada carga.</p>'
-        : `<div class="who"><div class="big ${rm >= 100 ? 'g' : 'r'}">${n1(rm)}%</div><p class="note">Peças vazadas ÷ capacidade da mesa para a bitola (6 = 140 · 7 a 9 = 84 · 10 = 54 peças).</p></div>`) +
+        : `<div class="who tipw" tabindex="0" data-tip="${esc(rmTip(ctArr(r)))}"><div class="big ${rm >= 100 ? 'g' : 'r'}">${n1(rm)}%</div><p class="note">Peças vazadas ÷ capacidade da mesa para a bitola (6 = 140 · 7 a 9 = 84 · 10 = 54 peças).</p></div>`) +
       `<h3>RM da mesa diário da máquina</h3>` +
       dm
         .map(d => (d.v == null ? bar(fmt(d.ds), 0, 140, 'p', '–') : bar(fmt(d.ds), d.v, 140, d.v >= 100 ? 'gd' : 'rd', n1(d.v) + '%', (100 / 140) * 100)))

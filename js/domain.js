@@ -38,6 +38,20 @@ const pesoBruto = (bitola, comp, pecas) => {
     v = f * +comp * +pecas;
   return f && comp !== '' && pecas !== '' && comp != null && pecas != null && v > 0 ? Math.round(v * 1000) / 1000 : null;
 };
+const br = (v, d = 3) => (+v).toLocaleString('pt-BR', {maximumFractionDigits: d});
+// Texto do cálculo (aparece ao passar o mouse ou tocar).
+const pesoTip = (bitola, comp, pecas) => {
+  const f = PESO_FATOR[bitolaNum(bitola)];
+  const v = pesoBruto(bitola, comp, pecas);
+  return v == null ? 'Peso bruto = fator da bitola × comprimento × peças vazadas. Preencha bitola (6 a 10), comprimento e peças.' : `${br(f, 6)} (bitola ${bitolaNum(bitola)}) × ${br(comp)} (comprimento) × ${br(pecas)} (peças) = ${br(v)} kg`;
+};
+const rmTip = list => {
+  const c = list.filter(x => mesaCarga(x) != null);
+  if (!c.length) return '';
+  const p = c.reduce((a, x) => a + +x.pecas, 0),
+    k = c.reduce((a, x) => a + mesaCap(x), 0);
+  return c.length == 1 ? `${br(p)} peças ÷ ${br(k)} (capacidade da bitola ${bitolaNum(c[0].bitola)}) = ${br((p / k) * 100, 1)}%` : `(${c.map(x => br(x.pecas)).join(' + ')}) ÷ (${c.map(mesaCap).join(' + ')}) = ${br((p / k) * 100, 1)}%`;
+};
 const mesaCap = x => MESA_CAP[bitolaNum(x.bitola)] || null;
 const mesaCarga = x => (mesaCap(x) && x.pecas != null && x.pecas !== '' ? (+x.pecas / mesaCap(x)) * 100 : null);
 // RM da mesa de vários apontamentos (turno, dia): soma das peças ÷ soma das capacidades das cargas com bitola e peças.
