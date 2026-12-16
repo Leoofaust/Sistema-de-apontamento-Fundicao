@@ -328,17 +328,21 @@ function live() {
       : `<div class="big ${x >= 100 ? 'g' : 'r'}">${n1(x)}%</div>` +
         bar('Ritmo', x, 140, x >= 100 ? 'gd' : 'rd', '', (100 / 140) * 100) +
         `<p class="note">${n1(bruta(t), n)} de ${n1(plan(t), n)} ${u}. ${x >= 100 ? 'Igual ou acima de 100%: executou mais que o planejado.' : 'Abaixo de 100%: executou abaixo do planejado.'}</p>`;
-  // Tarugo: RM da mesa previsto (mesmo formato do ritmo: percentual, barra e explicação).
-  if (p == T) {
-    const rm = rmMesa(t),
-      cs = ctArr(t).filter(c => mesaCarga(c) != null);
+  // Tarugo e Vergalhão: RM previsto (percentual, barra e explicação). Tarugo = mesa; Vergalhão = produção ÷ (produção + pernas).
+  if (temRM(p)) {
+    const rm = rmDe(t),
+      cs = ctArr(t).filter(c => mesaCarga(c) != null),
+      cl = rmCor(p, rm),
+      tit = p == T ? 'RM da mesa' : 'RM do Vergalhão',
+      vazio = p == T ? 'Informe a bitola (6 a 10) e as peças vazadas para calcular o RM da mesa.' : 'Informe a produção bruta (t) e as pernas do RM para calcular o RM.',
+      nota = p == T ? `${cs.reduce((a, c) => a + +c.pecas, 0)} peças vazadas de ${cs.reduce((a, c) => a + mesaCap(c), 0)} possíveis na mesa (${cs.length} ${cs.length == 1 ? 'carga' : 'cargas'}). ${rm >= 100 ? 'Igual ou acima de 100%.' : 'Abaixo de 100%.'}` : `Produção bruta ${n1(bruta(t), 2)} t e ${n1(pernasSoma(t), 2)} t nas pernas do RM (rejeição, setup, escória, bloco, rolinho, barra, picotado e retrabalho).`;
     $('lv').innerHTML +=
-      `<h4 class="rmh">RM da mesa</h4>` +
+      `<h4 class="rmh">${tit}</h4>` +
       (rm == null
-        ? '<p class="note">Informe a bitola (6 a 10) e as peças vazadas para calcular o RM da mesa.</p>'
-        : `<div class="tipw" tabindex="0" data-tip="${esc(rmTip(cs))}"><div class="big ${rm >= 100 ? 'g' : 'r'}">${n1(rm)}%</div>` +
-          bar('RM mesa', rm, 140, rm >= 100 ? 'gd' : 'rd', '', (100 / 140) * 100) + '</div>' +
-          `<p class="note">${cs.reduce((a, c) => a + +c.pecas, 0)} peças vazadas de ${cs.reduce((a, c) => a + mesaCap(c), 0)} possíveis na mesa (${cs.length} ${cs.length == 1 ? 'carga' : 'cargas'}). ${rm >= 100 ? 'Igual ou acima de 100%.' : 'Abaixo de 100%.'}</p>`);
+        ? `<p class="note">${vazio}</p>`
+        : `<div class="tipw" tabindex="0" data-tip="${esc(rmTipDe([t]))}"><div class="big ${cl}">${n1(rm)}%</div>` +
+          bar('RM', rm, p == T ? 140 : 100, cl == 'g' ? 'gd' : cl == 'r' ? 'rd' : 'b', '', p == T ? (100 / 140) * 100 : undefined) + '</div>' +
+          `<p class="note">${nota}</p>`);
   }
   // obsOk = observações obrigatórias preenchidas (forno não limpo ou equipamento irregular exigem observação).
   const obsOk =

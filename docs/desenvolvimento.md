@@ -89,7 +89,7 @@ O botão **Exportar PDF**, ao lado de Insights no Painel, abre uma janela para e
 Depois, **Exportar PDF** abre a impressão do navegador (escolha "Salvar como PDF"; o nome sugerido já vem no formato `Relatorio-Fundicao-<máquina>-<data>`).
 
 - **Modelo padrão** (Lingote, Tarugo ou mistura): cabeçalho FGQ-CBA-AL-FUN-0013, duas máquinas por página, gráfico, detalhamento, ocorrências, histórico de revisões e campos de assinatura.
-- **Modelo do Vergalhão** (só Properzi 3): segue o formulário FGQ-CBA-AL-VER-2289: indicadores, cargas, pernas do RM, fornos, empilhadeira, ocorrências, acumulado do mês, revisões e assinaturas. A RM estimada usa a fórmula `bruta ÷ (bruta + soma das pernas)` (constante `rmEst` em `js/pdf-ver.js`). Os indicadores de embalagem do modelo original ainda não são registrados no sistema.
+- **Modelo do Vergalhão** (só Properzi 3): segue o formulário FGQ-CBA-AL-VER-2289: indicadores, cargas, pernas do RM, fornos, empilhadeira, ocorrências, acumulado do mês, revisões e assinaturas. O RM usa a mesma fórmula do Power BI, `bruta ÷ (bruta + soma das pernas)` (`rmVerSoma` em `js/domain.js`; `rmEst` em `js/pdf-ver.js` no PDF). Os indicadores de embalagem do modelo original ainda não são registrados no sistema.
 
 ## Instalar como aplicativo (PWA)
 
@@ -186,7 +186,7 @@ Os scripts são carregados em sequência, **sem módulos ES**, para funcionar ta
 | Incluir ou alterar ligas de uma máquina | `LIGAS` em `js/config.js` (as digitadas pelos operadores já vão para o banco) |
 | Incluir um campo no formulário | Lista `F` em `js/schema.js`; no banco, uma coluna com o mesmo nome; se aparecer no detalhe, relatório ou PDF: `detail.js`, `report.js`, `pdf.js` |
 | Mudar a regra de ritmo ou de realizado | `js/domain.js` |
-| Mudar a fórmula da RM estimada | `rmEst` em `js/pdf-ver.js` |
+| Mudar a fórmula do RM do Vergalhão | `rmVerSoma` em `js/domain.js` e `rmEst` em `js/pdf-ver.js` |
 | Mudar o cabeçalho, código ou revisões do PDF do Vergalhão | `FORM_VER` em `js/pdf-ver.js` |
 | Mudar cores | `css/tokens.css` |
 | Mudar quem pode editar ou criar | `canEdit` e `canNew` em `js/state.js` (e as políticas do banco) |
