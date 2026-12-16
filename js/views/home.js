@@ -37,7 +37,7 @@ function vHome() {
     dts.forEach(ds => {
       // fut = turno ainda não terminou; L = máquinas do filtro com seu registro (ou nada);
       // got = com registro; miss = sem registro; al = algum registro foi alterado.
-      const fut = endOf(ds, i) > new Date(),
+      const fut = libOf(ds, i) > new Date(),
         L = ms.map(x => ({x, r: recs.find(y => y.date == ds && y.shift == s && y.mach == x.m)})),
         got = L.filter(c => c.r),
         miss = L.filter(c => !c.r),

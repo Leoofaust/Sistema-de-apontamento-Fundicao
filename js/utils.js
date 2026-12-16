@@ -45,3 +45,6 @@ const addDays = (ds, n) => {
 // Momento em que o turno s (0, 1 ou 2) do dia ds termina. Cada turno dura 8 horas.
 // Serve para saber se o turno já acabou (pendente) ou ainda não aconteceu (futuro).
 const endOf = (ds, s) => new Date(new Date(ds + 'T00:00:00').getTime() + (START[s] + 8) * 36e5);
+// Momento em que o apontamento do turno é liberado para o operador: 30 minutos antes de o turno terminar (ex.: 14x22 libera às 21:30).
+const LIBERA_MIN = 30;
+const libOf = (ds, s) => new Date(endOf(ds, s).getTime() - LIBERA_MIN * 6e4);
