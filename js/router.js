@@ -44,6 +44,7 @@ function draw() {
   $('sendbtn').hidden = !canNew();
   $('membtn').hidden = role() != 'mestre';
   view();
+  decorar();
   window.scrollTo(0, 0);
 }
 // Chama a função que desenha a tela atual. Cada uma está em js/views/.

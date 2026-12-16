@@ -337,7 +337,7 @@ function live() {
       vazio = p == T ? 'Informe a bitola (6 a 10) e as peças vazadas para calcular o RM da mesa.' : 'Informe a produção bruta (t) e as pernas do RM para calcular o RM.',
       nota = p == T ? `${cs.reduce((a, c) => a + +c.pecas, 0)} peças vazadas de ${cs.reduce((a, c) => a + mesaCap(c), 0)} possíveis na mesa (${cs.length} ${cs.length == 1 ? 'carga' : 'cargas'}). ${rm >= 100 ? 'Igual ou acima de 100%.' : 'Abaixo de 100%.'}` : `Produção bruta ${n1(bruta(t), 2)} t e ${n1(pernasSoma(t), 2)} t nas pernas do RM (rejeição, setup, escória, bloco, rolinho, barra, picotado e retrabalho).`;
     $('lv').innerHTML +=
-      `<h4 class="rmh">${tit}</h4>` +
+      `<h4 class="rmh">${ico("percent", 16)}${tit}</h4>` +
       (rm == null
         ? `<p class="note">${vazio}</p>`
         : `<div class="tipw" tabindex="0" data-tip="${esc(rmTipDe([t]))}"><div class="big ${cl}">${n1(rm)}%</div>` +
