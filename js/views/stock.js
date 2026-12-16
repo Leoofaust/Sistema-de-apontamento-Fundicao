@@ -1,10 +1,10 @@
 /* ==========================================================================
    views/stock.js — Estoque de tarugos
-   Só existe para o processo Tarugo. stkHtml() mostra o estoque no Painel do dia,
+   O estoque é do Poço 7 (processo Tarugo). stkHtml() mostra o estoque no Painel do dia,
    vEst() é a tela de edição e saveEst() grava as alterações.
    ========================================================================== */
-// O estoque só aparece com o processo Tarugo filtrado ou com todos os processos, e sem máquina específica.
-const stkVisivel = () => !flt.m && (!flt.p || flt.p == T);
+// O estoque é do Poço 7. Aparece com todos os processos ou com Tarugo, e só se não houver máquina filtrada ou se ela for o Poço 7.
+const stkVisivel = () => (!flt.p || flt.p == T) && (!flt.m || flt.m == 'Poço 7');
 // Bloco do estoque exibido abaixo do Relatório do dia (somente leitura + botão Atualizar).
 function stkHtml() {
   const d = repDay(),
