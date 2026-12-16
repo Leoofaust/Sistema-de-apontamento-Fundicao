@@ -53,6 +53,7 @@ function vHome() {
     });
   });
   $('view').innerHTML =
+    saudacao() +
     `<div class="card doc"><b>Formulário de gestão da qualidade</b> · FGQ-CBA-AL-FUN-0013 · Revisão ${revs.length ? revs[revs.length - 1].n + ' – ' + fmt(revs[revs.length - 1].data) + '/' + revs[revs.length - 1].data.slice(0, 4) : '–'} · Fundição Geral · Vigente</div>
  <div class="acts" style="margin:0 0 14px"><button class="pri" data-act="ins">Insights</button><button class="sec" data-act="pdf" type="button" title="Gera o PDF do relatório do dia, com o processo e a máquina escolhidos nos filtros">Exportar PDF</button></div>
  <div class="kpis"><div class="kp"><b>${done.length}</b><span>Realizados</span></div><div class="kp"><b>${pend.length}</b><span>Pendentes</span></div><div class="kp"><b>${alt.length}</b><span>Alterados</span></div><div class="kp"><b>${n1(avg)}${avg == null ? '' : '%'}</b><span>Ritmo médio</span></div></div>

@@ -99,6 +99,9 @@ const ICONS = {
   refresh: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
   checkc: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
   clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-2.93 1.41-1.41m11.32-11.32 1.41-1.41M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41"/>',
+  moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  sunrise: '<path d="M12 2v8m-6.78 3.22 1.41 1.41M2 18h2m16 0h2m-3.22-4.78-1.41 1.41M22 22H2M16 6l-4 4-4-4M16 18a4 4 0 0 0-8 0"/>',
   filter: '<path d="M22 3H2l8 9.46V19l4 2v-8.54z"/>'
 };
 const ico = (n, z = 16) => `<svg class="ico" width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ''}</svg>`;
@@ -129,4 +132,14 @@ function decorar(raiz = document) {
     b.insertAdjacentHTML('afterbegin', ico(n, 16));
     b.classList.add('wi');
   });
+}
+
+// Saudação do Painel: muda com o horário (bom dia, boa tarde, boa noite) e usa o primeiro nome do usuário.
+function saudacao() {
+  const h = new Date().getHours(),
+    [txt, ic] = h >= 5 && h < 12 ? ['Bom dia', 'sunrise'] : h >= 12 && h < 18 ? ['Boa tarde', 'sun'] : ['Boa noite', 'moon'],
+    nome = String(ME || '').trim().split(/\s+/)[0],
+    d0 = new Date().toLocaleDateString('pt-BR', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'}),
+    dia = d0.charAt(0).toUpperCase() + d0.slice(1);
+  return `<div class="hello"><div><span class="eyebrow">Visão geral da fundição</span><h2>${ico(ic, 26)}${txt}${nome ? ', ' + esc(nome) : ''}</h2><p>Acompanhe os turnos e a produção das máquinas.</p></div><span class="hdate">${dia}</span></div>`;
 }

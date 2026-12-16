@@ -409,3 +409,58 @@ button.wi .ico {
   margin: 0;
   opacity: 0.55;
 }
+
+/* Saudação no topo do Painel (muda com o horário). */
+.hello {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 0 0 16px;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(120deg, var(--accentbg), var(--card) 70%);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+.hello .eyebrow {
+  display: block;
+  font: 700 11px var(--b);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.hello h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0 4px;
+  font: 700 26px/1.2 var(--b);
+}
+.hello h2 .ico {
+  margin: 0;
+  color: var(--accent);
+  opacity: 1;
+}
+.hello p {
+  margin: 0;
+  color: var(--mut);
+  font-size: 13.5px;
+}
+.hello .hdate {
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  font: 600 13px var(--b);
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .hello {
+    padding: 16px;
+  }
+  .hello h2 {
+    font-size: 22px;
+  }
+}
