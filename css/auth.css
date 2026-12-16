@@ -237,11 +237,95 @@
     0 14px 34px rgba(0, 0, 0, 0.35);
   overflow: hidden;
   background: #14193a;
+  position: relative;
 }
 .scene svg {
   display: block;
   width: 100%;
   height: auto;
+}
+/* Quatro cenas em sequência (ciclo de 40 s): vazamento nas lingoteiras, vergalhão sendo bobinado, lingote sendo desmoldado e caminhão levando metal líquido. */
+.scene svg.s1 {
+  animation: sc1 40s linear infinite;
+}
+.scene svg.s2,
+.scene svg.s3,
+.scene svg.s4 {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: 0;
+}
+.scene svg.s2 {
+  animation: sc2 40s linear infinite;
+}
+.scene svg.s3 {
+  animation: sc3 40s linear infinite;
+}
+.scene svg.s4 {
+  animation: sc4 40s linear infinite;
+}
+.scene .truck {
+  animation: trk 10s linear infinite;
+}
+.scene .wh .sp4 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 0.6s steps(8) infinite;
+}
+.scene .road {
+  animation: road 0.5s steps(4) infinite;
+}
+.scene .spw {
+  opacity: 0;
+  animation: spw 1.2s steps(1) infinite;
+}
+.scene .smk {
+  opacity: 0;
+  animation: smk 1.4s steps(1) infinite;
+}
+.scene .ham {
+  transform-origin: 19px 6px;
+  animation: ham 10s linear infinite;
+}
+.scene .mold {
+  animation: mold 10s steps(1) infinite;
+}
+.scene .ing {
+  animation:
+    ing 10s linear infinite,
+    ingc 10s linear infinite;
+}
+.scene .hit {
+  opacity: 0;
+  animation: hit 10s steps(1) infinite;
+}
+.scene .rod {
+  animation: rod 10s linear infinite;
+  transform-origin: 36px 14px;
+}
+.scene .dash {
+  animation: dash 0.4s steps(4) infinite;
+}
+.scene .rg {
+  opacity: 0;
+  stroke: #ffb02e;
+}
+.scene .g1 {
+  animation: g1 10s linear infinite;
+}
+.scene .g2 {
+  animation: g2 10s linear infinite;
+}
+.scene .g3 {
+  animation: g3 10s linear infinite;
+}
+.scene .g4 {
+  animation: g4 10s linear infinite;
+}
+.scene .spk {
+  transform-origin: 36px 22px;
+  animation: spin 1.2s steps(8) infinite;
 }
 .scene .lx {
   animation:
@@ -452,6 +536,310 @@
     opacity: 0;
   }
 }
+@keyframes sc1 {
+  0%,
+  22.5% {
+    opacity: 1;
+  }
+  25%,
+  97.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes sc2 {
+  0%,
+  22.5% {
+    opacity: 0;
+  }
+  25%,
+  47.5% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes sc3 {
+  0%,
+  47.5% {
+    opacity: 0;
+  }
+  50%,
+  72.5% {
+    opacity: 1;
+  }
+  75%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes sc4 {
+  0%,
+  72.5% {
+    opacity: 0;
+  }
+  75%,
+  97.5% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes trk {
+  0% {
+    transform: translateX(-27px);
+  }
+  100% {
+    transform: translateX(51px);
+  }
+}
+@keyframes road {
+  to {
+    stroke-dashoffset: 8;
+  }
+}
+@keyframes spw {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(-1px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+  75% {
+    opacity: 0;
+  }
+}
+@keyframes smk {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(0, -2px);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-1px, -4px);
+  }
+  75% {
+    opacity: 0;
+    transform: translate(-1px, -6px);
+  }
+}
+@keyframes ham {
+  0%,
+  6%,
+  14%,
+  22%,
+  30%,
+  100% {
+    transform: rotate(55deg);
+  }
+  10%,
+  18%,
+  26% {
+    transform: rotate(0);
+  }
+}
+@keyframes mold {
+  0%,
+  10% {
+    transform: translateX(0);
+  }
+  10.5% {
+    transform: translateX(1px);
+  }
+  12% {
+    transform: translateX(0);
+  }
+  18% {
+    transform: translateX(1px);
+  }
+  19.5% {
+    transform: translateX(0);
+  }
+  26% {
+    transform: translateX(1px);
+  }
+  27.5%,
+  100% {
+    transform: translateX(0);
+  }
+}
+@keyframes hit {
+  0%,
+  9.9%,
+  12%,
+  17.9%,
+  20%,
+  25.9%,
+  28%,
+  100% {
+    opacity: 0;
+  }
+  10%,
+  17.99%,
+  26%,
+  27.99% {
+    opacity: 1;
+  }
+}
+@keyframes ing {
+  0%,
+  27% {
+    transform: translate(0, 0) rotate(0);
+  }
+  31% {
+    transform: translate(1px, -6px) rotate(-10deg);
+  }
+  37% {
+    transform: translate(9px, -9px) rotate(4deg);
+  }
+  45% {
+    transform: translate(17px, -4px) rotate(0);
+  }
+  50%,
+  100% {
+    transform: translate(21px, -1px) rotate(0);
+  }
+}
+@keyframes ingc {
+  0%,
+  55% {
+    fill: #ffb02e;
+  }
+  90%,
+  100% {
+    fill: #8d96cc;
+  }
+}
+@keyframes rod {
+  0% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+  3%,
+  62% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  70%,
+  99% {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+}
+@keyframes dash {
+  to {
+    stroke-dashoffset: -5;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes g1 {
+  0%,
+  6% {
+    opacity: 0;
+    stroke: #ffb02e;
+  }
+  8%,
+  70% {
+    opacity: 1;
+    stroke: #ffb02e;
+  }
+  90%,
+  97% {
+    opacity: 1;
+    stroke: #8d96cc;
+  }
+  100% {
+    opacity: 0;
+    stroke: #8d96cc;
+  }
+}
+@keyframes g2 {
+  0%,
+  22% {
+    opacity: 0;
+    stroke: #ffb02e;
+  }
+  24%,
+  70% {
+    opacity: 1;
+    stroke: #ffb02e;
+  }
+  90%,
+  97% {
+    opacity: 1;
+    stroke: #8d96cc;
+  }
+  100% {
+    opacity: 0;
+    stroke: #8d96cc;
+  }
+}
+@keyframes g3 {
+  0%,
+  38% {
+    opacity: 0;
+    stroke: #ffb02e;
+  }
+  40%,
+  70% {
+    opacity: 1;
+    stroke: #ffb02e;
+  }
+  90%,
+  97% {
+    opacity: 1;
+    stroke: #8d96cc;
+  }
+  100% {
+    opacity: 0;
+    stroke: #8d96cc;
+  }
+}
+@keyframes g4 {
+  0%,
+  54% {
+    opacity: 0;
+    stroke: #ffb02e;
+  }
+  56%,
+  70% {
+    opacity: 1;
+    stroke: #ffb02e;
+  }
+  90%,
+  97% {
+    opacity: 1;
+    stroke: #8d96cc;
+  }
+  100% {
+    opacity: 0;
+    stroke: #8d96cc;
+  }
+}
 /* Para quem prefere menos movimento: cena parada, com os moldes já cheios. */
 @media (prefers-reduced-motion: reduce) {
   .scene * {
@@ -465,6 +853,12 @@
   }
   .scene .lx {
     transform: translate(18.5px, 8px);
+  }
+  .scene svg.s1 {
+    opacity: 1;
+  }
+  .scene svg.s2 {
+    opacity: 0;
   }
 }
 /* Celular: uma coluna, cena no topo. */
