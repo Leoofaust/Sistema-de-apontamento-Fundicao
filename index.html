@@ -15,12 +15,12 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Relatório de turno</title>
 <!-- Ícone da página (aba do navegador e atalho no celular). -->
-<link rel="icon" type="image/svg+xml" href="img/favicon.svg?v=20261216j">
-<link rel="icon" type="image/png" href="img/favicon.png?v=20261216j">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=20261216j">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg?v=20261216k">
+<link rel="icon" type="image/png" href="img/favicon.png?v=20261216k">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=20261216k">
 <meta name="theme-color" content="#1b2b9e">
 <!-- Instalar como aplicativo (PWA): manifesto, ícones e ajustes para iPhone. -->
-<link rel="manifest" href="manifest.webmanifest?v=20261216j">
+<link rel="manifest" href="manifest.webmanifest?v=20261216k">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Turno">
@@ -28,13 +28,13 @@
 <!-- Fontes: IBM Plex Sans. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <!-- Estilos, na ordem: cores, base, componentes, telas, login e responsivo (o último vence). -->
-<link rel="stylesheet" href="css/tokens.css?v=20261216j">
-<link rel="stylesheet" href="css/base.css?v=20261216j">
-<link rel="stylesheet" href="css/components.css?v=20261216j">
-<link rel="stylesheet" href="css/views.css?v=20261216j">
-<link rel="stylesheet" href="css/auth.css?v=20261216j">
-<link rel="stylesheet" href="css/responsive.css?v=20261216j">
-<link rel="stylesheet" href="css/print.css?v=20261216j">
+<link rel="stylesheet" href="css/tokens.css?v=20261216k">
+<link rel="stylesheet" href="css/base.css?v=20261216k">
+<link rel="stylesheet" href="css/components.css?v=20261216k">
+<link rel="stylesheet" href="css/views.css?v=20261216k">
+<link rel="stylesheet" href="css/auth.css?v=20261216k">
+<link rel="stylesheet" href="css/responsive.css?v=20261216k">
+<link rel="stylesheet" href="css/print.css?v=20261216k">
 </head>
 <body>
 <!-- ===== TELA DE LOGIN: cena animada à esquerda, formulários (entrar, criar conta, recuperar senha) à direita ===== -->
@@ -43,7 +43,7 @@
  <aside class="aside">
   <svg class="hexbg" width="400" height="800" style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#5b7cff" stroke-width="1.5"><path d="M-40 120 L40 60 H180 L230 120 L180 180 H40 Z" opacity=".35"/><path d="M230 -20 L330 -80 H470 L520 -20 L470 40 H330 Z" opacity=".25"/><path d="M-60 620 L20 560 H160 L210 620 L160 680 H20 Z" opacity=".2"/><path d="M260 560 L340 500 H480 L530 560 L480 620 H340 Z" opacity=".3"/></g></svg>
   <div class="scene">
-   <svg class="s1" viewBox="0 0 48 40" shape-rendering="crispEdges" role="img" aria-label="Panela vazando metal fundido nas lingoteiras e, em seguida, vergalhão sendo bobinado">
+   <svg class="s1" viewBox="0 0 48 40" shape-rendering="crispEdges" role="img" aria-label="Panela vazando metal fundido nas lingoteiras , vergalhão sendo bobinado e lingote sendo desmoldado">
     <rect width="48" height="40" fill="#14193a"/>
     <g fill="#5d68a8"><rect x="6" y="9" width="1" height="1"/><rect x="42" y="5" width="1" height="1"/><rect x="30" y="7" width="1" height="1"/><rect x="3" y="20" width="1" height="1"/></g>
     <rect y="3" width="48" height="1" fill="#4c558c"/>
@@ -77,6 +77,18 @@
     <circle class="rg g4" cx="36" cy="22" r="7.5" fill="none" stroke-width="1"/>
     <g class="spk" fill="#8c94c4"><rect x="36" y="19" width="1" height="6"/><rect x="33" y="22" width="6" height="1"/></g>
     <g fill="#ffd36b"><rect class="sp" style="animation-delay:-.6s" x="12" y="12" width="1" height="1"/><rect class="sp" style="animation-delay:-1.4s" x="33" y="12" width="1" height="1"/></g>
+   </svg>
+   <!-- Cena 3: martelo batendo no molde e soltando o lingote -->
+   <svg class="s3" viewBox="0 0 48 40" shape-rendering="crispEdges" aria-hidden="true">
+    <rect width="48" height="40" fill="#14193a"/>
+    <g fill="#5d68a8"><rect x="6" y="9" width="1" height="1"/><rect x="42" y="5" width="1" height="1"/><rect x="30" y="8" width="1" height="1"/><rect x="3" y="20" width="1" height="1"/></g>
+    <rect y="3" width="48" height="1" fill="#4c558c"/>
+    <rect y="28" width="48" height="12" fill="#232a55"/><rect y="28" width="48" height="1" fill="#3a447f"/>
+    <rect x="33" y="26" width="12" height="2" fill="#8d96cc"/><rect x="33" y="26" width="12" height="1" fill="#aab2dd"/><rect x="34" y="24" width="10" height="2" fill="#8d96cc"/><rect x="34" y="24" width="10" height="1" fill="#aab2dd"/>
+    <g class="mold"><rect x="11" y="23" width="16" height="5" fill="#3b4270"/><rect x="11" y="23" width="16" height="1" fill="#5c6499"/><rect x="13" y="23" width="12" height="2" fill="#0f1330"/><rect x="12" y="27" width="14" height="1" fill="#2f365f"/>
+     <rect class="ing" x="14" y="23" width="10" height="2" fill="#ffb02e"/></g>
+    <g class="ham"><rect x="19" y="6" width="1" height="14" fill="#6b7399"/><rect x="16" y="20" width="7" height="3" fill="#8c94c4"/><rect x="16" y="22" width="7" height="1" fill="#5c6499"/><rect x="18" y="5" width="3" height="2" fill="#5c6499"/></g>
+    <g class="hit" fill="#ffd36b"><rect x="14" y="21" width="1" height="1"/><rect x="25" y="21" width="1" height="1"/><rect x="12" y="19" width="1" height="1"/><rect x="27" y="19" width="1" height="1"/></g>
    </svg>
   </div>
   <h2>Fundição</h2>
@@ -144,29 +156,29 @@
 
 <!-- Scripts na ordem de dependência: constantes, utilitários, campos, cálculos, dados, estado,
      interface, roteador, telas, login e inicialização. Todos compartilham o escopo global. -->
-<script src="vendor/supabase.js?v=20261216j"></script>
-<script src="js/supabase-config.js?v=20261216j"></script>
-<script src="js/config.js?v=20261216j"></script>
-<script src="js/utils.js?v=20261216j"></script>
-<script src="js/schema.js?v=20261216j"></script>
-<script src="js/domain.js?v=20261216j"></script>
-<script src="js/data.js?v=20261216j"></script>
-<script src="js/state.js?v=20261216j"></script>
-<script src="js/db.js?v=20261216j"></script>
-<script src="js/ui.js?v=20261216j"></script>
-<script src="js/router.js?v=20261216j"></script>
-<script src="js/views/records.js?v=20261216j"></script>
-<script src="js/views/detail.js?v=20261216j"></script>
-<script src="js/views/form.js?v=20261216j"></script>
-<script src="js/views/report.js?v=20261216j"></script>
-<script src="js/pdf-ver.js?v=20261216j"></script>
-<script src="js/pdf.js?v=20261216j"></script>
-<script src="js/views/home.js?v=20261216j"></script>
-<script src="js/views/insights.js?v=20261216j"></script>
-<script src="js/views/stock.js?v=20261216j"></script>
-<script src="js/views/members.js?v=20261216j"></script>
-<script src="js/auth.js?v=20261216j"></script>
-<script src="js/main.js?v=20261216j"></script>
-<script src="js/pwa.js?v=20261216j"></script>
+<script src="vendor/supabase.js?v=20261216k"></script>
+<script src="js/supabase-config.js?v=20261216k"></script>
+<script src="js/config.js?v=20261216k"></script>
+<script src="js/utils.js?v=20261216k"></script>
+<script src="js/schema.js?v=20261216k"></script>
+<script src="js/domain.js?v=20261216k"></script>
+<script src="js/data.js?v=20261216k"></script>
+<script src="js/state.js?v=20261216k"></script>
+<script src="js/db.js?v=20261216k"></script>
+<script src="js/ui.js?v=20261216k"></script>
+<script src="js/router.js?v=20261216k"></script>
+<script src="js/views/records.js?v=20261216k"></script>
+<script src="js/views/detail.js?v=20261216k"></script>
+<script src="js/views/form.js?v=20261216k"></script>
+<script src="js/views/report.js?v=20261216k"></script>
+<script src="js/pdf-ver.js?v=20261216k"></script>
+<script src="js/pdf.js?v=20261216k"></script>
+<script src="js/views/home.js?v=20261216k"></script>
+<script src="js/views/insights.js?v=20261216k"></script>
+<script src="js/views/stock.js?v=20261216k"></script>
+<script src="js/views/members.js?v=20261216k"></script>
+<script src="js/auth.js?v=20261216k"></script>
+<script src="js/main.js?v=20261216k"></script>
+<script src="js/pwa.js?v=20261216k"></script>
 </body>
 </html>

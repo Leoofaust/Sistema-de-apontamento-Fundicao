@@ -244,16 +244,38 @@
   width: 100%;
   height: auto;
 }
-/* Duas cenas em sequência (ciclo de 20 s): vazamento nas lingoteiras e depois o vergalhão sendo bobinado. */
+/* Três cenas em sequência (ciclo de 30 s): vazamento nas lingoteiras, vergalhão sendo bobinado e lingote sendo desmoldado. */
 .scene svg.s1 {
-  animation: sc1 20s linear infinite;
+  animation: sc1 30s linear infinite;
 }
-.scene svg.s2 {
+.scene svg.s2,
+.scene svg.s3 {
   position: absolute;
   inset: 0;
   height: 100%;
   opacity: 0;
-  animation: sc2 20s linear infinite;
+}
+.scene svg.s2 {
+  animation: sc2 30s linear infinite;
+}
+.scene svg.s3 {
+  animation: sc3 30s linear infinite;
+}
+.scene .ham {
+  transform-origin: 19px 6px;
+  animation: ham 10s linear infinite;
+}
+.scene .mold {
+  animation: mold 10s steps(1) infinite;
+}
+.scene .ing {
+  animation:
+    ing 10s linear infinite,
+    ingc 10s linear infinite;
+}
+.scene .hit {
+  opacity: 0;
+  animation: hit 10s steps(1) infinite;
 }
 .scene .rod {
   animation: rod 10s linear infinite;
@@ -493,11 +515,11 @@
 }
 @keyframes sc1 {
   0%,
-  47% {
+  30% {
     opacity: 1;
   }
-  50%,
-  97% {
+  33.3%,
+  96.7% {
     opacity: 0;
   }
   100% {
@@ -506,15 +528,116 @@
 }
 @keyframes sc2 {
   0%,
-  47% {
+  30% {
     opacity: 0;
   }
-  50%,
-  97% {
+  33.3%,
+  63.3% {
+    opacity: 1;
+  }
+  66.7%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes sc3 {
+  0%,
+  63.3% {
+    opacity: 0;
+  }
+  66.7%,
+  96.7% {
     opacity: 1;
   }
   100% {
     opacity: 0;
+  }
+}
+@keyframes ham {
+  0%,
+  6%,
+  14%,
+  22%,
+  30%,
+  100% {
+    transform: rotate(55deg);
+  }
+  10%,
+  18%,
+  26% {
+    transform: rotate(0);
+  }
+}
+@keyframes mold {
+  0%,
+  10% {
+    transform: translateX(0);
+  }
+  10.5% {
+    transform: translateX(1px);
+  }
+  12% {
+    transform: translateX(0);
+  }
+  18% {
+    transform: translateX(1px);
+  }
+  19.5% {
+    transform: translateX(0);
+  }
+  26% {
+    transform: translateX(1px);
+  }
+  27.5%,
+  100% {
+    transform: translateX(0);
+  }
+}
+@keyframes hit {
+  0%,
+  9.9%,
+  12%,
+  17.9%,
+  20%,
+  25.9%,
+  28%,
+  100% {
+    opacity: 0;
+  }
+  10%,
+  17.99%,
+  26%,
+  27.99% {
+    opacity: 1;
+  }
+}
+@keyframes ing {
+  0%,
+  27% {
+    transform: translate(0, 0) rotate(0);
+  }
+  31% {
+    transform: translate(1px, -6px) rotate(-10deg);
+  }
+  37% {
+    transform: translate(9px, -9px) rotate(4deg);
+  }
+  45% {
+    transform: translate(17px, -4px) rotate(0);
+  }
+  50%,
+  100% {
+    transform: translate(21px, -1px) rotate(0);
+  }
+}
+@keyframes ingc {
+  0%,
+  55% {
+    fill: #ffb02e;
+  }
+  90%,
+  100% {
+    fill: #8d96cc;
   }
 }
 @keyframes rod {
