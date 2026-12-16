@@ -60,7 +60,7 @@ function charts(r) {
       `<h3>${tg ? 'RM da mesa do turno' : 'RM do turno'}</h3>` +
       (rm == null
         ? `<p class="note">${tg ? 'Sem cálculo: informe a bitola (6 a 10) e as peças vazadas de cada carga.' : 'Sem cálculo: informe a produção bruta e as pernas do RM.'}</p>`
-        : `<div class="who tipw" tabindex="0" data-tip="${esc(rmTipDe([r]))}"><div class="big ${kc(rm)}">${n1(rm)}%</div><p class="note">${tg ? 'Peças vazadas ÷ capacidade da mesa para a bitola (6 = 140 · 7 a 9 = 84 · 10 = 54 peças).' : 'Produção ÷ (produção + rejeição, setup, escória, bloco, rolinho, barra, picotado e retrabalho).'}</p></div>`) +
+        : `<div class="who tipw" tabindex="0" data-tip="${esc(rmTipDe([r]))}"><div class="big ${kc(rm)}">${n1(rm)}%</div><p class="note">${tg ? 'Peças vazadas ÷ capacidade da mesa para a bitola (6 = 140 · 7 a 9 = 84 · 10 = 54 peças).' : '(Produção bruta − rejeição, setup, escória, bloco, rolinho, barra, picotado e retrabalho) ÷ produção bruta.'}</p></div>`) +
       `<h3>${tg ? 'RM da mesa diário da máquina' : 'RM diário da máquina'}</h3>` +
       dm
         .map(d => (d.v == null ? bar(fmt(d.ds), 0, mx, 'p', '–') : bar(fmt(d.ds), d.v, mx, kc(d.v) == 'g' ? 'gd' : kc(d.v) == 'r' ? 'rd' : 'b', n1(d.v) + '%', tg ? (100 / 140) * 100 : undefined)))

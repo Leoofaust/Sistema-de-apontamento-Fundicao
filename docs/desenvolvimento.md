@@ -89,7 +89,7 @@ O botão **Exportar PDF**, ao lado de Insights no Painel, abre uma janela para e
 Depois, **Exportar PDF** abre a impressão do navegador (escolha "Salvar como PDF"; o nome sugerido já vem no formato `Relatorio-Fundicao-<máquina>-<data>`).
 
 - **Modelo padrão** (Lingote, Tarugo ou mistura): cabeçalho FGQ-CBA-AL-FUN-0013, duas máquinas por página, gráfico, detalhamento, ocorrências, histórico de revisões e campos de assinatura.
-- **Modelo do Vergalhão** (só Properzi 3): segue o formulário FGQ-CBA-AL-VER-2289: indicadores, cargas, pernas do RM, fornos, empilhadeira, ocorrências, acumulado do mês, revisões e assinaturas. O RM usa a mesma fórmula do Power BI, `bruta ÷ (bruta + soma das pernas)` (`rmVerSoma` em `js/domain.js`; `rmEst` em `js/pdf-ver.js` no PDF). Os indicadores de embalagem do modelo original ainda não são registrados no sistema.
+- **Modelo do Vergalhão** (só Properzi 3): segue o formulário FGQ-CBA-AL-VER-2289: indicadores, cargas, pernas do RM, fornos, empilhadeira, ocorrências, acumulado do mês, revisões e assinaturas. O RM usa a mesma fórmula do Power BI, `(bruta − soma das pernas) ÷ bruta` (`rmVerSoma` em `js/domain.js`; `rmEst` em `js/pdf-ver.js` no PDF). Os indicadores de embalagem do modelo original ainda não são registrados no sistema.
 
 ## Instalar como aplicativo (PWA)
 

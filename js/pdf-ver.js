@@ -16,8 +16,8 @@ const FORM_VER = {
     {n: 2, data: '2026-12-01', desc: 'Adicionado indicadores e gráficos referente a embalagem; Alterações de cores; Indicadores mês.', resp: 'Thais Luciane Vieira de Almeida'}
   ]
 };
-// RM (%): produção bruta ÷ (produção bruta + soma das pernas do RM), a mesma fórmula do RM Vergalhão do Power BI.
-const rmEst = (bruta, perdas) => (bruta + perdas > 0 ? (bruta / (bruta + perdas)) * 100 : null);
+// RM (%): (produção bruta − soma das pernas do RM) ÷ produção bruta, igual ao Power BI (mínimo 0).
+const rmEst = (bruta, perdas) => (bruta > 0 ? Math.max(0, ((bruta - perdas) / bruta) * 100) : null);
 
 // Gráfico de barras agrupadas em SVG. cats = nomes, series = [{cor, v: [...]}], dec = casas decimais dos rótulos.
 function pvGrafico(cats, series, dec, alt) {
