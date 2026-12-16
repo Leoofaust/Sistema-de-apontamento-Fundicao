@@ -52,21 +52,21 @@ const rmTip = list => {
     k = c.reduce((a, x) => a + mesaCap(x), 0);
   return c.length == 1 ? `${br(p)} peças ÷ ${br(k)} (capacidade da bitola ${bitolaNum(c[0].bitola)}) = ${br((p / k) * 100, 1)}%` : `(${c.map(x => br(x.pecas)).join(' + ')}) ÷ (${c.map(mesaCap).join(' + ')}) = ${br((p / k) * 100, 1)}%`;
 };
-// RM do Vergalhão (igual ao Power BI): (produção bruta − pernas) ÷ produção bruta, com mínimo de 0.
-// As pernas são rejeição, setup, escória, bloco, rolinho, barra, picotado e retrabalho. Sem produção bruta: sem cálculo.
+// RM do Vergalhão: produção ÷ (produção + rejeição + setup + escória + bloco + rolinho + barra + picotado + retrabalho).
+// A produção é a "Produção bruta (t)" e as perdas são as 8 pernas do RM. Sem produção e sem perdas: sem cálculo.
 const pernasSoma = r => PERNAS.reduce((a, [, k]) => a + (+r[k] || 0), 0);
 const rmVerSoma = list => {
   const f = list.filter(r => r && r.proc == V),
     b = f.reduce((a, r) => a + bruta(r), 0),
     p = f.reduce((a, r) => a + pernasSoma(r), 0);
-  return b > 0 ? Math.max(0, ((b - p) / b) * 100) : null;
+  return b + p > 0 ? (b / (b + p)) * 100 : null;
 };
 const rmVer = r => (r && r.proc == V ? rmVerSoma([r]) : null);
 const rmVerTip = list => {
   const f = list.filter(r => r && r.proc == V),
     b = f.reduce((a, r) => a + bruta(r), 0),
     p = f.reduce((a, r) => a + pernasSoma(r), 0);
-  return b > 0 ? `(${br(b, 2)} t de produção − ${br(p, 2)} t de pernas) ÷ ${br(b, 2)} t = ${br(Math.max(0, ((b - p) / b) * 100), 1)}%` : '';
+  return b + p > 0 ? `${br(b, 2)} t ÷ (${br(b, 2)} t + ${br(p, 2)} t de pernas) = ${br((b / (b + p)) * 100, 1)}%` : '';
 };
 // RM do processo (Tarugo = mesa, Vergalhão = pernas): de um registro, de vários (turno/dia) e o texto do cálculo.
 const temRM = proc => proc == T || proc == V;
