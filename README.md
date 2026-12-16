@@ -71,6 +71,7 @@ Toque em **Enviar relatório** no menu. Escolha **processo**, **máquina**, **da
 - Cada carga tem **Corrida | Lote**, **Liga**, **Peças vazadas**, **OP**, **Bitola**, **Comprimento** e **Peso bruto**.
 - **Liga:** digite e o sistema **sugere** as ligas da máquina, ou toque no **▾** ao lado para **escolher na lista**. Se a liga não existir, o sistema avisa *"Liga nova: será incluída na lista"* e ela **entra na lista ao enviar**, valendo para todos.
 - A **carga realizada** é calculada sozinha pelo número de cargas informadas.
+- **RM da mesa** (rendimento metálico da mesa): calculado sozinho a partir da **bitola** e das **peças vazadas** de cada carga: bitola 6 → peças ÷ 140; bitolas 7, 8 e 9 → peças ÷ 84; bitola 10 → peças ÷ 54. Aparece no resumo do apontamento, no detalhe do turno (com o acompanhamento diário da máquina) e no Relatório do dia, no mesmo padrão do ritmo: 🟢 100% ou mais · 🔴 abaixo. No turno ou no dia, é a soma das peças dividida pela soma das capacidades das cargas.
 
 ### Vergalhão (Properzi 3)
 

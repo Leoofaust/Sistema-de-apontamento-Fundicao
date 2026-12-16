@@ -24,6 +24,23 @@ const pvArr = r => listaArr(r, 'pernas_v');
 const pvTxt = x => PERNAS.filter(([, k]) => x[k] != null && x[k] !== '').map(([n, k]) => n + ' ' + x[k]).join(', ');
 // Cargas do Tarugo [{corrida, liga, pecas, op, bitola, comprimento, peso_bruto}]: corrida ("Corrida | Lote"), liga, peças vazadas, OP, bitola, comprimento e peso bruto.
 const ctArr = r => listaArr(r, 'cargas_t');
+// RM da mesa (rendimento metálico da mesa) do Tarugo: peças vazadas ÷ capacidade da mesa para a bitola.
+// Capacidade (peças): bitola 6 = 140; 7, 8 e 9 = 84; 10 = 54. Outra bitola ou sem peças: sem cálculo (como na planilha).
+const MESA_CAP = {6: 140, 7: 84, 8: 84, 9: 84, 10: 54};
+const bitolaNum = v => {
+  const m = String(v ?? '').replace(',', '.').match(/\d+(\.\d+)?/);
+  return m ? +m[0] : null;
+};
+const mesaCap = x => MESA_CAP[bitolaNum(x.bitola)] || null;
+const mesaCarga = x => (mesaCap(x) && x.pecas != null && x.pecas !== '' ? (+x.pecas / mesaCap(x)) * 100 : null);
+// RM da mesa de vários apontamentos (turno, dia): soma das peças ÷ soma das capacidades das cargas com bitola e peças.
+const mesaSoma = list => {
+  let p = 0,
+    c = 0;
+  list.forEach(r => ctArr(r).forEach(x => mesaCap(x) && x.pecas != null && x.pecas !== '' && ((p += +x.pecas), (c += mesaCap(x)))));
+  return c ? (p / c) * 100 : null;
+};
+const rmMesa = r => (r && r.proc == T ? mesaSoma([r]) : null);
 // Uma carga do Tarugo em texto: "1250 · 6063/02 · 84 peças".
 const ctTxt = x =>
   [
@@ -33,7 +50,8 @@ const ctTxt = x =>
     x.op && 'OP ' + x.op,
     x.bitola && 'bitola ' + x.bitola,
     x.comprimento != null && x.comprimento !== '' && 'comp. ' + x.comprimento,
-    x.peso_bruto != null && x.peso_bruto !== '' && 'peso bruto ' + x.peso_bruto
+    x.peso_bruto != null && x.peso_bruto !== '' && 'peso bruto ' + x.peso_bruto,
+    mesaCarga(x) != null && 'RM mesa ' + n1(mesaCarga(x)) + '%'
   ]
     .filter(Boolean)
     .join(' · ');

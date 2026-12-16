@@ -123,6 +123,12 @@ function repHtml() {
         ).join('') +
         `<td class="s">${sp ? `<span class="chip ${cl(pc(sb, sp))}">${f(pc(sb, sp), 1)}%</span>` : '–'}</td></tr>`;
 
+      // Tarugo: linha "RM mesa (%)" (mesmo chip verde/vermelho do ritmo) por turno e para o dia.
+      const chipRM = v => (v == null ? '–' : `<span class="chip ${v >= 100 ? 'g' : 'r'}">${f(v, 1)}%</span>`);
+      const linhaRM = Tr
+        ? `<tr><td>RM mesa (%)</td>${col.map((r, i) => `<td${go(col[i], SX[i], x.m)}>${chipRM(rmMesa(r))}</td>`).join('')}<td class="s">${chipRM(mesaSoma(col.filter(Boolean)))}</td></tr>`
+        : '';
+
       // Barras de planejado x bruto de cada turno.
       const barras = SX.map(
         (s, i) =>
@@ -135,7 +141,7 @@ function repHtml() {
       // ---- Cartão final da máquina ----
       return (
         `<div class="card${tem.length || canNew() ? ' go' : ''}"${tem.length ? ` data-act="open" data-id="${tem[0].id}"${tem.length > 1 ? ` data-ids="${tem.map(r => r.id).join(',')}"` : ''} title="Abrir o apontamento"` : canNew() ? ` data-act="new" data-k="${d}||${x.m}" title="Sem apontamento: registrar agora"` : ''}><div class="ch">${x.m} · ${x.p}</div>` +
-        `<div class="tw"><table>${thead}<tbody>${linhaPlan}${linhaBruta}${linhaRitmo}${det}</tbody></table></div>` +
+        `<div class="tw"><table>${thead}<tbody>${linhaPlan}${linhaBruta}${linhaRitmo}${linhaRM}${det}</tbody></table></div>` +
         `<div class="cg">${barras}</div>${oc}</div>`
       );
     })
@@ -144,6 +150,6 @@ function repHtml() {
   return (
     `<div class="rep">${out}</div>` +
     `<p class="note">Data do relatório: ${fmt(d)}/${d.slice(0, 4)}. Ritmo = bruta ÷ planejada. ` +
-    `Verde: igual ou acima de 100%. Vermelho: abaixo de 100%.</p>`
+    `RM mesa (Tarugo) = peças vazadas ÷ capacidade da mesa pela bitola (6 = 140 · 7 a 9 = 84 · 10 = 54). Verde: igual ou acima de 100%. Vermelho: abaixo de 100%.</p>`
   );
 }

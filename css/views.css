@@ -570,3 +570,10 @@ i.rd {
   font-size: 16px;
   color: var(--mut);
 }
+.rmh {
+  margin: 14px 0 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line2);
+  font-size: 13px;
+  font-weight: 700;
+}
