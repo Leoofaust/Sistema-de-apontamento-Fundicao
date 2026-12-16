@@ -83,6 +83,7 @@ function pdfMaquina(x, d) {
     `<tr><td class="lb">${Tr ? 'Carga planejada' : 'Produção planejada (t)'}</td>${P.map((v, i) => `<td>${col[i] ? n1(v, n) : ''}</td>`).join('')}<td class="s">${n1(sp, n)}</td></tr>` +
     `<tr><td class="lb">${Tr ? 'Carga bruta' : 'Produção bruta (t)'}</td>${B.map((v, i) => `<td>${col[i] ? n1(v, n) : ''}</td>`).join('')}<td class="s">${n1(sb, n)}</td></tr>` +
     `<tr><td class="lb">Média ritmo (%)</td>${ritmo}<td class="s ${cl(sb, sp)}">${rt(sb, sp)}</td></tr>` +
+    (Tr ? `<tr><td class="lb">RM mesa (%)</td>${col.map((r, i) => `<td class="${rmMesa(r) == null ? '' : rmMesa(r) >= 100 ? 'g' : 'r'}">${rmMesa(r) == null ? '' : n1(rmMesa(r), 1) + '%'}</td>`).join('')}<td class="s">${mesaSoma(col.filter(Boolean)) == null ? '–' : n1(mesaSoma(col.filter(Boolean)), 1) + '%'}</td></tr>` : '') +
     `</tbody></table>` +
     pdfGrafico(P, B, n) +
     `<table class="pr det"><colgroup><col style="width:31%"><col><col><col><col></colgroup><thead><tr><th class="lb">Detalhes</th>${SH.map(s => `<th>${s}</th>`).join('')}<th></th></tr></thead><tbody>${pdfDetalhe(x, col)}</tbody></table>` +

@@ -118,7 +118,13 @@ function lsRead() {
       if (g('.lgo')) x.op = g('.lgo').value;
       if (g('.lgbt')) x.bt = g('.lgbt').value;
       if (g('.lgcp')) x.cp = g('.lgcp').value;
-      if (g('.lgpb')) x.pb = g('.lgpb').value;
+      if (g('.lgpb')) {
+        // Peso bruto automático: fator da bitola × comprimento × peças vazadas
+        const pb = pesoBruto(x.bt, x.cp, x.q);
+        g('.lgpb').value = x.pb = pb == null ? '' : String(pb);
+        const lb = g('.lgpb').closest('label');
+        if (lb) lb.dataset.tip = pesoTip(x.bt, x.cp, x.q);
+      }
     });
     const ok = LST[k].filter(x => x.n && x.n != '__new' && !x.nw);
     if (k == 'pernas_v')
@@ -187,6 +193,7 @@ function lsDraw(k) {
     // A liga aceita texto livre (com sugestão das ligas da máquina) ou escolha na lista ao lado; liga nova é incluída ao salvar.
     const base = ligasDe(m);
     box.innerHTML =
+      `<datalist id="dl_bitola">${[6, 7, 8, 9, 10].map(b => `<option value="${b}">`).join('')}</datalist>` +
       `<datalist id="dl_ligas_t">${base.map(o => `<option value="${esc(o)}">`).join('')}</datalist>` +
       LST[k]
       .map(
@@ -197,9 +204,9 @@ function lsDraw(k) {
           `<select class="lgp" aria-label="Escolher liga da lista" ${base.length ? '' : 'disabled'}><option value="">▾</option>${base.map(o => `<option>${esc(o)}</option>`).join('')}</select></div><span class="lgh" hidden></span></label>` +
           `<label>Peças vazadas<input class="lgq" type="number" step="1" min="0" placeholder="Peças" aria-label="Peças vazadas" value="${esc(x.q)}"></label>`+
           `<label>OP<input class="lgo" maxlength="30" placeholder="OP" aria-label="OP" value="${esc(x.op)}"></label>` +
-          `<label>Bitola<input class="lgbt" maxlength="20" placeholder="Bitola" aria-label="Bitola" value="${esc(x.bt)}"></label>` +
+          `<label>Bitola<input class="lgbt" maxlength="20" list="dl_bitola" autocomplete="off" placeholder="Bitola" aria-label="Bitola" value="${esc(x.bt)}"></label>` +
           `<label>Comprimento<input class="lgcp" type="number" step="any" min="0" placeholder="Comprimento" aria-label="Comprimento" value="${esc(x.cp)}"></label>` +
-          `<label>Peso bruto<input class="lgpb" type="number" step="any" min="0" placeholder="Peso bruto" aria-label="Peso bruto" value="${esc(x.pb)}"></label></div>`
+          `<label class="tipw" data-tip="${esc(pesoTip(x.bt, x.cp, x.q))}">Peso bruto (kg)<input class="lgpb" type="text" readonly tabindex="-1" placeholder="Automático" title="Calculado: fator da bitola × comprimento × peças vazadas" aria-label="Peso bruto, calculado automaticamente" value="${esc(x.pb)}"></label></div>`
       )
         .join('');
     box.querySelectorAll('.lgrow').forEach(lgHint);
@@ -321,6 +328,18 @@ function live() {
       : `<div class="big ${x >= 100 ? 'g' : 'r'}">${n1(x)}%</div>` +
         bar('Ritmo', x, 140, x >= 100 ? 'gd' : 'rd', '', (100 / 140) * 100) +
         `<p class="note">${n1(bruta(t), n)} de ${n1(plan(t), n)} ${u}. ${x >= 100 ? 'Igual ou acima de 100%: executou mais que o planejado.' : 'Abaixo de 100%: executou abaixo do planejado.'}</p>`;
+  // Tarugo: RM da mesa previsto (mesmo formato do ritmo: percentual, barra e explicação).
+  if (p == T) {
+    const rm = rmMesa(t),
+      cs = ctArr(t).filter(c => mesaCarga(c) != null);
+    $('lv').innerHTML +=
+      `<h4 class="rmh">RM da mesa</h4>` +
+      (rm == null
+        ? '<p class="note">Informe a bitola (6 a 10) e as peças vazadas para calcular o RM da mesa.</p>'
+        : `<div class="tipw" tabindex="0" data-tip="${esc(rmTip(cs))}"><div class="big ${rm >= 100 ? 'g' : 'r'}">${n1(rm)}%</div>` +
+          bar('RM mesa', rm, 140, rm >= 100 ? 'gd' : 'rd', '', (100 / 140) * 100) + '</div>' +
+          `<p class="note">${cs.reduce((a, c) => a + +c.pecas, 0)} peças vazadas de ${cs.reduce((a, c) => a + mesaCap(c), 0)} possíveis na mesa (${cs.length} ${cs.length == 1 ? 'carga' : 'cargas'}). ${rm >= 100 ? 'Igual ou acima de 100%.' : 'Abaixo de 100%.'}</p>`);
+  }
   // obsOk = observações obrigatórias preenchidas (forno não limpo ou equipamento irregular exigem observação).
   const obsOk =
     !Array.from({length: nf}, (_, i) => i).some(i => val('f' + i + 's') == 'Não' && !val('f' + i + 'o')) &&
