@@ -44,10 +44,10 @@ function draw() {
   $('sendbtn').hidden = !canNew();
   $('membtn').hidden = role() != 'mestre';
   view();
-  decorar();
   window.scrollTo(0, 0);
 }
 // Chama a função que desenha a tela atual. Cada uma está em js/views/.
 function view() {
   ({list: vHome, det: vDet, form: vForm, rep: vReg, ins: vIns, est: vEst, mem: vMem})[pg]();
+  decorar(); // ícones dos títulos e botões (também quando só a tela é redesenhada, como ao filtrar)
 }
