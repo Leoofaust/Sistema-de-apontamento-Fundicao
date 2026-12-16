@@ -124,9 +124,9 @@ function repHtml() {
         `<td class="s">${sp ? `<span class="chip ${cl(pc(sb, sp))}">${f(pc(sb, sp), 1)}%</span>` : '–'}</td></tr>`;
 
       // Tarugo: linha "RM mesa (%)" (mesmo chip verde/vermelho do ritmo) por turno e para o dia.
-      const chipRM = v => (v == null ? '–' : `<span class="chip ${v >= 100 ? 'g' : 'r'}">${f(v, 1)}%</span>`);
-      const linhaRM = Tr
-        ? `<tr><td>RM mesa (%)</td>${col.map((r, i) => `<td${go(col[i], SX[i], x.m)}>${chipRM(rmMesa(r))}</td>`).join('')}<td class="s">${chipRM(mesaSoma(col.filter(Boolean)))}</td></tr>`
+      const chipRM = v => (v == null ? '–' : `<span class="chip ${rmCor(x.p, v)}">${f(v, 1)}%</span>`);
+      const linhaRM = temRM(x.p)
+        ? `<tr><td>${Tr ? 'RM mesa (%)' : 'RM (%)'}</td>${col.map((r, i) => `<td${go(col[i], SX[i], x.m)}>${chipRM(rmDe(r))}</td>`).join('')}<td class="s">${chipRM(rmDeSoma(col.filter(Boolean)))}</td></tr>`
         : '';
 
       // Barras de planejado x bruto de cada turno.
@@ -150,6 +150,7 @@ function repHtml() {
   return (
     `<div class="rep">${out}</div>` +
     `<p class="note">Data do relatório: ${fmt(d)}/${d.slice(0, 4)}. Ritmo = bruta ÷ planejada. ` +
-    `RM mesa (Tarugo) = peças vazadas ÷ capacidade da mesa pela bitola (6 = 140 · 7 a 9 = 84 · 10 = 54). Verde: igual ou acima de 100%. Vermelho: abaixo de 100%.</p>`
+    `RM mesa (Tarugo) = peças vazadas ÷ capacidade da mesa pela bitola (6 = 140 · 7 a 9 = 84 · 10 = 54). Verde: igual ou acima de 100%. Vermelho: abaixo de 100%. ` +
+    `RM (Vergalhão) = produção ÷ (produção + rejeição, setup, escória, bloco, rolinho, barra, picotado e retrabalho).</p>`
   );
 }

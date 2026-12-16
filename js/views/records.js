@@ -26,7 +26,7 @@ function rows(dl) {
           if (r) {
             if (!flt.q || (r.op + ' ' + r.ocpv).toLowerCase().includes(flt.q.toLowerCase()))
               out.push({r, date: d, shift: SH[s], mach: x.m, op: r.op});
-          } else if (!flt.q && endOf(d, s) <= now) out.push({date: d, shift: SH[s], mach: x.m, op: ''});
+          } else if (!flt.q && libOf(d, s) <= now) out.push({date: d, shift: SH[s], mach: x.m, op: ''});
         });
       }
     });

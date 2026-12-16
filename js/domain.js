@@ -52,6 +52,35 @@ const rmTip = list => {
     k = c.reduce((a, x) => a + mesaCap(x), 0);
   return c.length == 1 ? `${br(p)} peças ÷ ${br(k)} (capacidade da bitola ${bitolaNum(c[0].bitola)}) = ${br((p / k) * 100, 1)}%` : `(${c.map(x => br(x.pecas)).join(' + ')}) ÷ (${c.map(mesaCap).join(' + ')}) = ${br((p / k) * 100, 1)}%`;
 };
+// RM do Vergalhão: produção ÷ (produção + rejeição + setup + escória + bloco + rolinho + barra + picotado + retrabalho).
+// A produção é a "Produção bruta (t)" e as perdas são as 8 pernas do RM. Sem produção e sem perdas: sem cálculo.
+const pernasSoma = r => PERNAS.reduce((a, [, k]) => a + (+r[k] || 0), 0);
+const rmVerSoma = list => {
+  const f = list.filter(r => r && r.proc == V),
+    b = f.reduce((a, r) => a + bruta(r), 0),
+    p = f.reduce((a, r) => a + pernasSoma(r), 0);
+  return b + p > 0 ? (b / (b + p)) * 100 : null;
+};
+const rmVer = r => (r && r.proc == V ? rmVerSoma([r]) : null);
+const rmVerTip = list => {
+  const f = list.filter(r => r && r.proc == V),
+    b = f.reduce((a, r) => a + bruta(r), 0),
+    p = f.reduce((a, r) => a + pernasSoma(r), 0);
+  return b + p > 0 ? `${br(b, 2)} t ÷ (${br(b, 2)} t + ${br(p, 2)} t de pernas) = ${br((b / (b + p)) * 100, 1)}%` : '';
+};
+// RM do processo (Tarugo = mesa, Vergalhão = pernas): de um registro, de vários (turno/dia) e o texto do cálculo.
+const temRM = proc => proc == T || proc == V;
+const rmDe = r => (r ? (r.proc == T ? rmMesa(r) : r.proc == V ? rmVer(r) : null) : null);
+const rmDeSoma = list => {
+  const f = list.filter(Boolean);
+  return !f.length ? null : f[0].proc == T ? mesaSoma(f) : f[0].proc == V ? rmVerSoma(f) : null;
+};
+const rmTipDe = list => {
+  const f = list.filter(Boolean);
+  return !f.length ? '' : f[0].proc == T ? rmTip(f.flatMap(ctArr)) : rmVerTip(f);
+};
+// Verde/vermelho (100%) só no Tarugo; no Vergalhão o RM nunca passa de 100%, então a cor fica neutra.
+const rmCor = (proc, v) => (proc == V ? '' : v >= 100 ? 'g' : 'r');
 const mesaCap = x => MESA_CAP[bitolaNum(x.bitola)] || null;
 const mesaCarga = x => (mesaCap(x) && x.pecas != null && x.pecas !== '' ? (+x.pecas / mesaCap(x)) * 100 : null);
 // RM da mesa de vários apontamentos (turno, dia): soma das peças ÷ soma das capacidades das cargas com bitola e peças.

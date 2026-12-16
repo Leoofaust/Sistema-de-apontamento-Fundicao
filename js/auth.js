@@ -152,6 +152,9 @@ if (SB) {
 
 // ===== Modo demonstração =====
 if (!SB) {
+  // Os avisos do protótipo começam escondidos no HTML e só aparecem aqui (evita piscar no modo com banco).
+  $('demo').hidden = false;
+  $('demopill').hidden = false;
   $('f-login').onsubmit = e => {
     e.preventDefault();
     const em = $('le').value.trim().toLowerCase(),

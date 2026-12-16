@@ -46,23 +46,26 @@ function charts(r) {
       )
       .join('') +
     `<div class="leg"><span>A linha marca 100%.</span></div>`;
-  // Tarugo: RM da mesa do turno e diário da máquina (mesmo formato do ritmo).
-  if (r.proc == T) {
-    const rm = rmMesa(r),
+  // Tarugo (mesa) e Vergalhão (produção ÷ produção + pernas): RM do turno e diário da máquina (mesmo formato do ritmo).
+  if (temRM(r.proc)) {
+    const tg = r.proc == T,
+      rm = rmDe(r),
+      mx = tg ? 140 : 100,
+      kc = v => rmCor(r.proc, v),
       dm = [4, 3, 2, 1, 0].map(k => {
         const ds = iso(day(k));
-        return {ds, v: mesaSoma(recs.filter(y => y.mach == r.mach && y.date == ds))};
+        return {ds, v: rmDeSoma(recs.filter(y => y.mach == r.mach && y.date == ds))};
       });
     c +=
-      `<h3>RM da mesa do turno</h3>` +
+      `<h3>${tg ? 'RM da mesa do turno' : 'RM do turno'}</h3>` +
       (rm == null
-        ? '<p class="note">Sem cálculo: informe a bitola (6 a 10) e as peças vazadas de cada carga.</p>'
-        : `<div class="who tipw" tabindex="0" data-tip="${esc(rmTip(ctArr(r)))}"><div class="big ${rm >= 100 ? 'g' : 'r'}">${n1(rm)}%</div><p class="note">Peças vazadas ÷ capacidade da mesa para a bitola (6 = 140 · 7 a 9 = 84 · 10 = 54 peças).</p></div>`) +
-      `<h3>RM da mesa diário da máquina</h3>` +
+        ? `<p class="note">${tg ? 'Sem cálculo: informe a bitola (6 a 10) e as peças vazadas de cada carga.' : 'Sem cálculo: informe a produção bruta e as pernas do RM.'}</p>`
+        : `<div class="who tipw" tabindex="0" data-tip="${esc(rmTipDe([r]))}"><div class="big ${kc(rm)}">${n1(rm)}%</div><p class="note">${tg ? 'Peças vazadas ÷ capacidade da mesa para a bitola (6 = 140 · 7 a 9 = 84 · 10 = 54 peças).' : 'Produção ÷ (produção + rejeição, setup, escória, bloco, rolinho, barra, picotado e retrabalho).'}</p></div>`) +
+      `<h3>${tg ? 'RM da mesa diário da máquina' : 'RM diário da máquina'}</h3>` +
       dm
-        .map(d => (d.v == null ? bar(fmt(d.ds), 0, 140, 'p', '–') : bar(fmt(d.ds), d.v, 140, d.v >= 100 ? 'gd' : 'rd', n1(d.v) + '%', (100 / 140) * 100)))
+        .map(d => (d.v == null ? bar(fmt(d.ds), 0, mx, 'p', '–') : bar(fmt(d.ds), d.v, mx, kc(d.v) == 'g' ? 'gd' : kc(d.v) == 'r' ? 'rd' : 'b', n1(d.v) + '%', tg ? (100 / 140) * 100 : undefined)))
         .join('') +
-      `<div class="leg"><span>A linha marca 100%.</span></div>`;
+      (tg ? `<div class="leg"><span>A linha marca 100%.</span></div>` : '');
   }
   // Lingote: produção de cada liga informada.
   if (r.proc == LI) {
