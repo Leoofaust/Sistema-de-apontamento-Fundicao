@@ -31,6 +31,13 @@ const bitolaNum = v => {
   const m = String(v ?? '').replace(',', '.').match(/\d+(\.\d+)?/);
   return m ? +m[0] : null;
 };
+// Peso bruto da carga (kg) = fator da bitola × comprimento (mm) × peças vazadas. Bitolas 6 a 10; sem os 3 dados, fica em branco.
+const PESO_FATOR = {6: 0.049252, 7: 0.067037, 8: 0.087559, 9: 0.110817, 10: 0.136811};
+const pesoBruto = (bitola, comp, pecas) => {
+  const f = PESO_FATOR[bitolaNum(bitola)],
+    v = f * +comp * +pecas;
+  return f && comp !== '' && pecas !== '' && comp != null && pecas != null && v > 0 ? Math.round(v * 1000) / 1000 : null;
+};
 const mesaCap = x => MESA_CAP[bitolaNum(x.bitola)] || null;
 const mesaCarga = x => (mesaCap(x) && x.pecas != null && x.pecas !== '' ? (+x.pecas / mesaCap(x)) * 100 : null);
 // RM da mesa de vários apontamentos (turno, dia): soma das peças ÷ soma das capacidades das cargas com bitola e peças.

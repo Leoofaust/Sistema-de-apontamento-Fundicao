@@ -118,7 +118,11 @@ function lsRead() {
       if (g('.lgo')) x.op = g('.lgo').value;
       if (g('.lgbt')) x.bt = g('.lgbt').value;
       if (g('.lgcp')) x.cp = g('.lgcp').value;
-      if (g('.lgpb')) x.pb = g('.lgpb').value;
+      if (g('.lgpb')) {
+        // Peso bruto automático: fator da bitola × comprimento × peças vazadas
+        const pb = pesoBruto(x.bt, x.cp, x.q);
+        g('.lgpb').value = x.pb = pb == null ? '' : String(pb);
+      }
     });
     const ok = LST[k].filter(x => x.n && x.n != '__new' && !x.nw);
     if (k == 'pernas_v')
@@ -200,7 +204,7 @@ function lsDraw(k) {
           `<label>OP<input class="lgo" maxlength="30" placeholder="OP" aria-label="OP" value="${esc(x.op)}"></label>` +
           `<label>Bitola<input class="lgbt" maxlength="20" list="dl_bitola" autocomplete="off" placeholder="Bitola" aria-label="Bitola" value="${esc(x.bt)}"></label>` +
           `<label>Comprimento<input class="lgcp" type="number" step="any" min="0" placeholder="Comprimento" aria-label="Comprimento" value="${esc(x.cp)}"></label>` +
-          `<label>Peso bruto<input class="lgpb" type="number" step="any" min="0" placeholder="Peso bruto" aria-label="Peso bruto" value="${esc(x.pb)}"></label></div>`
+          `<label>Peso bruto (kg)<input class="lgpb" type="text" readonly tabindex="-1" placeholder="Automático" title="Calculado: fator da bitola × comprimento × peças vazadas" aria-label="Peso bruto, calculado automaticamente" value="${esc(x.pb)}"></label></div>`
       )
         .join('');
     box.querySelectorAll('.lgrow').forEach(lgHint);
