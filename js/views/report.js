@@ -110,7 +110,7 @@ function repHtml() {
 
       // Linha "bruta": valores por turno + total.
       const linhaBruta =
-        `<tr><td>${Tr ? 'Carga bruta' : 'Produção bruta (t)'}</td>` +
+        `<tr><td>${Tr ? 'Carga real' : 'Produção real (t)'}</td>` +
         `${B.map((v, i) => `<td${go(col[i], SX[i], x.m)}>${f(v, n)}</td>`).join('')}<td class="s">${f(sb, n)}</td></tr>`;
 
       // Linha "média ritmo": chip verde/vermelho por turno e para o total.
@@ -134,7 +134,7 @@ function repHtml() {
         (s, i) =>
           `<div class="sh${col[i] ? ' go' : ''}"${go(col[i], SX[i], x.m)}><div class="cap">${s}${col[i] ? ' <span class="ver">ver turno ›</span>' : ''}</div>` +
           bar('Plan.', P[i] || 0, mx, 'p', f(P[i] || 0, n)) +
-          bar('Bruto', B[i] || 0, mx, 'b', f(B[i] || 0, n)) +
+          bar('Real', B[i] || 0, mx, 'b', f(B[i] || 0, n)) +
           `</div>`
       ).join('');
 
@@ -149,7 +149,7 @@ function repHtml() {
 
   return (
     `<div class="rep">${out}</div>` +
-    `<p class="note">Data do relatório: ${fmt(d)}/${d.slice(0, 4)}. Ritmo = bruta ÷ planejada. ` +
+    `<p class="note">Data do relatório: ${fmt(d)}/${d.slice(0, 4)}. Ritmo = real ÷ planejada. ` +
     `RM mesa (Tarugo) = peças vazadas ÷ capacidade da mesa pela bitola (6 = 140 · 7 a 9 = 84 · 10 = 54). Verde: igual ou acima de 100%. Vermelho: abaixo de 100%. ` +
     `RM (Vergalhão) = produção ÷ (produção + rejeição, setup, escória, bloco, rolinho, barra, picotado e retrabalho).</p>`
   );

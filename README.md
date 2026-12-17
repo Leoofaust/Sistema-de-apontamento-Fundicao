@@ -104,7 +104,7 @@ Mostra quantos turnos foram **realizados**, **pendentes** e **alterados**, o rit
 
 <img src="docs/img/relatorio-dia.png" alt="Relatório do dia" width="860">
 
-Abaixo da grade, o resumo de cada máquina: planejado, bruto, ritmo por turno, cargas, pernas, fornos, empilhadeira e ocorrências. **Clique em qualquer lugar do cartão** para abrir o apontamento do turno. Onde ainda não existe apontamento, o clique abre o formulário já preenchido com a máquina e o dia (para quem pode enviar).
+Abaixo da grade, o resumo de cada máquina: planejado, real, ritmo por turno, cargas, pernas, fornos, empilhadeira e ocorrências. **Clique em qualquer lugar do cartão** para abrir o apontamento do turno. Onde ainda não existe apontamento, o clique abre o formulário já preenchido com a máquina e o dia (para quem pode enviar).
 
 ### Registros e detalhe
 

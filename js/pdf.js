@@ -28,7 +28,7 @@ function pdfGrafico(P, B, n) {
   s += `<line x1="0" y1="${base}" x2="${W}" y2="${base}" stroke="#bbb"/>`;
   s +=
     `<rect x="${W / 2 - 78}" y="${H - 9}" width="7" height="7" fill="#17375e"/><text x="${W / 2 - 68}" y="${H - 2.5}" font-size="8" fill="#333">Planejado</text>` +
-    `<rect x="${W / 2 + 6}" y="${H - 9}" width="7" height="7" fill="#4f90d9"/><text x="${W / 2 + 16}" y="${H - 2.5}" font-size="8" fill="#333">Bruto</text>`;
+    `<rect x="${W / 2 + 6}" y="${H - 9}" width="7" height="7" fill="#4f90d9"/><text x="${W / 2 + 16}" y="${H - 2.5}" font-size="8" fill="#333">Real</text>`;
   return `<svg viewBox="0 0 ${W} ${H}" class="pg">${s}</svg>`;
 }
 
@@ -81,7 +81,7 @@ function pdfMaquina(x, d) {
     `<div class="pm"><div class="pt">${esc(x.m)} · ${esc(x.p)}</div>` +
     `<table class="pr"><colgroup><col style="width:31%"><col><col><col><col></colgroup><thead><tr><th class="lb">Turno</th>${SH.map(s => `<th>${s}</th>`).join('')}<th>Resumo diário</th></tr></thead><tbody>` +
     `<tr><td class="lb">${Tr ? 'Carga planejada' : 'Produção planejada (t)'}</td>${P.map((v, i) => `<td>${col[i] ? n1(v, n) : ''}</td>`).join('')}<td class="s">${n1(sp, n)}</td></tr>` +
-    `<tr><td class="lb">${Tr ? 'Carga bruta' : 'Produção bruta (t)'}</td>${B.map((v, i) => `<td>${col[i] ? n1(v, n) : ''}</td>`).join('')}<td class="s">${n1(sb, n)}</td></tr>` +
+    `<tr><td class="lb">${Tr ? 'Carga real' : 'Produção real (t)'}</td>${B.map((v, i) => `<td>${col[i] ? n1(v, n) : ''}</td>`).join('')}<td class="s">${n1(sb, n)}</td></tr>` +
     `<tr><td class="lb">Média ritmo (%)</td>${ritmo}<td class="s ${cl(sb, sp)}">${rt(sb, sp)}</td></tr>` +
     (Tr ? `<tr><td class="lb">RM mesa (%)</td>${col.map((r, i) => `<td class="${rmMesa(r) == null ? '' : rmMesa(r) >= 100 ? 'g' : 'r'}">${rmMesa(r) == null ? '' : n1(rmMesa(r), 1) + '%'}</td>`).join('')}<td class="s">${mesaSoma(col.filter(Boolean)) == null ? '–' : n1(mesaSoma(col.filter(Boolean)), 1) + '%'}</td></tr>` : '') +
     `</tbody></table>` +
@@ -113,7 +113,7 @@ function pdfRodape() {
     .map(r => `<tr><td>${fmt(r.data)}/${r.data.slice(0, 4)}</td><td>${r.n}</td><td class="lb">${esc(r.desc || '')}</td><td>${esc(r.resp || '')}</td></tr>`)
     .join('');
   return (
-    `<div class="leg2"><b>Ritmo</b> = bruta ÷ planejada · <span class="g">Igual ou acima de 100%: executou mais que o planejado</span> · <span class="r">Abaixo de 100%: executou abaixo do planejado</span></div>` +
+    `<div class="leg2"><b>Ritmo</b> = real ÷ planejada · <span class="g">Igual ou acima de 100%: executou mais que o planejado</span> · <span class="r">Abaixo de 100%: executou abaixo do planejado</span></div>` +
     `<table class="pr rv"><thead><tr><th>Data</th><th>Revisão</th><th>Histórico de revisões - Descrição</th><th>Responsável</th></tr></thead><tbody>${rv}</tbody></table>` +
     `<table class="pr as"><tr><td>Elaborador:<br>&nbsp;</td><td>Verificador:<br>&nbsp;</td><td>Aprovador:<br>&nbsp;</td></tr></table>`
   );

@@ -32,7 +32,7 @@ function charts(r) {
     dr
       .map(
         (y, i) =>
-          `<div class="sh ${SH[i] == r.shift ? 'cur' : ''}"><div class="cap">${SH[i]}</div>${y ? bar('Plan.', plan(y), mx, 'p', n1(plan(y), n)) + bar('Bruto', bruta(y), mx, 'b', n1(bruta(y), n)) : '<div class="note">Sem apontamento</div>'}</div>`
+          `<div class="sh ${SH[i] == r.shift ? 'cur' : ''}"><div class="cap">${SH[i]}</div>${y ? bar('Plan.', plan(y), mx, 'p', n1(plan(y), n)) + bar('Real', bruta(y), mx, 'b', n1(bruta(y), n)) : '<div class="note">Sem apontamento</div>'}</div>`
       )
       .join('');
   // Barras do ritmo diário da máquina (marcador na meta de 100%).
@@ -59,7 +59,7 @@ function charts(r) {
     c +=
       `<h3>${tg ? 'RM da mesa do turno' : 'RM do turno'}</h3>` +
       (rm == null
-        ? `<p class="note">${tg ? 'Sem cálculo: informe a bitola (6 a 10) e as peças vazadas de cada carga.' : 'Sem cálculo: informe a produção bruta e as pernas do RM.'}</p>`
+        ? `<p class="note">${tg ? 'Sem cálculo: informe a bitola (6 a 10) e as peças vazadas de cada carga.' : 'Sem cálculo: informe a produção real e as pernas do RM.'}</p>`
         : `<div class="who tipw" tabindex="0" data-tip="${esc(rmTipDe([r]))}"><div class="big ${kc(rm)}">${n1(rm)}%</div><p class="note">${tg ? 'Peças vazadas ÷ capacidade da mesa para a bitola (6 = 140 · 7 a 9 = 84 · 10 = 54 peças).' : 'Produção ÷ (produção + rejeição, setup, escória, bloco, rolinho, barra, picotado e retrabalho).'}</p></div>`) +
       `<h3>${tg ? 'RM da mesa diário da máquina' : 'RM diário da máquina'}</h3>` +
       dm
@@ -101,7 +101,7 @@ function detCard(r, multi) {
   // L = HTML da coluna esquerda, montado por seções: identificação, produção,
   // fornos, empilhadeira, ocorrências e histórico de alterações.
   let L = `<div class="grid2">${p('Data', fmt(r.date) + '/' + r.date.slice(0, 4))}${p('Turno', r.shift)}${p('Máquina', r.mach)}${p('Processo', r.proc)}${p('Operador', r.op)}${p('Registrado em', new Date(r.created).toLocaleString('pt-BR'))}</div>`;
-  L += `<h3>Produção</h3><div class="grid2">${p(r.proc == T ? 'Carga planejada' : 'Produção planejada (t)', n1(plan(r), n))}${p(r.proc == T ? 'Carga bruta' : 'Produção bruta (t)', n1(bruta(r), n))}`;
+  L += `<h3>Produção</h3><div class="grid2">${p(r.proc == T ? 'Carga planejada' : 'Produção planejada (t)', n1(plan(r), n))}${p(r.proc == T ? 'Carga real' : 'Produção real (t)', n1(bruta(r), n))}`;
   if (r.proc == T)
     L += ctArr(r).length
       ? ctArr(r).map((x, i) => p('Carga ' + (i + 1), ctTxt(x), 1)).join('')
