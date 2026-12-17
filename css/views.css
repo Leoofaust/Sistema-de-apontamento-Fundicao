@@ -844,3 +844,17 @@ body.rc-aberto {
     min-width: 68px;
   }
 }
+/* Cartões um pouco maiores. */
+.rep {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr));
+}
+.rep .rc {
+  --rch: 380px;
+}
+.rc .tw th,
+.rc .tw td {
+  padding: 10px 8px;
+}
+.rc .tw table {
+  font-size: 14px;
+}
