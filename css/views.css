@@ -588,7 +588,7 @@ i.rd {
   font-size: 13px;
   font-weight: 700;
 }
-input.lgpb[readonly]{background:var(--bg2,#f1f3f7);color:var(--ink,inherit);font-weight:600;cursor:default}
+input.lgpb[readonly]{background:var(--sunk);color:var(--ink);border-color:var(--line);font-weight:600;padding-left:8px;padding-right:6px;font-size:13px;font-variant-numeric:tabular-nums;cursor:default;opacity:1;-webkit-text-fill-color:var(--ink)}
 
 /* Cálculo ao passar o mouse ou tocar (peso bruto e RM da mesa). */
 .tipw {
