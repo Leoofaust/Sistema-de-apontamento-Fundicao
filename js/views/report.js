@@ -124,7 +124,7 @@ function repHtml() {
         `<td class="s">${sp ? `<span class="chip ${cl(pc(sb, sp))}">${f(pc(sb, sp), 1)}%</span>` : '–'}</td></tr>`;
 
       // Tarugo: linha "RM mesa (%)" (mesmo chip verde/vermelho do ritmo) por turno e para o dia.
-      const chipRM = v => (v == null ? '–' : `<span class="chip ${rmCor(x.p, v)}">${f(v, 1)}%</span>`);
+      const chipRM = v => (v == null ? '–' : `<span class="chip ${rmCor(x.p, v)}">${f(v, rmDec(x.p))}%</span>`);
       const linhaRM = temRM(x.p)
         ? `<tr><td>${Tr ? 'RM mesa (%)' : 'RM (%)'}</td>${col.map((r, i) => `<td${go(col[i], SX[i], x.m)}>${chipRM(rmDe(r))}</td>`).join('')}<td class="s">${chipRM(rmDeSoma(col.filter(Boolean)))}</td></tr>`
         : '';

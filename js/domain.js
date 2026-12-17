@@ -66,7 +66,16 @@ const rmVerTip = list => {
   const f = list.filter(r => r && r.proc == V),
     b = f.reduce((a, r) => a + bruta(r), 0),
     p = f.reduce((a, r) => a + pernasSoma(r), 0);
-  return b + p > 0 ? `${br(b, 2)} t ÷ (${br(b, 2)} t + ${br(p, 2)} t de pernas) = ${br((b / (b + p)) * 100, 1)}%` : '';
+  return b + p > 0 ? `${br(b, 2)} t ÷ (${br(b, 2)} t + ${br(p, 2)} t de pernas) = ${br((b / (b + p)) * 100, 2)}%` : '';
+};
+// Casas decimais do RM: o dashboard do Vergalhão mostra 2 (ex.: 86,04%); o Tarugo mostra 1.
+const rmDec = proc => (proc == V ? 2 : 1);
+// Peso de cada perna no total, perna ÷ (produção + pernas): são as medidas "RM Rej", "RM Bloco"... do dashboard.
+// O RM do Vergalhão é 100% menos a soma delas.
+const pernasPct = r => {
+  const b = bruta(r),
+    s = pernasSoma(r);
+  return b + s > 0 ? PERNAS.map(([n, k]) => [n, ((+r[k] || 0) / (b + s)) * 100]).filter(([, v]) => v > 0) : [];
 };
 // RM do processo (Tarugo = mesa, Vergalhão = pernas): de um registro, de vários (turno/dia) e o texto do cálculo.
 const temRM = proc => proc == T || proc == V;

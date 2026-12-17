@@ -57,6 +57,7 @@ function pdfVergalhao(d, m) {
     perdaTurno = col.map(r => (r ? PERNAS.reduce((a, [, k]) => a + (+r[k] || 0), 0) : 0)),
     rmDia = rmEst(sb, perdaTurno.reduce((a, b) => a + b, 0)),
     pct = v => (v == null ? '' : n1(v, 1) + '%'),
+    rmPct = v => (v == null ? '' : n1(v, 2) + '%'),
     rv = FORM_VER.revs[FORM_VER.revs.length - 1];
   const dataBr = fmt(d) + '/' + d.slice(0, 4);
 
@@ -87,7 +88,7 @@ function pdfVergalhao(d, m) {
         `<tr>${i == 0 && j == 0 ? `<td class="cv" rowspan="${nc * 4}"><span>Cargas</span></td>` : ''}` +
         `${j == 0 ? `<td class="cn" rowspan="4">${i + 1}</td>` : ''}<td class="cl">${rot}</td>` +
         col.map(r => `<td class="dot">${r && cvArr(r)[i] && cvArr(r)[i][k] != null ? esc(cvArr(r)[i][k]) : ''}</td>`).join('') +
-        `${i == 0 && j == 0 ? `<td class="rmv" rowspan="${nc * 4 + 1}">${pct(rmDia)}</td>` : ''}</tr>`;
+        `${i == 0 && j == 0 ? `<td class="rmv" rowspan="${nc * 4 + 1}">${rmPct(rmDia)}</td>` : ''}</tr>`;
     });
   cg += `<tr class="sq"><td colspan="3" class="cl"><i>Σ Quantidade (t)</i></td>${B.map((v, i) => `<td><b><i>${col[i] ? n1(v, 0) : 0}</i></b></td>`).join('')}</tr></tbody></table>`;
   h += `<div class="pvrow"><div class="pvl">${ind}</div><div class="pvr">${cg}</div></div>`;
@@ -133,7 +134,7 @@ function pdfVergalhao(d, m) {
     `<div class="pvbox">${pvGrafico([...SH, 'Resumo'], [{cor: '#000099', v: [...MP, mp]}, {cor: '#8739c1', v: [...MB, mb]}], 0)}</div></div>` +
     `<div class="pvr"><div class="pvsb">Pernas do RM (acumulado)</div><table class="pvt"><thead><tr><th>Indicador</th>${SH.map(s => `<th>${s}</th>`).join('')}<th>Total</th></tr></thead><tbody>` +
     PERNAS.map(([n], i) => `<tr><td class="lb">${n}</td>${MPe[i].map(v => `<td>${n1(v, 2)}</td>`).join('')}<td class="rs">${n1(MPe[i].reduce((a, b) => a + b, 0), 2)}</td></tr>`).join('') +
-    `</tbody></table><div class="pvrmm"><b>RM do mês</b><span>${pct(rmEst(mb, perdasMes))}</span></div></div></div>`;
+    `</tbody></table><div class="pvrmm"><b>RM do mês</b><span>${rmPct(rmEst(mb, perdasMes))}</span></div></div></div>`;
 
   // ---- Histórico de revisões e assinaturas ----
   h +=
