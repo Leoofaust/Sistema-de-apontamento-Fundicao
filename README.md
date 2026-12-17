@@ -57,7 +57,7 @@ O sistema pode ser **instalado como aplicativo** (veja [No celular](#-no-celular
 
 ## 📝 Enviar um relatório
 
-Toque em **Enviar relatório** no menu. Escolha **processo**, **máquina**, **data** e **turno**; o formulário mostra os campos de cada processo. À direita, o **resumo** mostra o ritmo previsto e as **pendências** (o que ainda falta). Quando tudo estiver certo, toque em **Enviar relatório**.
+Toque em **Apontar relatório** no menu. Escolha **processo**, **máquina**, **data** e **turno**; o formulário mostra os campos de cada processo. À direita, o **resumo** mostra o ritmo previsto e as **pendências** (o que ainda falta). Quando tudo estiver certo, toque em **Apontar relatório**.
 
 - Cada máquina tem **um apontamento por turno e por dia**.
 - A **produção/carga planejada é opcional**. Sem ela, o ritmo não é calculado.

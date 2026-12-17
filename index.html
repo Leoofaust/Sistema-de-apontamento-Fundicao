@@ -15,13 +15,13 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Relatório de turno</title>
 <!-- Ícone da página (aba do navegador e atalho no celular). -->
-<script src="js/tema.js?v=20261217c"></script>
-<link rel="icon" type="image/svg+xml" href="img/favicon.svg?v=20261217c">
-<link rel="icon" type="image/png" href="img/favicon.png?v=20261217c">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=20261217c">
+<script src="js/tema.js?v=20261217d"></script>
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg?v=20261217d">
+<link rel="icon" type="image/png" href="img/favicon.png?v=20261217d">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=20261217d">
 <meta name="theme-color" content="#1b2b9e">
 <!-- Instalar como aplicativo (PWA): manifesto, ícones e ajustes para iPhone. -->
-<link rel="manifest" href="manifest.webmanifest?v=20261217c">
+<link rel="manifest" href="manifest.webmanifest?v=20261217d">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Turno">
@@ -29,13 +29,13 @@
 <!-- Fontes: IBM Plex Sans. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <!-- Estilos, na ordem: cores, base, componentes, telas, login e responsivo (o último vence). -->
-<link rel="stylesheet" href="css/tokens.css?v=20261217c">
-<link rel="stylesheet" href="css/base.css?v=20261217c">
-<link rel="stylesheet" href="css/components.css?v=20261217c">
-<link rel="stylesheet" href="css/views.css?v=20261217c">
-<link rel="stylesheet" href="css/auth.css?v=20261217c">
-<link rel="stylesheet" href="css/responsive.css?v=20261217c">
-<link rel="stylesheet" href="css/print.css?v=20261217c">
+<link rel="stylesheet" href="css/tokens.css?v=20261217d">
+<link rel="stylesheet" href="css/base.css?v=20261217d">
+<link rel="stylesheet" href="css/components.css?v=20261217d">
+<link rel="stylesheet" href="css/views.css?v=20261217d">
+<link rel="stylesheet" href="css/auth.css?v=20261217d">
+<link rel="stylesheet" href="css/responsive.css?v=20261217d">
+<link rel="stylesheet" href="css/print.css?v=20261217d">
 </head>
 <body>
 <!-- ===== TELA DE LOGIN: cena animada à esquerda, formulários (entrar, criar conta, recuperar senha) à direita ===== -->
@@ -194,7 +194,7 @@
  <div class="nv">
   <button data-act="nav" data-p="list"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"/></svg><span>Painel do dia</span></button>
   <button data-act="nav" data-p="rep"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Registros</span></button>
-  <button id="sendbtn" data-act="nav" data-p="form"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 11l7 3 3 7zM10 14L21 3"/></svg><span>Enviar relatório</span></button>
+  <button id="sendbtn" data-act="nav" data-p="form"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 11l7 3 3 7zM10 14L21 3"/></svg><span>Apontar relatório</span></button>
   <button id="membtn" data-act="nav" data-p="mem" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Membros <i class="bdg" id="membadge"></i></span></button>
  </div>
 </nav>
@@ -209,29 +209,29 @@
 
 <!-- Scripts na ordem de dependência: constantes, utilitários, campos, cálculos, dados, estado,
      interface, roteador, telas, login e inicialização. Todos compartilham o escopo global. -->
-<script src="vendor/supabase.js?v=20261217c"></script>
-<script src="js/supabase-config.js?v=20261217c"></script>
-<script src="js/config.js?v=20261217c"></script>
-<script src="js/utils.js?v=20261217c"></script>
-<script src="js/schema.js?v=20261217c"></script>
-<script src="js/domain.js?v=20261217c"></script>
-<script src="js/data.js?v=20261217c"></script>
-<script src="js/state.js?v=20261217c"></script>
-<script src="js/db.js?v=20261217c"></script>
-<script src="js/ui.js?v=20261217c"></script>
-<script src="js/router.js?v=20261217c"></script>
-<script src="js/views/records.js?v=20261217c"></script>
-<script src="js/views/detail.js?v=20261217c"></script>
-<script src="js/views/form.js?v=20261217c"></script>
-<script src="js/views/report.js?v=20261217c"></script>
-<script src="js/pdf-ver.js?v=20261217c"></script>
-<script src="js/pdf.js?v=20261217c"></script>
-<script src="js/views/home.js?v=20261217c"></script>
-<script src="js/views/insights.js?v=20261217c"></script>
-<script src="js/views/stock.js?v=20261217c"></script>
-<script src="js/views/members.js?v=20261217c"></script>
-<script src="js/auth.js?v=20261217c"></script>
-<script src="js/main.js?v=20261217c"></script>
-<script src="js/pwa.js?v=20261217c"></script>
+<script src="vendor/supabase.js?v=20261217d"></script>
+<script src="js/supabase-config.js?v=20261217d"></script>
+<script src="js/config.js?v=20261217d"></script>
+<script src="js/utils.js?v=20261217d"></script>
+<script src="js/schema.js?v=20261217d"></script>
+<script src="js/domain.js?v=20261217d"></script>
+<script src="js/data.js?v=20261217d"></script>
+<script src="js/state.js?v=20261217d"></script>
+<script src="js/db.js?v=20261217d"></script>
+<script src="js/ui.js?v=20261217d"></script>
+<script src="js/router.js?v=20261217d"></script>
+<script src="js/views/records.js?v=20261217d"></script>
+<script src="js/views/detail.js?v=20261217d"></script>
+<script src="js/views/form.js?v=20261217d"></script>
+<script src="js/views/report.js?v=20261217d"></script>
+<script src="js/pdf-ver.js?v=20261217d"></script>
+<script src="js/pdf.js?v=20261217d"></script>
+<script src="js/views/home.js?v=20261217d"></script>
+<script src="js/views/insights.js?v=20261217d"></script>
+<script src="js/views/stock.js?v=20261217d"></script>
+<script src="js/views/members.js?v=20261217d"></script>
+<script src="js/auth.js?v=20261217d"></script>
+<script src="js/main.js?v=20261217d"></script>
+<script src="js/pwa.js?v=20261217d"></script>
 </body>
 </html>

@@ -38,7 +38,7 @@ Central de apontamentos de produção da Fundição. Substitui o envio de relat�
 | **Insights** | Visualização: planejado vs realizado por turno, ritmo por máquina, turno e processo | `js/views/insights.js` |
 | **Registros** | Tabela de apontamentos e pendências (o operador vê só os dele) | `js/views/records.js` |
 | **Detalhe** | Dados do apontamento, gráficos do turno e histórico de alterações (quem, quando, o que mudou) | `js/views/detail.js` |
-| **Enviar relatório** | Formulário de novo apontamento ou edição, com resumo e pendências ao lado | `js/views/form.js` |
+| **Apontar relatório** | Formulário de novo apontamento ou edição, com resumo e pendências ao lado | `js/views/form.js` |
 | **Membros** (só mestre) | Confirma o perfil das contas novas e lista todos os usuários | `js/views/members.js` |
 | **Exportar PDF** | Janela com dia, processo e máquinas, prévia e exportação | `js/pdf.js`, `js/pdf-ver.js`, `css/print.css` |
 

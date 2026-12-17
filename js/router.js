@@ -33,7 +33,7 @@ function draw() {
   $('tabt').textContent = {
     list: 'Relatório de turno',
     det: grp && grp.length > 1 ? 'Apontamentos do turno' : 'Detalhe do apontamento',
-    form: edit ? 'Editar relatório' : 'Enviar relatório',
+    form: edit ? 'Editar relatório' : 'Apontar relatório',
     rep: 'Registros',
     ins: 'Dashboard',
     est: 'Atualizar estoque',
