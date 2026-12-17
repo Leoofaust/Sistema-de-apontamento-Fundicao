@@ -5,7 +5,13 @@
    barras de planejado x bruto e as ocorrências. Respeita os filtros de
    processo, máquina e turno, e o dia escolhido (repDay).
    ========================================================================== */
+// Versão completa de cada cartão (aberta ao tocar no cartão), indexada pela máquina. Preenchida por repHtml().
+const repFull = {};
+// Botão que vira o cartão (alternativa a segurar o clique, útil no teclado).
+const RC_VIRAR =
+  '<button type="button" class="rcb" data-act="rcflip" aria-label="Virar o cartão" title="Virar o cartão"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>';
 function repHtml() {
+  Object.keys(repFull).forEach(k => delete repFull[k]);
   const SX = flt.s ? [flt.s] : SH; // turnos exibidos (todos ou só o filtrado)
   const d = repDay(); // dia do relatório
   const f = (v, n) => (v == null ? '' : n1(v, n)); // formata número (vazio se nulo)
@@ -138,11 +144,20 @@ function repHtml() {
           `</div>`
       ).join('');
 
-      // ---- Cartão final da máquina ----
+      // ---- Cartão da máquina: frente (resumo), verso (continuação) e versão completa ----
+      const titulo = `${x.m} · ${x.p}`,
+        tab = corpo => `<div class="tw"><table>${thead}<tbody>${corpo}</tbody></table></div>`,
+        resumo = linhaPlan + linhaBruta + linhaRitmo + linhaRM;
+      repFull[x.m] =
+        `<div class="ch">${titulo}<button type="button" class="rcb" data-act="rcclose" aria-label="Fechar" title="Fechar">×</button></div>` +
+        tab(resumo + det) +
+        `<div class="cg">${barras}</div>${oc}`;
       return (
-        `<div class="card${tem.length || canNew() ? ' go' : ''}"${tem.length ? ` data-act="open" data-id="${tem[0].id}"${tem.length > 1 ? ` data-ids="${tem.map(r => r.id).join(',')}"` : ''} title="Abrir o apontamento"` : canNew() ? ` data-act="new" data-k="${d}||${x.m}" title="Sem apontamento: registrar agora"` : ''}><div class="ch">${x.m} · ${x.p}</div>` +
-        `<div class="tw"><table>${thead}<tbody>${linhaPlan}${linhaBruta}${linhaRitmo}${linhaRM}${det}</tbody></table></div>` +
-        `<div class="cg">${barras}</div>${oc}</div>`
+        `<div class="rc" data-act="rcexp" data-m="${esc(x.m)}" tabindex="0" role="button" aria-label="${esc(titulo)}: abrir completo. Segure para virar." title="Toque: ver completo · Segure: virar">` +
+        `<div class="rc-in">` +
+        `<div class="card rc-f"><div class="ch">${titulo}${RC_VIRAR}</div>${tab(resumo)}<p class="rch">Toque para ver completo · segure para virar</p></div>` +
+        `<div class="card rc-b"><div class="ch">${titulo} · continuação${RC_VIRAR}</div><div class="rc-s">${tab(det)}<div class="cg">${barras}</div>${oc}</div></div>` +
+        `</div></div>`
       );
     })
     .join('');

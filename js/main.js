@@ -18,7 +18,10 @@ document.addEventListener('click', e => {
   } else if (t.act == 'nav') {
     if (t.p == 'form' && !canNew()) return toast('Seu perfil é somente de consulta.');
     go(t.p);
-  } else if (t.act == 'open') go('det', {sel: +t.id, grp: t.ids ? t.ids.split(',').map(Number) : null});
+  } else if (t.act == 'rcexp') rcExpandir(t.m);
+  else if (t.act == 'rcflip') rcVirar(a.closest('.rc'));
+  else if (t.act == 'rcclose') rcFechar();
+  else if (t.act == 'open') go('det', {sel: +t.id, grp: t.ids ? t.ids.split(',').map(Number) : null});
   else if (t.act == 'new') {
     if (!canNew()) return toast('Seu perfil é somente de consulta.');
     const k = t.k.split('|');
@@ -127,7 +130,7 @@ $('view').addEventListener('input', e => {
 });
 // Teclado: Enter abre a linha selecionada; Esc volta do detalhe para o painel.
 document.addEventListener('keydown', e => {
-  if (e.key == 'Enter' && e.target.matches('tr[data-act]')) e.target.click();
+  if (e.key == 'Enter' && e.target.matches('tr[data-act],.rc')) e.target.click();
   if (e.key == 'Escape' && pg == 'det') go('list');
 });
 // Início: mostra a tela de login.
