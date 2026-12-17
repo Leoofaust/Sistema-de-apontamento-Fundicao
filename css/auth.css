@@ -681,8 +681,11 @@
   opacity: 0;
   animation: ok 10s linear infinite;
 }
-.scene .arm {
-  animation: tipa 0.5s steps(1) infinite;
+.scene .dedo {
+  animation: dedo 0.5s steps(1) infinite;
+}
+.scene .d2 {
+  animation-delay: -0.25s;
 }
 .scene .key {
   animation: tecla 0.5s steps(1) infinite;
@@ -743,7 +746,7 @@
     opacity: 0;
   }
 }
-@keyframes tipa {
+@keyframes dedo {
   0% {
     transform: translateY(0);
   }
