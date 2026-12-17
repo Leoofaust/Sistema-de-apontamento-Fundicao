@@ -20,6 +20,36 @@ function authMsg(t, ok) {
   const e = $('amsg');
   e.textContent = t;
   e.className = 'amsg' + (ok ? ' ok' : '');
+  authFim();
+}
+// Carregando o login: dentro do botão, uma gota de metal enche a lingoteira e o texto muda a cada etapa (a animação não reinicia entre etapas).
+const AUTH_LOADER =
+  '<svg class="ldr" viewBox="0 0 20 12" width="48" height="29" shape-rendering="crispEdges" aria-hidden="true">' +
+  '<rect class="mold" x="2" y="4" width="16" height="1"/><rect class="mold" x="2" y="4" width="1" height="6"/><rect class="mold" x="17" y="4" width="1" height="6"/><rect class="mold" x="2" y="9" width="16" height="1"/>' +
+  '<rect class="liq" x="3" y="5" width="14" height="4"/><rect class="drop" x="9" y="0" width="2" height="2"/></svg><span></span>';
+function authLoad(t) {
+  const f = $('f-login'),
+    b = f.querySelector('button.pri');
+  if (!f.classList.contains('busy')) {
+    f.classList.add('busy');
+    b.dataset.t = b.innerHTML;
+    b.innerHTML = AUTH_LOADER;
+    $('amsg').textContent = '';
+    $('amsg').className = 'amsg';
+  }
+  b.lastChild.textContent = t;
+  b.disabled = true;
+  b.setAttribute('aria-live', 'polite');
+}
+// Volta o botão ao normal.
+function authFim() {
+  const f = $('f-login'),
+    b = f.querySelector('button.pri');
+  if (f.classList.contains('busy')) {
+    f.classList.remove('busy');
+    b.innerHTML = b.dataset.t;
+  }
+  b.disabled = false;
 }
 // Alterna entre os formulários: 'login', 'signup' (criar conta), 'reset' (recuperar senha) e 'newpw' (nova senha).
 function authView(v) {
@@ -70,9 +100,10 @@ function authErro(e) {
   return 'Não foi possível concluir. Tente novamente.';
 }
 // Depois do login: lê o perfil da conta, carrega os dados do banco e entra no sistema.
-async function enterSb(user) {
+async function enterSb(user, etapa) {
   const {data: p, error} = await SB.from('perfis').select('id,email,nome,papel').eq('id', user.id).single();
   if (error || !p) throw error || new Error('perfil');
+  if (etapa) etapa('Carregando seus apontamentos…');
   await dbLoad();
   enter({id: p.id, email: p.email, nome: p.nome, role: p.papel});
 }
@@ -85,14 +116,14 @@ if (SB) {
   // Entrar.
   $('f-login').onsubmit = async e => {
     e.preventDefault();
-    authMsg('Entrando…', true);
+    authLoad('Verificando acesso…');
     const {data, error} = await SB.auth.signInWithPassword({
       email: $('le').value.trim().toLowerCase(),
       password: $('lp').value
     });
     if (error) return authMsg(authErro(error));
     try {
-      await enterSb(data.user);
+      await enterSb(data.user, authLoad);
       authMsg('');
     } catch (x) {
       await SB.auth.signOut();

@@ -239,6 +239,54 @@
 .amsg.ok {
   color: var(--ok);
 }
+/* Carregando o login: dentro do botão, lingoteira se enchendo de metal; os campos esmaecem. */
+#f-login.busy .inp {
+  opacity: 0.55;
+  pointer-events: none;
+}
+#f-login button.pri {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.ldr .mold {
+  fill: currentColor;
+}
+.ldr .liq {
+  fill: #ff8a1f;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: scaleY(0);
+  animation: ldliq 2.4s steps(4) infinite;
+}
+.ldr .drop {
+  fill: #ffc23d;
+  animation: lddrop 0.6s steps(4) infinite;
+}
+@keyframes ldliq {
+  0% {
+    transform: scaleY(0);
+  }
+  80%,
+  100% {
+    transform: scaleY(1);
+  }
+}
+@keyframes lddrop {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(4px);
+    opacity: 0.2;
+  }
+}
+button.pri:disabled {
+  opacity: 0.9;
+  cursor: progress;
+}
 .demo {
   width: 100%;
   max-width: 400px;
@@ -975,6 +1023,12 @@
 }
 /* Para quem prefere menos movimento: cena parada, com os moldes já cheios. */
 @media (prefers-reduced-motion: reduce) {
+  .ldr * {
+    animation: none !important;
+  }
+  .ldr .liq {
+    transform: scaleY(0.6);
+  }
   .scene * {
     animation: none !important;
   }
