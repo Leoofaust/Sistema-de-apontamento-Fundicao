@@ -3,7 +3,7 @@
    Estratégia: rede primeiro, com cópia guardada como reserva se estiver sem internet.
    Só arquivos do próprio site são guardados; o banco (Supabase) e as fontes nunca passam por aqui.
    ========================================================================== */
-const CACHE = 'turno-v1';
+const CACHE = 'turno-v2';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', 'index.html', 'img/icon-192.png', 'img/logo.png'])).catch(() => {}));
   self.skipWaiting();
