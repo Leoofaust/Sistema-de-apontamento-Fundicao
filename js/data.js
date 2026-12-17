@@ -61,6 +61,11 @@ if (!SB) {
                 q_rol: 0.3,
                 q_set: k % 5 ? '' : 1.2,
                 rol_emb: 8 + (k % 4),
+                mov_lon: k % 3 ? 0 : 4,
+                rol_arq: 2 + (k % 5),
+                rol_ret: k % 2 ? 1 : 3,
+                rol_fec: 0,
+                rol_tomb: k % 6 ? 0 : 1,
                 rol_res: 2 + (k % 3)
               }
             : {}),

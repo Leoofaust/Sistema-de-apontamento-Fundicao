@@ -10,6 +10,15 @@
 // MODO DE TESTE (desligado): true = as pernas do Vergalhão são digitadas em % da produção bruta e o app converte para toneladas.
 // O normal é false: as pernas são digitadas em toneladas, como no formulário FGQ-CBA-AL-VER-2289.
 const PERNAS_EM_PCT = false;
+// Vergalhão, "Movimentações e status de rolos" (formulário FGQ-CBA-AL-VER-2289): atividade e coluna do banco. Quantidades de rolos por turno.
+const ROLOS = [
+  ['Movim. properzi→embalagem', 'rol_emb'],
+  ['Movim. embalagem→lonado', 'mov_lon'],
+  ['Rolos arqueados', 'rol_arq'],
+  ['Rolos retrabalhados', 'rol_ret'],
+  ['Rolos fechados na lateral', 'rol_fec'],
+  ['Rolos tombados', 'rol_tomb']
+];
 // Vergalhão, "Pernas do RM": perdas e desvios do turno, em toneladas (ou em %, no modo de teste acima).
 const PERNAS = [
   ['Rejeição', 'q_rej'],
@@ -45,8 +54,8 @@ const F = [
   ['', 'Pernas do RM', 'h', V],
   ...PERNAS.map(([n, k]) => [k, n + ' (t)', 'oculto', V]), // soma das linhas (calculada em form.js)
   ['pernas_v', PERNAS_EM_PCT ? 'Percentual por perna (% da produção bruta) · modo de teste' : 'Toneladas por perna (t)', 'pernas', V],
-  ['', 'Rolos', 'h', V],
-  ['rol_emb', 'Rolos enviados para embalagem', 'number', V],
+  ['', 'Rolos · movimentações e status', 'h', V],
+  ...ROLOS.map(([n, k]) => [k, n.startsWith('Rolos') ? n : n + ' (rolos)', 'number', V]),
   ['rol_res', 'Rolos para resfriamento', 'number', V],
   ['', 'Limpeza dos fornos', 'h', ''],
   ...FO,

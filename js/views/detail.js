@@ -60,7 +60,7 @@ function charts(r) {
       `<h3>${tg ? 'RM da mesa do turno' : 'RM do turno'}</h3>` +
       (rm == null
         ? `<p class="note">${tg ? 'Sem cálculo: informe a bitola (6 a 10) e as peças vazadas de cada carga.' : 'Sem cálculo: informe a produção real e as pernas do RM.'}</p>`
-        : `<div class="who tipw" tabindex="0" data-tip="${esc(rmTipDe([r]))}"><div class="big ${kc(rm)}">${n1(rm, rmDec(r.proc))}%</div><p class="note">${tg ? 'Peças vazadas ÷ capacidade da mesa para a bitola (6 = 140 · 7 a 9 = 84 · 10 = 54 peças).' : 'Produção ÷ (produção + rejeição, setup, escória, bloco, rolinho, barra, picotado e retrabalho).'}</p></div>`) +
+        : `<div class="who tipw" tabindex="0" data-tip="${esc(rmTipDe([r]))}"><div class="big ${kc(rm)}">${n1(rm, rmDec(r.proc))}%</div><p class="note">${tg ? 'Peças vazadas ÷ capacidade da mesa para a bitola (6 = 140 · 7 a 9 = 84 · 10 = 54 peças).' : '(Produção bruta − rejeição, setup, escória, bloco, rolinho, barra, picotado e retrabalho) ÷ produção bruta.'}</p></div>`) +
       `<h3>${tg ? 'RM da mesa diário da máquina' : 'RM diário da máquina'}</h3>` +
       dm
         .map(d => (d.v == null ? bar(fmt(d.ds), 0, mx, 'p', '–') : bar(fmt(d.ds), d.v, mx, kc(d.v) == 'g' ? 'gd' : kc(d.v) == 'r' ? 'rd' : 'b', n1(d.v, rmDec(r.proc)) + '%', tg ? (100 / 140) * 100 : undefined)))
@@ -118,7 +118,7 @@ function detCard(r, multi) {
     const pn = PERNAS.filter(([, k]) => +r[k] > 0);
     const pc = Object.fromEntries(pernasPct(r));
     L += `<h3>${PERNAS_EM_PCT ? 'Pernas do RM (% da produção bruta)' : 'Pernas do RM (t e % da produção bruta)'}</h3><div class="grid2">${pn.length ? pn.map(([a, k]) => p(a, PERNAS_EM_PCT ? n1(+r[k], 2) + '%' : n1(+r[k]) + (pc[a] != null ? ` (${n1(pc[a], 2)}%)` : ''))).join('') : p('Pernas do RM', 'Nenhuma informada.', 1)}</div>`;
-    L += `<h3>Rolos</h3><div class="grid2">${p('Enviados para embalagem', r.rol_emb)}${p('Para resfriamento', r.rol_res)}</div>`;
+    L += `<h3>Movimentações e status de rolos</h3><div class="grid2">${ROLOS.map(([a, k]) => p(a, r[k])).join('')}${p('Para resfriamento', r.rol_res)}</div>`;
   }
   if (fornos(r.mach).length)
     L += `<h3>Limpeza dos fornos</h3><div class="grid2">${fornos(r.mach)

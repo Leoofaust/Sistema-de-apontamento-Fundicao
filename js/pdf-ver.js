@@ -3,7 +3,7 @@
    Página 1: indicadores de produção, detalhamento das cargas, pernas do RM, fornos e empilhadeira.
    Depois: ocorrências gerais do turno, acumulado do mês, histórico de revisões e assinaturas.
    Usado por exportarPdf() (pdf.js) quando o filtro é o processo Vergalhão ou a máquina Properzi 3.
-   Não existem ainda no sistema: indicadores de embalagem e movimentação de rolos (ficam fora).
+   Inclui "Movimentações e status de rolos" (dia e acumulado do mês). Ainda não existem no sistema: produção de embalagem, entrega por turno e 5s da área.
    ========================================================================== */
 // Dados do formulário do Vergalhão (código, área e histórico de revisões, como no modelo oficial).
 const FORM_VER = {
@@ -112,6 +112,15 @@ function pdfVergalhao(d, m) {
     SH.map((s, i) => `<tr><td class="pu">${s}</td><td class="${col[i] && col[i].em == 'Conforme' ? 'ok' : ''}">${col[i] ? esc(col[i].em || '') : ''}</td><td class="ob">${col[i] ? esc(col[i].emo || '') : ''}</td></tr>`).join('') +
     `</tbody></table>`;
 
+  // ---- Movimentações e status de rolos (dia) ----
+  h +=
+    `<div class="pvb">Movimentações e status de rolos</div><table class="pvt pvm"><thead><tr><th>Atividade</th>${SH.map(s => `<th>${s}</th>`).join('')}<th>Resumo diário</th></tr></thead><tbody>` +
+    ROLOS.map(([n, k]) => {
+      const v = col.map(r => (r && r[k] !== '' && r[k] != null ? +r[k] : null));
+      return `<tr><td class="lb">${n}</td>${v.map(x => `<td>${x == null ? '' : n1(x, 0)}</td>`).join('')}<td class="rs">${n1(v.reduce((a, x) => a + (x || 0), 0), 0)}</td></tr>`;
+    }).join('') +
+    `</tbody></table>`;
+
   // ---- Ocorrências gerais do turno ----
   h += `<div class="pvoc"><div class="pvb rox">Ocorrências gerais do turno</div>` +
     SH.map((s, i) => `<div class="pvocs">${s}</div><div class="pvoct">${col[i] && col[i].ocpv ? `<b>${esc(col[i].op)}:</b> ${esc(col[i].ocpv)}` : ''}</div>`).join('') + `</div>`;
@@ -134,7 +143,13 @@ function pdfVergalhao(d, m) {
     `<div class="pvbox">${pvGrafico([...SH, 'Resumo'], [{cor: '#000099', v: [...MP, mp]}, {cor: '#8739c1', v: [...MB, mb]}], 0)}</div></div>` +
     `<div class="pvr"><div class="pvsb">Pernas do RM (acumulado)</div><table class="pvt"><thead><tr><th>Indicador</th>${SH.map(s => `<th>${s}</th>`).join('')}<th>Total</th></tr></thead><tbody>` +
     PERNAS.map(([n], i) => `<tr><td class="lb">${n}</td>${MPe[i].map(v => `<td>${n1(v, 2)}</td>`).join('')}<td class="rs">${n1(MPe[i].reduce((a, b) => a + b, 0), 2)}</td></tr>`).join('') +
-    `</tbody></table><div class="pvrmm"><b>RM estimada do mês</b><span>${rmPct(rmEst(mb, perdasMes))}</span></div></div></div>`;
+    `</tbody></table><div class="pvrmm"><b>RM estimada do mês</b><span>${rmPct(rmEst(mb, perdasMes))}</span></div></div></div>` +
+    `<div class="pvrow"><div class="pvr"><div class="pvsb">Movimentações e status de rolos (acumulado)</div><table class="pvt"><thead><tr><th>Atividade</th>${SH.map(s => `<th>${s}</th>`).join('')}<th>Total</th></tr></thead><tbody>` +
+    ROLOS.map(([n, k]) => {
+      const v = SH.map(s => soma(s, r => +r[k] || 0));
+      return `<tr><td class="lb">${n}</td>${v.map(x => `<td>${n1(x, 0)}</td>`).join('')}<td class="rs">${n1(v.reduce((a, b) => a + b, 0), 0)}</td></tr>`;
+    }).join('') +
+    `</tbody></table></div></div>`;
 
   // ---- Histórico de revisões e assinaturas ----
   h +=
