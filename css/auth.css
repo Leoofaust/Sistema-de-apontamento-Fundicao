@@ -290,26 +290,30 @@
   width: 100%;
   height: auto;
 }
-/* Quatro cenas em sequência (ciclo de 40 s): vazamento nas lingoteiras, vergalhão sendo bobinado, lingote sendo desmoldado e caminhão levando metal líquido. */
+/* Cinco cenas em sequência (ciclo de 50 s): vazamento nas lingoteiras, vergalhão sendo bobinado, lingote sendo desmoldado, caminhão levando metal líquido e operador fazendo o apontamento. */
 .scene svg.s1 {
-  animation: sc1 40s linear infinite;
+  animation: sc1 50s linear infinite;
 }
 .scene svg.s2,
 .scene svg.s3,
-.scene svg.s4 {
+.scene svg.s4,
+.scene svg.s5 {
   position: absolute;
   inset: 0;
   height: 100%;
   opacity: 0;
 }
 .scene svg.s2 {
-  animation: sc2 40s linear infinite;
+  animation: sc2 50s linear infinite;
 }
 .scene svg.s3 {
-  animation: sc3 40s linear infinite;
+  animation: sc3 50s linear infinite;
 }
 .scene svg.s4 {
-  animation: sc4 40s linear infinite;
+  animation: sc4 50s linear infinite;
+}
+.scene svg.s5 {
+  animation: sc5 50s linear infinite;
 }
 .scene .truck {
   animation: trk 10s linear infinite;
@@ -584,11 +588,11 @@
 }
 @keyframes sc1 {
   0%,
-  22.5% {
+  18% {
     opacity: 1;
   }
-  25%,
-  97.5% {
+  20%,
+  98% {
     opacity: 0;
   }
   100% {
@@ -597,43 +601,162 @@
 }
 @keyframes sc2 {
   0%,
-  22.5% {
+  18% {
     opacity: 0;
   }
-  25%,
-  47.5% {
+  20%,
+  38% {
     opacity: 1;
   }
-  50%,
+  40%,
   100% {
     opacity: 0;
   }
 }
 @keyframes sc3 {
   0%,
-  47.5% {
+  38% {
     opacity: 0;
   }
-  50%,
-  72.5% {
+  40%,
+  58% {
     opacity: 1;
   }
-  75%,
+  60%,
   100% {
     opacity: 0;
   }
 }
 @keyframes sc4 {
   0%,
-  72.5% {
+  58% {
     opacity: 0;
   }
-  75%,
-  97.5% {
+  60%,
+  78% {
+    opacity: 1;
+  }
+  80%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes sc5 {
+  0%,
+  78% {
+    opacity: 0;
+  }
+  80%,
+  98% {
     opacity: 1;
   }
   100% {
     opacity: 0;
+  }
+}
+/* Cena 5: os campos do apontamento vão sendo preenchidos, o botão é clicado e aparece o ok. Cada volta dura 10 s. */
+.scene .fv {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+.scene .f1 {
+  animation: fld 10s linear infinite;
+}
+.scene .f2 {
+  animation: fld 10s linear infinite;
+  animation-delay: 1.4s;
+}
+.scene .f3 {
+  animation: fld 10s linear infinite;
+  animation-delay: 2.8s;
+}
+.scene .btn {
+  animation: btn 10s steps(1) infinite;
+}
+.scene .frm {
+  animation: frm 10s linear infinite;
+}
+.scene .ok {
+  opacity: 0;
+  animation: ok 10s linear infinite;
+}
+.scene .arm {
+  animation: tipa 0.5s steps(1) infinite;
+}
+.scene .key {
+  animation: tecla 0.5s steps(1) infinite;
+}
+.scene .k2 {
+  animation-delay: -0.17s;
+}
+.scene .k3 {
+  animation-delay: -0.33s;
+}
+@keyframes fld {
+  0% {
+    transform: scaleX(0);
+  }
+  12%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+@keyframes btn {
+  0%,
+  59% {
+    fill: #ffb02e;
+  }
+  60%,
+  64% {
+    fill: #ffe9a8;
+  }
+  65%,
+  100% {
+    fill: #ffb02e;
+  }
+}
+@keyframes frm {
+  0%,
+  66% {
+    opacity: 1;
+  }
+  70%,
+  96% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes ok {
+  0%,
+  66% {
+    opacity: 0;
+  }
+  70%,
+  94% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes tipa {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(1px);
+  }
+}
+@keyframes tecla {
+  0% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
   }
 }
 @keyframes trk {
