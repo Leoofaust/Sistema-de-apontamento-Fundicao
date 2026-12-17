@@ -15,12 +15,13 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Relatório de turno</title>
 <!-- Ícone da página (aba do navegador e atalho no celular). -->
-<link rel="icon" type="image/svg+xml" href="img/favicon.svg?v=20261216s">
-<link rel="icon" type="image/png" href="img/favicon.png?v=20261216s">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=20261216s">
+<script src="js/tema.js?v=20261216t"></script>
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg?v=20261216t">
+<link rel="icon" type="image/png" href="img/favicon.png?v=20261216t">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=20261216t">
 <meta name="theme-color" content="#1b2b9e">
 <!-- Instalar como aplicativo (PWA): manifesto, ícones e ajustes para iPhone. -->
-<link rel="manifest" href="manifest.webmanifest?v=20261216s">
+<link rel="manifest" href="manifest.webmanifest?v=20261216t">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Turno">
@@ -28,13 +29,13 @@
 <!-- Fontes: IBM Plex Sans. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <!-- Estilos, na ordem: cores, base, componentes, telas, login e responsivo (o último vence). -->
-<link rel="stylesheet" href="css/tokens.css?v=20261216s">
-<link rel="stylesheet" href="css/base.css?v=20261216s">
-<link rel="stylesheet" href="css/components.css?v=20261216s">
-<link rel="stylesheet" href="css/views.css?v=20261216s">
-<link rel="stylesheet" href="css/auth.css?v=20261216s">
-<link rel="stylesheet" href="css/responsive.css?v=20261216s">
-<link rel="stylesheet" href="css/print.css?v=20261216s">
+<link rel="stylesheet" href="css/tokens.css?v=20261216t">
+<link rel="stylesheet" href="css/base.css?v=20261216t">
+<link rel="stylesheet" href="css/components.css?v=20261216t">
+<link rel="stylesheet" href="css/views.css?v=20261216t">
+<link rel="stylesheet" href="css/auth.css?v=20261216t">
+<link rel="stylesheet" href="css/responsive.css?v=20261216t">
+<link rel="stylesheet" href="css/print.css?v=20261216t">
 </head>
 <body>
 <!-- ===== TELA DE LOGIN: cena animada à esquerda, formulários (entrar, criar conta, recuperar senha) à direita ===== -->
@@ -170,7 +171,7 @@
 </nav>
 <!-- ===== ÁREA PRINCIPAL: cabeçalho, barra de filtros (#bar) e conteúdo da tela (#view) ===== -->
 <main id="app" hidden>
- <div class="top"><div><div class="crumb" id="tabt"></div><h1 id="h1"></h1></div><div class="tools"><button class="sec pwa-btn" type="button" hidden>Instalar app</button><span class="pill" id="demopill" hidden>Protótipo com dados de exemplo</span><div class="usr"><div class="who2"><b id="uname"></b><span id="urole"></span></div><button class="sec" id="logout" type="button">Sair</button></div></div></div>
+ <div class="top"><div><div class="crumb" id="tabt"></div><h1 id="h1"></h1></div><div class="tools"><button class="sec pwa-btn" type="button" hidden>Instalar app</button><span class="pill" id="demopill" hidden>Protótipo com dados de exemplo</span><div class="usr"><button class="sec tbtn" id="themebtn" type="button" title="Mudar o tema"></button><div class="who2"><b id="uname"></b><span id="urole"></span></div><button class="sec" id="logout" type="button">Sair</button></div></div></div>
  <div id="bar"></div>
  <div id="view"></div>
 </main>
@@ -179,29 +180,29 @@
 
 <!-- Scripts na ordem de dependência: constantes, utilitários, campos, cálculos, dados, estado,
      interface, roteador, telas, login e inicialização. Todos compartilham o escopo global. -->
-<script src="vendor/supabase.js?v=20261216s"></script>
-<script src="js/supabase-config.js?v=20261216s"></script>
-<script src="js/config.js?v=20261216s"></script>
-<script src="js/utils.js?v=20261216s"></script>
-<script src="js/schema.js?v=20261216s"></script>
-<script src="js/domain.js?v=20261216s"></script>
-<script src="js/data.js?v=20261216s"></script>
-<script src="js/state.js?v=20261216s"></script>
-<script src="js/db.js?v=20261216s"></script>
-<script src="js/ui.js?v=20261216s"></script>
-<script src="js/router.js?v=20261216s"></script>
-<script src="js/views/records.js?v=20261216s"></script>
-<script src="js/views/detail.js?v=20261216s"></script>
-<script src="js/views/form.js?v=20261216s"></script>
-<script src="js/views/report.js?v=20261216s"></script>
-<script src="js/pdf-ver.js?v=20261216s"></script>
-<script src="js/pdf.js?v=20261216s"></script>
-<script src="js/views/home.js?v=20261216s"></script>
-<script src="js/views/insights.js?v=20261216s"></script>
-<script src="js/views/stock.js?v=20261216s"></script>
-<script src="js/views/members.js?v=20261216s"></script>
-<script src="js/auth.js?v=20261216s"></script>
-<script src="js/main.js?v=20261216s"></script>
-<script src="js/pwa.js?v=20261216s"></script>
+<script src="vendor/supabase.js?v=20261216t"></script>
+<script src="js/supabase-config.js?v=20261216t"></script>
+<script src="js/config.js?v=20261216t"></script>
+<script src="js/utils.js?v=20261216t"></script>
+<script src="js/schema.js?v=20261216t"></script>
+<script src="js/domain.js?v=20261216t"></script>
+<script src="js/data.js?v=20261216t"></script>
+<script src="js/state.js?v=20261216t"></script>
+<script src="js/db.js?v=20261216t"></script>
+<script src="js/ui.js?v=20261216t"></script>
+<script src="js/router.js?v=20261216t"></script>
+<script src="js/views/records.js?v=20261216t"></script>
+<script src="js/views/detail.js?v=20261216t"></script>
+<script src="js/views/form.js?v=20261216t"></script>
+<script src="js/views/report.js?v=20261216t"></script>
+<script src="js/pdf-ver.js?v=20261216t"></script>
+<script src="js/pdf.js?v=20261216t"></script>
+<script src="js/views/home.js?v=20261216t"></script>
+<script src="js/views/insights.js?v=20261216t"></script>
+<script src="js/views/stock.js?v=20261216t"></script>
+<script src="js/views/members.js?v=20261216t"></script>
+<script src="js/auth.js?v=20261216t"></script>
+<script src="js/main.js?v=20261216t"></script>
+<script src="js/pwa.js?v=20261216t"></script>
 </body>
 </html>
