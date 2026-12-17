@@ -16,8 +16,8 @@ const FORM_VER = {
     {n: 2, data: '2026-12-01', desc: 'Adicionado indicadores e gráficos referente a embalagem; Alterações de cores; Indicadores mês.', resp: 'Thais Luciane Vieira de Almeida'}
   ]
 };
-// RM (%): produção bruta ÷ (produção bruta + soma das pernas do RM), a mesma fórmula do RM Vergalhão do Power BI.
-const rmEst = (bruta, perdas) => (bruta + perdas > 0 ? (bruta / (bruta + perdas)) * 100 : null);
+// RM estimada (%), como no formulário: (produção bruta − soma das pernas do RM) ÷ produção bruta, nunca abaixo de 0.
+const rmEst = (bruta, perdas) => (bruta > 0 ? Math.max(0, ((bruta - perdas) / bruta) * 100) : null);
 
 // Gráfico de barras agrupadas em SVG. cats = nomes, series = [{cor, v: [...]}], dec = casas decimais dos rótulos.
 function pvGrafico(cats, series, dec, alt) {
@@ -57,7 +57,7 @@ function pdfVergalhao(d, m) {
     perdaTurno = col.map(r => (r ? PERNAS.reduce((a, [, k]) => a + (+r[k] || 0), 0) : 0)),
     rmDia = rmEst(sb, perdaTurno.reduce((a, b) => a + b, 0)),
     pct = v => (v == null ? '' : n1(v, 1) + '%'),
-    rmPct = v => (v == null ? '' : n1(v, 2) + '%'),
+    rmPct = v => (v == null ? '' : n1(v, 1) + '%'),
     rv = FORM_VER.revs[FORM_VER.revs.length - 1];
   const dataBr = fmt(d) + '/' + d.slice(0, 4);
 
@@ -81,7 +81,7 @@ function pdfVergalhao(d, m) {
     `<div class="pvbox">${pvGrafico([...SH, 'Resumo diário'], [{cor: '#000099', v: [...P, sp]}, {cor: '#8739c1', v: [...B, sb]}], 0)}</div>`;
   const nc = Math.max(3, ...col.map(r => (r ? cvArr(r).length : 0)));
   const campos = [['Liga', 'liga'], ['Resistência', 'resistencia'], ['Corrida', 'corrida'], ['Rolos', 'rolos']];
-  let cg = `<table class="pvt pvc"><thead><tr><th colspan="3">Detalhamento de produção</th>${SH.map(s => `<th>${s}</th>`).join('')}<th>RM dia</th></tr></thead><tbody>`;
+  let cg = `<table class="pvt pvc"><thead><tr><th colspan="3">Detalhamento de produção</th>${SH.map(s => `<th>${s}</th>`).join('')}<th>RM estimada dia</th></tr></thead><tbody>`;
   for (let i = 0; i < nc; i++)
     campos.forEach(([rot, k], j) => {
       cg +=
@@ -134,7 +134,7 @@ function pdfVergalhao(d, m) {
     `<div class="pvbox">${pvGrafico([...SH, 'Resumo'], [{cor: '#000099', v: [...MP, mp]}, {cor: '#8739c1', v: [...MB, mb]}], 0)}</div></div>` +
     `<div class="pvr"><div class="pvsb">Pernas do RM (acumulado)</div><table class="pvt"><thead><tr><th>Indicador</th>${SH.map(s => `<th>${s}</th>`).join('')}<th>Total</th></tr></thead><tbody>` +
     PERNAS.map(([n], i) => `<tr><td class="lb">${n}</td>${MPe[i].map(v => `<td>${n1(v, 2)}</td>`).join('')}<td class="rs">${n1(MPe[i].reduce((a, b) => a + b, 0), 2)}</td></tr>`).join('') +
-    `</tbody></table><div class="pvrmm"><b>RM do mês</b><span>${rmPct(rmEst(mb, perdasMes))}</span></div></div></div>`;
+    `</tbody></table><div class="pvrmm"><b>RM estimada do mês</b><span>${rmPct(rmEst(mb, perdasMes))}</span></div></div></div>`;
 
   // ---- Histórico de revisões e assinaturas ----
   h +=

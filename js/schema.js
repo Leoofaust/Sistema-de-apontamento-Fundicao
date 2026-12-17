@@ -7,9 +7,9 @@
    Processos vazio ('') = aparece para todos. Um asterisco (*) no rótulo = obrigatório.
    ========================================================================== */
 
-// MODO DE TESTE (temporário): true = as pernas do Vergalhão são digitadas em % do total, como nos cartões do dashboard
-// (RM Rolinho, RM Bloco...), e o app converte para toneladas. Para voltar a digitar em toneladas, troque para false.
-const PERNAS_EM_PCT = true;
+// MODO DE TESTE (desligado): true = as pernas do Vergalhão são digitadas em % da produção bruta e o app converte para toneladas.
+// O normal é false: as pernas são digitadas em toneladas, como no formulário FGQ-CBA-AL-VER-2289.
+const PERNAS_EM_PCT = false;
 // Vergalhão, "Pernas do RM": perdas e desvios do turno, em toneladas (ou em %, no modo de teste acima).
 const PERNAS = [
   ['Rejeição', 'q_rej'],
@@ -44,7 +44,7 @@ const F = [
   ['cargas_v', 'Cargas do turno', 'cargas', V],
   ['', 'Pernas do RM', 'h', V],
   ...PERNAS.map(([n, k]) => [k, n + ' (t)', 'oculto', V]), // soma das linhas (calculada em form.js)
-  ['pernas_v', PERNAS_EM_PCT ? 'Percentual por perna (% do total) · modo de teste' : 'Toneladas por perna (t)', 'pernas', V],
+  ['pernas_v', PERNAS_EM_PCT ? 'Percentual por perna (% da produção bruta) · modo de teste' : 'Toneladas por perna (t)', 'pernas', V],
   ['', 'Rolos', 'h', V],
   ['rol_emb', 'Rolos enviados para embalagem', 'number', V],
   ['rol_res', 'Rolos para resfriamento', 'number', V],

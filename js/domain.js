@@ -52,36 +52,33 @@ const rmTip = list => {
     k = c.reduce((a, x) => a + mesaCap(x), 0);
   return c.length == 1 ? `${br(p)} peças ÷ ${br(k)} (capacidade da bitola ${bitolaNum(c[0].bitola)}) = ${br((p / k) * 100, 1)}%` : `(${c.map(x => br(x.pecas)).join(' + ')}) ÷ (${c.map(mesaCap).join(' + ')}) = ${br((p / k) * 100, 1)}%`;
 };
-// RM do Vergalhão: produção ÷ (produção + rejeição + setup + escória + bloco + rolinho + barra + picotado + retrabalho).
-// A produção é a "Produção bruta (t)" e as perdas são as 8 pernas do RM. Sem produção e sem perdas: sem cálculo.
+// RM do Vergalhão, igual ao formulário FGQ-CBA-AL-VER-2289 ("RM estimada"): (produção bruta − soma das 8 pernas) ÷ produção bruta,
+// nunca abaixo de 0. Sem produção bruta não há cálculo. As pernas são perdas, em toneladas, tiradas da produção bruta.
 const pernasSoma = r => {
   const s = PERNAS.reduce((a, [, k]) => a + (+r[k] || 0), 0);
-  if (!PERNAS_EM_PCT) return s;
-  // Modo de teste: as pernas vêm em % do total; total = produção ÷ (1 − Σ%), então as pernas somam produção × Σ% ÷ (100 − Σ%).
-  return s > 0 && s < 100 ? (bruta(r) * s) / (100 - s) : 0;
+  // Modo de teste (PERNAS_EM_PCT): as pernas vêm em % da produção bruta e são convertidas para toneladas.
+  return PERNAS_EM_PCT ? (s > 0 && s <= 100 ? (bruta(r) * s) / 100 : 0) : s;
 };
 const rmVerSoma = list => {
   const f = list.filter(r => r && r.proc == V),
     b = f.reduce((a, r) => a + bruta(r), 0),
     p = f.reduce((a, r) => a + pernasSoma(r), 0);
-  return b + p > 0 ? (b / (b + p)) * 100 : null;
+  return b > 0 ? Math.max(0, ((b - p) / b) * 100) : null;
 };
 const rmVer = r => (r && r.proc == V ? rmVerSoma([r]) : null);
 const rmVerTip = list => {
   const f = list.filter(r => r && r.proc == V),
     b = f.reduce((a, r) => a + bruta(r), 0),
     p = f.reduce((a, r) => a + pernasSoma(r), 0);
-  return b + p > 0 ? `${br(b, 2)} t ÷ (${br(b, 2)} t + ${br(p, 2)} t de pernas) = ${br((b / (b + p)) * 100, 2)}%` : '';
+  return b > 0 ? `(${br(b, 2)} t − ${br(p, 2)} t de pernas) ÷ ${br(b, 2)} t = ${br(Math.max(0, ((b - p) / b) * 100), 1)}%` : '';
 };
-// Casas decimais do RM: o dashboard do Vergalhão mostra 2 (ex.: 86,04%); o Tarugo mostra 1.
-const rmDec = proc => (proc == V ? 2 : 1);
-// Peso de cada perna no total, perna ÷ (produção + pernas): são as medidas "RM Rej", "RM Bloco"... do dashboard.
-// O RM do Vergalhão é 100% menos a soma delas.
+// Casas decimais do RM: 1, como no formulário (ex.: 98,1%).
+const rmDec = () => 1;
+// Peso de cada perna na produção bruta (perna ÷ produção bruta). O RM do Vergalhão é 100% menos a soma delas.
 const pernasPct = r => {
   if (PERNAS_EM_PCT) return PERNAS.map(([n, k]) => [n, +r[k] || 0]).filter(([, v]) => v > 0);
-  const b = bruta(r),
-    s = pernasSoma(r);
-  return b + s > 0 ? PERNAS.map(([n, k]) => [n, ((+r[k] || 0) / (b + s)) * 100]).filter(([, v]) => v > 0) : [];
+  const b = bruta(r);
+  return b > 0 ? PERNAS.map(([n, k]) => [n, ((+r[k] || 0) / b) * 100]).filter(([, v]) => v > 0) : [];
 };
 // RM do processo (Tarugo = mesa, Vergalhão = pernas): de um registro, de vários (turno/dia) e o texto do cálculo.
 const temRM = proc => proc == T || proc == V;

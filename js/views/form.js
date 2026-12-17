@@ -328,7 +328,7 @@ function live() {
       : `<div class="big ${x >= 100 ? 'g' : 'r'}">${n1(x)}%</div>` +
         bar('Ritmo', x, 140, x >= 100 ? 'gd' : 'rd', '', (100 / 140) * 100) +
         `<p class="note">${n1(bruta(t), n)} de ${n1(plan(t), n)} ${u}. ${x >= 100 ? 'Igual ou acima de 100%: executou mais que o planejado.' : 'Abaixo de 100%: executou abaixo do planejado.'}</p>`;
-  // Tarugo e Vergalhão: RM previsto (percentual, barra e explicação). Tarugo = mesa; Vergalhão = produção ÷ (produção + pernas).
+  // Tarugo e Vergalhão: RM previsto (percentual, barra e explicação). Tarugo = mesa; Vergalhão = (produção bruta − pernas) ÷ produção bruta.
   if (temRM(p)) {
     const rm = rmDe(t),
       cs = ctArr(t).filter(c => mesaCarga(c) != null),
@@ -343,7 +343,7 @@ function live() {
         : `<div class="tipw" tabindex="0" data-tip="${esc(rmTipDe([t]))}"><div class="big ${cl}">${n1(rm, rmDec(p))}%</div>` +
           bar('RM', rm, p == T ? 140 : 100, cl == 'g' ? 'gd' : cl == 'r' ? 'rd' : 'b', '', p == T ? (100 / 140) * 100 : undefined) + '</div>' +
           `<p class="note">${nota}</p>` +
-          (p == V && !PERNAS_EM_PCT && pernasPct(t).length ? `<p class="note">Peso de cada perna no total (como "RM Rej", "RM Bloco"... no dashboard): ${pernasPct(t).map(([a, v]) => `${a} ${n1(v, 2)}%`).join(' · ')}.</p>` : ''));
+          (p == V && !PERNAS_EM_PCT && pernasPct(t).length ? `<p class="note">Peso de cada perna na produção bruta: ${pernasPct(t).map(([a, v]) => `${a} ${n1(v, 2)}%`).join(' · ')}.</p>` : ''));
   }
   // obsOk = observações obrigatórias preenchidas (forno não limpo ou equipamento irregular exigem observação).
   const obsOk =

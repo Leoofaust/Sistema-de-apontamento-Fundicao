@@ -46,7 +46,7 @@ function charts(r) {
       )
       .join('') +
     `<div class="leg"><span>A linha marca 100%.</span></div>`;
-  // Tarugo (mesa) e Vergalhão (produção ÷ produção + pernas): RM do turno e diário da máquina (mesmo formato do ritmo).
+  // Tarugo (mesa) e Vergalhão ((produção bruta − pernas) ÷ produção bruta): RM do turno e diário da máquina (mesmo formato do ritmo).
   if (temRM(r.proc)) {
     const tg = r.proc == T,
       rm = rmDe(r),
@@ -117,7 +117,7 @@ function detCard(r, multi) {
     }</div>`;
     const pn = PERNAS.filter(([, k]) => +r[k] > 0);
     const pc = Object.fromEntries(pernasPct(r));
-    L += `<h3>${PERNAS_EM_PCT ? 'Pernas do RM (% do total)' : 'Pernas do RM (t e % do total)'}</h3><div class="grid2">${pn.length ? pn.map(([a, k]) => p(a, PERNAS_EM_PCT ? n1(+r[k], 2) + '%' : n1(+r[k]) + (pc[a] != null ? ` (${n1(pc[a], 2)}%)` : ''))).join('') : p('Pernas do RM', 'Nenhuma informada.', 1)}</div>`;
+    L += `<h3>${PERNAS_EM_PCT ? 'Pernas do RM (% da produção bruta)' : 'Pernas do RM (t e % da produção bruta)'}</h3><div class="grid2">${pn.length ? pn.map(([a, k]) => p(a, PERNAS_EM_PCT ? n1(+r[k], 2) + '%' : n1(+r[k]) + (pc[a] != null ? ` (${n1(pc[a], 2)}%)` : ''))).join('') : p('Pernas do RM', 'Nenhuma informada.', 1)}</div>`;
     L += `<h3>Rolos</h3><div class="grid2">${p('Enviados para embalagem', r.rol_emb)}${p('Para resfriamento', r.rol_res)}</div>`;
   }
   if (fornos(r.mach).length)
