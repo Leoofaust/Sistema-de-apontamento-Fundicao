@@ -51,7 +51,7 @@ function pdfDetalhe(x, col) {
     const nc = Math.max(1, ...col.map(r => (r ? cvArr(r).length : 0)));
     det =
       Array.from({length: nc}, (_, i) => row('Carga ' + (i + 1), r => (cvArr(r)[i] ? cvTxt(cvArr(r)[i]) : ''))).join('') +
-      PERNAS.map(([nome, k]) => row(nome + ' (t)', r => r[k])).join('') +
+      PERNAS.map(([nome, k]) => row(nome + (PERNAS_EM_PCT ? ' (%)' : ' (t)'), r => r[k])).join('') +
       row('Rolos para embalagem', r => r.rol_emb) +
       row('Rolos para resfriamento', r => r.rol_res);
   }

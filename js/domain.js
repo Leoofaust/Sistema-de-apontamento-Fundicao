@@ -54,7 +54,12 @@ const rmTip = list => {
 };
 // RM do Vergalhão: produção ÷ (produção + rejeição + setup + escória + bloco + rolinho + barra + picotado + retrabalho).
 // A produção é a "Produção bruta (t)" e as perdas são as 8 pernas do RM. Sem produção e sem perdas: sem cálculo.
-const pernasSoma = r => PERNAS.reduce((a, [, k]) => a + (+r[k] || 0), 0);
+const pernasSoma = r => {
+  const s = PERNAS.reduce((a, [, k]) => a + (+r[k] || 0), 0);
+  if (!PERNAS_EM_PCT) return s;
+  // Modo de teste: as pernas vêm em % do total; total = produção ÷ (1 − Σ%), então as pernas somam produção × Σ% ÷ (100 − Σ%).
+  return s > 0 && s < 100 ? (bruta(r) * s) / (100 - s) : 0;
+};
 const rmVerSoma = list => {
   const f = list.filter(r => r && r.proc == V),
     b = f.reduce((a, r) => a + bruta(r), 0),
@@ -73,6 +78,7 @@ const rmDec = proc => (proc == V ? 2 : 1);
 // Peso de cada perna no total, perna ÷ (produção + pernas): são as medidas "RM Rej", "RM Bloco"... do dashboard.
 // O RM do Vergalhão é 100% menos a soma delas.
 const pernasPct = r => {
+  if (PERNAS_EM_PCT) return PERNAS.map(([n, k]) => [n, +r[k] || 0]).filter(([, v]) => v > 0);
   const b = bruta(r),
     s = pernasSoma(r);
   return b + s > 0 ? PERNAS.map(([n, k]) => [n, ((+r[k] || 0) / (b + s)) * 100]).filter(([, v]) => v > 0) : [];
