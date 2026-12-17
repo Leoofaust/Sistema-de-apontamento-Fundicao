@@ -11,29 +11,6 @@
 body {
   margin: 0;
 }
-/* Rolagem mais fluida: a barra não faz o conteúdo "pular" quando a página fica maior ou menor (ao filtrar, por exemplo),
-   os toques respondem sem espera e rolar uma tabela larga não arrasta a página junto. */
-html {
-  scrollbar-gutter: stable;
-  -webkit-text-size-adjust: 100%;
-}
-a,
-button,
-select,
-summary,
-[data-act],
-.cell,
-tr[data-id] {
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-.tw,
-.rep .tw,
-.pdfm-box,
-.pdfm-list {
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-}
 /* Padroniza o cálculo de largura dos elementos. */
 * {
   box-sizing: border-box;
@@ -77,7 +54,6 @@ textarea:disabled {
 }
 /* Menu lateral (no celular vira uma barra fixa embaixo; ver responsive.css). */
 .rail {
-  will-change: transform;
   position: fixed;
   inset: 0 auto 0 0;
   width: 224px;
