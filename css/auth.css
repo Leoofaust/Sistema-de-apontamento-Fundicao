@@ -654,26 +654,7 @@
     opacity: 0;
   }
 }
-/* Cena 5: os campos do apontamento vão sendo preenchidos, o botão é clicado e aparece o ok. Cada volta dura 10 s. */
-.scene .fv {
-  transform-box: fill-box;
-  transform-origin: 0 50%;
-  transform: scaleX(0);
-}
-.scene .f1 {
-  animation: fld 10s linear infinite;
-}
-.scene .f2 {
-  animation: fld 10s linear infinite;
-  animation-delay: 1.4s;
-}
-.scene .f3 {
-  animation: fld 10s linear infinite;
-  animation-delay: 2.8s;
-}
-.scene .btn {
-  animation: btn 10s steps(1) infinite;
-}
+/* Cena 5: o operador toca no celular, o apontamento é enviado e aparece o ok. Cada volta dura 10 s. */
 .scene .frm {
   animation: frm 10s linear infinite;
 }
@@ -682,42 +663,11 @@
   animation: ok 10s linear infinite;
 }
 .scene .dedo {
-  animation: dedo 0.5s steps(1) infinite;
+  animation: dedo 0.6s steps(1) infinite;
 }
-.scene .d2 {
-  animation-delay: -0.25s;
-}
-.scene .key {
-  animation: tecla 0.5s steps(1) infinite;
-}
-.scene .k2 {
-  animation-delay: -0.17s;
-}
-.scene .k3 {
-  animation-delay: -0.33s;
-}
-@keyframes fld {
-  0% {
-    transform: scaleX(0);
-  }
-  12%,
-  100% {
-    transform: scaleX(1);
-  }
-}
-@keyframes btn {
-  0%,
-  59% {
-    fill: #ffb02e;
-  }
-  60%,
-  64% {
-    fill: #ffe9a8;
-  }
-  65%,
-  100% {
-    fill: #ffb02e;
-  }
+.scene .mais {
+  opacity: 0;
+  animation: mais 10s linear infinite;
 }
 @keyframes frm {
   0%,
@@ -748,18 +698,29 @@
 }
 @keyframes dedo {
   0% {
-    transform: translateY(0);
+    transform: translate(0, 0);
   }
   50% {
-    transform: translateY(1px);
+    transform: translate(1px, 1px);
   }
 }
-@keyframes tecla {
-  0% {
-    opacity: 0.2;
+@keyframes mais {
+  0%,
+  68% {
+    opacity: 0;
+    transform: translateY(0);
   }
-  50% {
+  72% {
     opacity: 1;
+  }
+  92% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
   }
 }
 @keyframes trk {
