@@ -110,7 +110,7 @@ const ICO_TXT = [
   [/^Identificação/, 'user'], [/^Produção por liga/, 'flask'], [/^Produção/, 'factory'], [/^Cargas/, 'package'], [/^Pernas do RM/, 'pie'], [/^Rolos/, 'disc'],
   [/^Limpeza dos fornos/, 'flame'], [/^Empilhadeira/, 'truck'], [/^Ocorrências/, 'alert'], [/^Histórico/, 'history'], [/^Ritmo/, 'gauge'],
   [/^Planejado e realizado/, 'chart'], [/^RM/, 'percent'], [/^Peças vazadas/, 'grid'], [/^Resumo do apontamento/, 'clip'], [/^Turnos dos últimos/, 'cal'],
-  [/^Relatório do dia/, 'file'], [/^Estoque/, 'package'], [/^Incluir nova revisão/, 'plus'], [/^Pendências/, 'checkc'], [/· (Lingote|Tarugo|Vergalhão)$/, 'factory']
+  [/^Relatório do dia/, 'file'], [/^Estoque/, 'package'], [/^Incluir nova revisão/, 'plus'], [/^Pendências/, 'checkc'], [/· (Lingote|Tarugo|Vergalhão)( · continuação)?$/, 'factory']
 ];
 const ICO_ACT = {ins: 'bulb', pdf: 'down', back: 'back', edit: 'edit', save: 'send', savest: 'save', est: 'refresh', clear: 'filter'};
 function decorar(raiz = document) {
