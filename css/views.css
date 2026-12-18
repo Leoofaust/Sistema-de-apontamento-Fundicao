@@ -776,3 +776,7 @@ label.tipw::after {
 .rc .tw table {
   font-size: 14px;
 }
+/* Mais respiro entre a grade dos últimos 3 dias e o Relatório do dia. */
+#view .leg + h3 {
+  margin-top: 38px;
+}
