@@ -778,5 +778,7 @@ label.tipw::after {
 }
 /* Mais respiro entre a grade dos últimos 3 dias e o Relatório do dia. */
 #view .leg + h3 {
-  margin-top: 38px;
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 1px solid var(--line);
 }

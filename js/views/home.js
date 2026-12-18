@@ -52,6 +52,7 @@ function vHome() {
           : `<button class="cell ${al ? 'alt' : 'ok'}" data-act="open" data-id="${got[0].r.id}" data-ids="${got.map(c => c.r.id).join(',')}">${al ? 'Alterado' : 'Realizado'}</button>`;
     });
   });
+  g += '</div>'; // fecha a grade (.gr); sem isso, o resto do painel ficava dentro do cartão da grade
   const rh = repHtml(); // vazio enquanto ninguém apontou no dia
   $('view').innerHTML =
     saudacao() +
