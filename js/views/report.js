@@ -164,8 +164,9 @@ function repHtml() {
     })
     .join('');
 
+  if (!out) return ''; // ninguém apontou no dia: o Relatório do dia nem aparece
   return (
-    (out ? `<div class="rep">${out}</div>` : `<p class="note">Nenhuma máquina apontada em ${fmt(d)}/${d.slice(0, 4)}.</p>`) +
+    `<div class="rep">${out}</div>` +
     `<p class="note">Data do relatório: ${fmt(d)}/${d.slice(0, 4)}. Ritmo = real ÷ planejada. ` +
     `RM mesa (Tarugo) = peças vazadas ÷ capacidade da mesa pela bitola (6 = 140 · 7 a 9 = 84 · 10 = 54). Verde: igual ou acima de 100%. Vermelho: abaixo de 100%. ` +
     `RM (Vergalhão) = (produção bruta − rejeição, setup, escória, bloco, rolinho, barra, picotado e retrabalho) ÷ produção bruta.</p>`
