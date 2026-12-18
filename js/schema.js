@@ -37,6 +37,27 @@ const FO = [0, 1].flatMap(i => [
   ['f' + i + 'q', 'Quantidade', 'number', ''],
   ['f' + i + 'o', 'Observação (obrigatória se não realizada)', 'text', '']
 ]);
+// Listas de escolha dos campos 'sel...': Sim/Não, Conforme/Irregular, OK/NC/NA, Sim/Não/NA e NA/Sim/Não (o primeiro é o valor inicial).
+const SEL = {sel: ['Sim', 'Não'], sel2: ['Conforme', 'Irregular'], sonc: ['OK', 'NC', 'NA'], ssn: ['Sim', 'Não', 'NA'], sna: ['NA', 'Sim', 'Não']};
+// Lingote (formulário FGQ-CBA-AL-FUN-0013), "Equipamentos": chave no banco, nome e lista de escolha, a cada turno.
+const LEQ = [
+  ['eq_s1022', 'Empilhadeira S1022', 'sonc'],
+  ['eq_s1306', 'Empilhadeira S1306', 'sonc'],
+  ['eq_rev', 'Feito revisão robô', 'ssn'],
+  ['eq_acd', 'ACD', 'sonc'],
+  ['eq_skim', 'Robô skimming', 'sonc'],
+  ['eq_r1', 'Robô 1', 'sonc'],
+  ['eq_r2', 'Robô 2', 'sonc'],
+  ['eq_arqm', 'Arqueadeira manual', 'sonc'],
+  ['eq_arqa', 'Arqueadeira automática', 'sonc'],
+  ['eq_qf', 'Quarta fita', 'sonc'],
+  ['eq_carro', 'Carro transportador', 'sonc'],
+  ['eq_b1', 'Balança 1 · área robô', 'sonc'],
+  ['eq_b2', 'Balança 2 · área embalagem', 'sonc'],
+  ['eq_b3', 'Balança 3 · fornos', 'sonc'],
+  ['eq_mart', 'Martelo funcionando', 'ssn'],
+  ['eq_rasp', 'Raspagem de forno', 'ssn']
+];
 // Lista completa de campos, na ordem em que aparecem no formulário.
 const F = [
   ['', 'Cargas', 'h', T],
@@ -48,6 +69,8 @@ const F = [
   ['ligas', 'Produção por liga (t)', 'ligas', LI],
   ['lc', 'Concessões (t)', 'number', LI],
   ['rlL', 'Produção realizada (t)', 'calc', LI],
+  ['hl', 'Horas trabalhadas no turno (h)', 'number', LI],
+  ['tph', 'Toneladas por hora (t/h)', 'calc', LI],
   ['vb', 'Produção realizada (t)', 'number', V],
   ['', 'Cargas', 'h', V],
   ['cargas_v', 'Cargas do turno', 'cargas', V],
@@ -57,17 +80,40 @@ const F = [
   ['', 'Rolos · movimentações e status', 'h', V],
   ...ROLOS.map(([n, k]) => [k, n.startsWith('Rolos') ? n : n + ' (rolos)', 'number', V]),
   ['rol_res', 'Rolos para resfriamento', 'number', V],
+  ['', 'Consumo de sucata (kg)', 'h', LI],
+  ['sc0', 'Forno 1 · consumo de sucata (kg)', 'number', LI],
+  ['sc1', 'Forno 2 · consumo de sucata (kg)', 'number', LI],
+  ['sc_j', 'Justificativa do consumo de sucata', 'text', LI],
+  ['', 'Inspeção de panelão', 'h', LI],
+  ['pan_rec', 'Recusados', 'number', LI],
+  ['pan_mot', 'Motivo', 'text', LI],
+  ['pan_obs', 'Observações', 'text', LI],
   ['', 'Limpeza dos fornos', 'h', ''],
   ...FO,
-  ['', 'Empilhadeira', 'h', ''],
-  ['em', 'Empilhadeira · situação', 'sel2', ''],
-  ['emo', 'Empilhadeira · observação (obrigatória se irregular)', 'text', ''],
+  ['', 'Equipamentos', 'h', LI],
+  ...LEQ.map(([k, n, t]) => [k, n, t, LI]),
+  ['', 'Troca da caixa CFF', 'h', LI],
+  ...[1, 2].flatMap(i => [
+    ['cff' + i + '_de', 'CFF ' + i + ' · de corrida', 'text', LI],
+    ['cff' + i + '_para', 'CFF ' + i + ' · para corrida', 'text', LI],
+    ['cff' + i + '_fica', 'CFF ' + i + ' · CFF fica?', 'sna', LI]
+  ]),
+  ['', 'Empilhadeira', 'h', T + ',' + V],
+  ['em', 'Empilhadeira · situação', 'sel2', T + ',' + V],
+  ['emo', 'Empilhadeira · observação (obrigatória se irregular)', 'text', T + ',' + V],
   ['', 'Ocorrências', 'h', ''],
-  ['ocpv', 'Descreva as ocorrências do turno', 'textarea', '']
+  ['ocpv', 'Descreva as ocorrências do turno', 'textarea', ''],
+  ['', 'Pendências de manutenção', 'h', LI],
+  ['pend_man', 'Descrição da ocorrência (pendências de manutenção)', 'textarea', LI]
 ];
 // FF = só os campos que o usuário preenche (sem títulos e calculados).
 // has(campo, processo) diz se o campo vale para o processo escolhido.
 const FF = F.filter(f => f[2] != 'h' && f[2] != 'calc'),
   has = (f, p) => !f[3] || f[3].split(',').includes(p);
 // Rótulo de um campo para uma máquina: nos campos de forno põe o nome real na frente (ex.: "FB 36.5 · Quantidade").
-const rotulo = (k, l, m) => (/^f[01][sqo]$/.test(k) ? (fornos(m)[+k[1]] || 'Forno') + ' · ' + l : l);
+const rotulo = (k, l, m) =>
+  /^f[01][sqo]$/.test(k)
+    ? (fornos(m)[+k[1]] || 'Forno') + ' · ' + l
+    : /^sc[01]$/.test(k)
+      ? (fornos(m)[+k[2]] || 'Forno ' + (+k[2] + 1)) + ' · consumo de sucata (kg)'
+      : l;

@@ -70,6 +70,19 @@ if (!SB) {
               }
             : {}),
           lc: '',
+          ...(M.p == LI
+            ? {
+                hl: [8, 8, 6][s],
+                sc0: k % 4 ? 0 : 1200,
+                sc1: 0,
+                sc_j: k % 4 ? '' : 'Sucata para acerto de liga',
+                pan_rec: 0,
+                ...Object.fromEntries(LEQ.map(([c, , t]) => [c, c == 'eq_arqa' ? 'NC' : t == 'ssn' ? (c == 'eq_rev' || c == 'eq_mart' || c == 'eq_rasp' ? 'Sim' : 'NA') : t == 'sonc' && (c == 'eq_acd' || c == 'eq_skim' || c == 'eq_qf') ? 'NA' : 'OK'])),
+                cff1_fica: 'NA',
+                cff2_fica: 'NA',
+                pend_man: k % 5 ? '' : 'Arqueadeira automática não sela a fita'
+              }
+            : {}),
           f0s: 'Sim',
           f0q: '',
           f0o: '',

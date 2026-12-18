@@ -88,8 +88,10 @@ function repHtml() {
           )
           .join('');
       }
-      // Todos os processos: empilhadeira.
-      det += row('Empilhadeira', r => (r.em || '') + (r.emo ? ' · ' + r.emo : ''));
+      // Lingote: horas, sucata, panelão, equipamentos, CFF e pendências de manutenção.
+      if (x.p == LI) det += liGrupos(x.m).flatMap(([, ls]) => ls).map(([a, fn]) => row(a, fn)).join('');
+      // Tarugo e Vergalhão: empilhadeira (a do Lingote está nos equipamentos).
+      if (x.p != LI) det += row('Empilhadeira', r => (r.em || '') + (r.emo ? ' · ' + r.emo : ''));
 
       // ---- Ocorrências de cada turno ----
       const oc =

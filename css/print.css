@@ -32,6 +32,10 @@
 #pdf-root .det td{font-size:6.8pt}
 #pdf-root .sh{width:11mm;background:#4472c4!important;color:#fff!important;font-weight:700!important}
 #pdf-root td.oc{text-align:left!important;height:22mm;vertical-align:top;font-size:7pt;white-space:pre-wrap}
+#pdf-root .pm.li svg.pg{height:18mm;margin:0}
+#pdf-root .pm.li td.oc{height:4mm}
+#pdf-root .pm.li .det td{padding-top:0;padding-bottom:0;line-height:.95;font-size:6pt}
+#pdf-root .pm.li .det td.lb{white-space:nowrap}
 #pdf-root .leg2{margin:3mm 0 2mm;font-size:7pt}
 #pdf-root .leg2 span{padding:1pt 3pt;margin-left:2pt}
 #pdf-root .rv{margin-top:1mm}#pdf-root .as td{text-align:left;height:10mm;vertical-align:top;font-size:7pt}

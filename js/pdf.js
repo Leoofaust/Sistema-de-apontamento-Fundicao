@@ -58,7 +58,8 @@ function pdfDetalhe(x, col) {
   fornos(x.m).forEach((forno, i) => {
     det += row('Limpeza ' + forno, r => (r['f' + i + 's'] || '') + (r['f' + i + 'q'] ? ' (' + r['f' + i + 'q'] + ')' : '') + (r['f' + i + 'o'] ? ' · ' + r['f' + i + 'o'] : ''));
   });
-  det += row('Empilhadeira', r => (r.em || '') + (r.emo ? ' · ' + r.emo : ''));
+  if (x.p == LI) det += liGrupos(x.m).flatMap(([, ls]) => ls).map(([a, fn]) => row(a, fn)).join('');
+  else det += row('Empilhadeira', r => (r.em || '') + (r.emo ? ' · ' + r.emo : ''));
   return det;
 }
 
@@ -78,7 +79,7 @@ function pdfMaquina(x, d) {
     .map((r, i) => `<tr><td class="sh">${SH[i]}</td><td class="oc">${r && r.ocpv ? `<b>${esc(r.op)}:</b> ${esc(r.ocpv)}` : ''}</td></tr>`)
     .join('');
   return (
-    `<div class="pm"><div class="pt">${esc(x.m)} · ${esc(x.p)}</div>` +
+    `<div class="pm${x.p == LI ? " li" : ""}"><div class="pt">${esc(x.m)} · ${esc(x.p)}</div>` +
     `<table class="pr"><colgroup><col style="width:31%"><col><col><col><col></colgroup><thead><tr><th class="lb">Turno</th>${SH.map(s => `<th>${s}</th>`).join('')}<th>Resumo diário</th></tr></thead><tbody>` +
     `<tr><td class="lb">${Tr ? 'Carga planejada' : 'Produção planejada (t)'}</td>${P.map((v, i) => `<td>${col[i] ? n1(v, n) : ''}</td>`).join('')}<td class="s">${n1(sp, n)}</td></tr>` +
     `<tr><td class="lb">${Tr ? 'Carga real' : 'Produção real (t)'}</td>${B.map((v, i) => `<td>${col[i] ? n1(v, n) : ''}</td>`).join('')}<td class="s">${n1(sb, n)}</td></tr>` +
@@ -122,7 +123,12 @@ function pdfRodape() {
 // HTML das páginas do PDF para um dia e uma lista de máquinas.
 function pdfHtml(d, ms) {
   const pgs = [];
-  for (let i = 0; i < ms.length; i += 2) pgs.push(ms.slice(i, i + 2));
+  // Duas máquinas por página; o Lingote (controle do turno mais longo) fica sozinho na página.
+  ms.forEach(x => {
+    const u = pgs[pgs.length - 1];
+    if (u && u.length < 2 && x.p != LI && u[0].p != LI) u.push(x);
+    else pgs.push([x]);
+  });
   // Vergalhão (processo ou Properzi 3): usa o modelo próprio do formulário do Vergalhão (pdf-ver.js).
   if (ms.every(x => x.p == V)) return ms.map(x => pdfVergalhao(d, x.m)).join('');
   return pgs

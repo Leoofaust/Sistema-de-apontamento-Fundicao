@@ -136,3 +136,23 @@ const bruta = r => (r.proc == T ? cb(r) : r.proc == V ? +r.vb || 0 : pb(r));
 
 // Ritmo em %: realizado ÷ planejado × 100. Sem planejado, devolve null (não dá para calcular).
 const rit = r => (plan(r) > 0 ? (bruta(r) / plan(r)) * 100 : null);
+
+// Lingote: toneladas por hora (produção realizada ÷ horas trabalhadas) e sucata total do turno.
+const tphDe = r => (+r.hl > 0 ? pb(r) / +r.hl : null);
+const sucTot = r => (r.sc0 === '' && r.sc1 === '' ? null : (+r.sc0 || 0) + (+r.sc1 || 0));
+// Lingote: linhas de leitura do controle do turno, em grupos [título, [[rótulo, valor(r)]]], para o detalhe, o relatório e o PDF.
+const liGrupos = m => [
+  ['Horas e produtividade', [['Horas trabalhadas (h)', r => r.hl], ['Toneladas por hora (t/h)', r => n1(tphDe(r), 1)]]],
+  [
+    'Consumo de sucata (kg)',
+    [
+      ...fornos(m).map((f, i) => ['Sucata ' + f, r => r['sc' + i]]),
+      ['Sucata total (kg)', r => n1(sucTot(r), 0)],
+      ['Justificativa', r => r.sc_j]
+    ]
+  ],
+  ['Inspeção de panelão', [['Recusados', r => r.pan_rec], ['Motivo', r => r.pan_mot], ['Observações', r => r.pan_obs]]],
+  ['Equipamentos', LEQ.map(([k, n]) => [n, r => r[k]])],
+  ['Troca da caixa CFF', [1, 2].flatMap(i => [['CFF ' + i + ' · de corrida', r => r['cff' + i + '_de']], ['CFF ' + i + ' · para corrida', r => r['cff' + i + '_para']], ['CFF ' + i + ' · CFF fica?', r => r['cff' + i + '_fica']]])],
+  ['Pendências de manutenção', [['Descrição da ocorrência', r => r.pend_man]]]
+];

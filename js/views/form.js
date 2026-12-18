@@ -47,11 +47,11 @@ function vForm() {
       ? `<input type="hidden" id="f_${k}" value="${esc(v[k])}">`
       : t == 'ligas' || t == 'cargas' || t == 'pernas'
       ? `<div class="fg wide lgw" data-p="${p}"><div class="fl">${l}</div><div id="lw_${k}" class="lw"></div><button type="button" class="sec lgadd" data-act="lgadd" data-k="${k}">${t == 'pernas' ? '+ Adicionar linha de pernas' : t == 'cargas' ? '+ Adicionar outra carga' : '+ Adicionar outra liga'}</button><input type="hidden" id="f_${k}"></div>`
-      : `<div class="fg ${t == 'textarea' ? 'wide' : ''}" data-p="${p}"><label class="fl">${lab(l)}` +
+      : `<div class="fg ${t == 'textarea' ? 'wide' : ''}" data-p="${p}"><label class="fl">${/^sc[01]$/.test(k) ? `<span data-lb="${k}">${lab(l)}</span>` : lab(l)}` +
     (t == 'calc'
       ? `<input id="f_${k}" disabled placeholder="Calculado automaticamente">`
-      : t == 'sel' || t == 'sel2'
-        ? `<select id="f_${k}">${(t == 'sel' ? ['Sim', 'Não'] : ['Conforme', 'Irregular']).map(o => `<option ${o == (v[k] || '') ? 'selected' : ''}>${o}</option>`).join('')}</select>`
+      : SEL[t]
+        ? `<select id="f_${k}">${SEL[t].map(o => `<option ${o == (v[k] || '') ? 'selected' : ''}>${o}</option>`).join('')}</select>`
         : t == 'textarea'
           ? `<textarea id="f_${k}" rows="4">${esc(v[k])}</textarea>`
           : `<input id="f_${k}" type="${t}" ${t == 'number' ? 'step="any" min="0"' : ''} value="${esc(v[k])}">`) +
@@ -308,6 +308,14 @@ function live() {
   // Campos calculados: Realizado (Tarugo = nº de cargas; Lingote = soma das ligas).
   if ($('f_rlT')) $('f_rlT').value = String(cb(t));
   if ($('f_rlL')) $('f_rlL').value = n1(pb(t), 1);
+  if ($('f_tph')) $('f_tph').value = tphDe(t) == null ? '' : n1(tphDe(t), 1);
+  // Consumo de sucata: um campo para cada forno da máquina, com o nome do forno (FB ...) no rótulo.
+  document.querySelectorAll('#view [data-lb]').forEach(e => {
+    const i = +e.dataset.lb[2],
+      g = e.closest('.fg');
+    e.textContent = rotulo(e.dataset.lb, '', m);
+    if (i >= nf) g.hidden = true;
+  });
   const x = p ? rit(t) : null,
     n = p == T ? 0 : 1,
     u = p == T ? 'cargas' : 't';

@@ -132,9 +132,12 @@ function detCard(r, multi) {
         )
       )
       .join('')}</div>`;
-  // Seções comuns a todos os processos.
-  L += `<h3>Empilhadeira</h3><div class="grid2">${p('Empilhadeira', (r.em || '') + (r.emo ? ' · ' + r.emo : ''), 1)}</div>`;
-  L += `<h3>Ocorrências</h3>${p('Ocorrências do turno', r.ocpv, 1)}<h3>Histórico de alterações</h3><ul class="hist">${
+  // Lingote: horas, sucata, panelão, equipamentos e CFF (a pendência de manutenção vem depois das ocorrências).
+  const liG = r.proc == LI ? liGrupos(r.mach) : [];
+  liG.slice(0, -1).forEach(([t, ls]) => (L += `<h3>${t}</h3><div class="grid2">${ls.map(([a, fn]) => p(a, fn(r))).join('')}</div>`));
+  // Seções comuns a todos os processos (a empilhadeira do Lingote está na lista de equipamentos).
+  if (r.proc != LI) L += `<h3>Empilhadeira</h3><div class="grid2">${p('Empilhadeira', (r.em || '') + (r.emo ? ' · ' + r.emo : ''), 1)}</div>`;
+  L += `<h3>Ocorrências</h3>${p('Ocorrências do turno', r.ocpv, 1)}${liG.slice(-1).map(([t, ls]) => `<h3>${t}</h3>${p(ls[0][0], ls[0][1](r), 1)}`).join('')}<h3>Histórico de alterações</h3><ul class="hist">${
     r.hist.length
       ? r.hist
           .slice()
