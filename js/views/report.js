@@ -27,7 +27,9 @@ function repHtml() {
         : '';
 
   // Um cartão por máquina.
+  // Só aparecem as máquinas que já têm algum apontamento no dia (e no turno filtrado, se houver).
   const out = scope()
+    .filter(x => recs.some(r => r.date == d && r.mach == x.m && (!flt.s || r.shift == flt.s)))
     .map(x => {
       // ---- Dados da máquina no dia ----
       const col = SX.map(s => recs.find(r => r.date == d && r.shift == s && r.mach == x.m)); // registro de cada turno
@@ -163,7 +165,7 @@ function repHtml() {
     .join('');
 
   return (
-    `<div class="rep">${out}</div>` +
+    (out ? `<div class="rep">${out}</div>` : `<p class="note">Nenhuma máquina apontada em ${fmt(d)}/${d.slice(0, 4)}.</p>`) +
     `<p class="note">Data do relatório: ${fmt(d)}/${d.slice(0, 4)}. Ritmo = real ÷ planejada. ` +
     `RM mesa (Tarugo) = peças vazadas ÷ capacidade da mesa pela bitola (6 = 140 · 7 a 9 = 84 · 10 = 54). Verde: igual ou acima de 100%. Vermelho: abaixo de 100%. ` +
     `RM (Vergalhão) = (produção bruta − rejeição, setup, escória, bloco, rolinho, barra, picotado e retrabalho) ÷ produção bruta.</p>`
