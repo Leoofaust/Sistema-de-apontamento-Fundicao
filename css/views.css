@@ -782,3 +782,8 @@ label.tipw::after {
   padding-top: 30px;
   border-top: 1px solid var(--line);
 }
+/* Linha divisória e respiro antes de uma nova seção do Painel (estoque de tarugos). */
+.sec-sep {
+  margin: 40px 0 30px;
+  border-top: 1px solid var(--line);
+}

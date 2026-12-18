@@ -10,7 +10,7 @@ function stkHtml() {
   const d = repDay(),
     S = stock[d] || [],
     has = S.some(x => x.id);
-  return `<div class="card" style="margin-top:16px"><div class="ch">Estoque de tarugos</div>${has ? `<div class="tw"><table ><thead><tr><th>Box</th><th>Identidade</th><th>Liga</th><th>Data vazamento</th><th>Peças vazadas</th></tr></thead><tbody>${S.map((x, i) => (x.id ? `<tr><td>${i + 1}</td><td>${esc(x.id)}</td><td>${esc(x.liga)}</td><td>${x.vaz ? fmt(x.vaz) + '/' + x.vaz.slice(0, 4) : ''}</td><td>${esc(x.pv)}</td></tr>` : '')).join('')}</tbody></table></div>` : '<p class="note">Nenhum estoque lançado para este dia.</p>'}${canNew() ? '<div class="acts"><button class="sec" data-act="est">Atualizar estoque</button></div>' : ''}</div>`;
+  return `<div class="sec-sep"></div><div class="card"><div class="ch">Estoque de tarugos</div>${has ? `<div class="tw"><table ><thead><tr><th>Box</th><th>Identidade</th><th>Liga</th><th>Data vazamento</th><th>Peças vazadas</th></tr></thead><tbody>${S.map((x, i) => (x.id ? `<tr><td>${i + 1}</td><td>${esc(x.id)}</td><td>${esc(x.liga)}</td><td>${x.vaz ? fmt(x.vaz) + '/' + x.vaz.slice(0, 4) : ''}</td><td>${esc(x.pv)}</td></tr>` : '')).join('')}</tbody></table></div>` : '<p class="note">Nenhum estoque lançado para este dia.</p>'}${canNew() ? '<div class="acts"><button class="sec" data-act="est">Atualizar estoque</button></div>' : ''}</div>`;
 }
 // Tela de edição do estoque: 8 boxes com identidade, liga, data de vazamento e peças vazadas.
 function vEst() {
