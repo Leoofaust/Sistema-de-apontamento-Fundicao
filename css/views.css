@@ -734,63 +734,9 @@ label.tipw::after {
 .rc .tw {
   overflow-x: auto;
 }
-/* Janela com o cartão completo. */
-.rc-ov {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  display: grid;
-  place-items: center;
-  padding: 16px;
-  background: rgba(10, 18, 64, 0.55);
-  backdrop-filter: blur(3px);
-  animation: rcfade 0.18s ease both;
-}
-.rc-box {
-  position: relative;
-  width: min(100%, 760px);
-  max-height: calc(100dvh - 32px);
-  overflow: auto;
-  overscroll-behavior: contain;
-  margin: 0;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-  animation: rcpop 0.22s cubic-bezier(0.3, 0.9, 0.3, 1) both;
-}
-.rc-box .ch {
-  position: sticky;
-  top: -1px;
-  z-index: 2;
-  margin-top: -4px;
-  padding-top: 4px;
-  background: var(--card);
-}
-.rc-box .ch .rcb {
-  top: 0;
-}
-.rc-box table {
-  min-width: 0;
-}
-body.rc-aberto {
-  overflow: hidden;
-}
-@keyframes rcfade {
-  from {
-    opacity: 0;
-  }
-}
-@keyframes rcpop {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.97);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .rc-in {
     transition: none;
-  }
-  .rc-ov,
-  .rc-box {
-    animation: none;
   }
 }
 /* Ajuste fino: células compactas e frente em coluna (a dica fica sempre visível). */
@@ -805,20 +751,8 @@ body.rc-aberto {
 }
 .rc .tw th,
 .rc .tw td,
-.rc-box th,
-.rc-box td {
-  padding: 7px 6px;
-}
 .rc .tw th:first-child,
 .rc .tw td:first-child,
-.rc-box th:first-child,
-.rc-box td:first-child {
-  padding-left: 4px;
-  min-width: 84px;
-}
-.rc-box table {
-  font-size: 13px;
-}
 .rc-f .rch {
   flex: none;
 }
@@ -827,22 +761,6 @@ body.rc-aberto {
 }
 .rep .rc {
   --rch: 330px;
-}
-@media (max-width: 480px) {
-  .rc-box {
-    padding: 14px 12px;
-  }
-  .rc-box table {
-    font-size: 12px;
-  }
-  .rc-box th,
-  .rc-box td {
-    padding: 6px 3px;
-  }
-  .rc-box th:first-child,
-  .rc-box td:first-child {
-    min-width: 68px;
-  }
 }
 /* Cartões um pouco maiores. */
 .rep {
