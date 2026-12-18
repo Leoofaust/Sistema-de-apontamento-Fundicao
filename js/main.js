@@ -91,7 +91,8 @@ $('bar').addEventListener('input', e => {
   flt[k] = e.target.value;
   if (k == 'd') flt.r = '';
   if (k == 'p') {
-    flt.m = '';
+    // Processo com uma única máquina (Vergalhão → Properzi 3): ela já vem selecionada.
+    flt.m = e.target.value && MACH[e.target.value].length == 1 ? MACH[e.target.value][0] : '';
     draw();
   } else view();
 });
@@ -123,6 +124,7 @@ $('view').addEventListener('input', e => {
       '<option value="" disabled selected>Selecione a máquina</option>' +
       MACH[e.target.value].map(x => `<option>${x}</option>`).join('');
     m.disabled = false;
+    if (MACH[e.target.value].length == 1) m.value = MACH[e.target.value][0]; // única máquina do processo: já vem selecionada
   }
   live();
 });
