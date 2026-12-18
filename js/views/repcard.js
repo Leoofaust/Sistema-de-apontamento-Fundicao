@@ -1,6 +1,6 @@
 /* ==========================================================================
    views/repcard.js — Cartões do Relatório do dia (um por máquina)
-   Toque: abre o cartão completo numa janela. Segurar o clique (0,5 s): o cartão
+   Toque: abre o apontamento. Segurar o clique (0,5 s): o cartão
    gira e mostra o verso, com a continuação das informações. Segurar de novo
    (ou tocar no botão ↻) desvira. O HTML de cada cartão vem de repHtml() (report.js).
    ========================================================================== */
@@ -13,30 +13,6 @@ function rcVirar(c) {
   c.querySelector('.rc-f').setAttribute('aria-hidden', v);
   c.querySelector('.rc-b').setAttribute('aria-hidden', !v);
 }
-// Abre o cartão completo (mesmas informações da frente e do verso) numa janela.
-function rcExpandir(m) {
-  if (!repFull[m]) return;
-  rcFechar();
-  const o = document.createElement('div');
-  o.className = 'rc-ov';
-  o.innerHTML = `<div class="card rc-box" role="dialog" aria-modal="true" aria-label="${esc(m)}">${repFull[m]}</div>`;
-  // Tocar fora do cartão fecha; tocar num turno ou num "ver turno" fecha e segue para o apontamento.
-  o.addEventListener('click', e => {
-    if (e.target == o || e.target.closest('[data-act]')) rcFechar();
-  });
-  document.body.appendChild(o);
-  document.body.classList.add('rc-aberto');
-  if (typeof decorar == 'function') decorar(o);
-  o.querySelector('.rcb').focus();
-}
-function rcFechar() {
-  document.querySelectorAll('.rc-ov').forEach(o => o.remove());
-  document.body.classList.remove('rc-aberto');
-}
-document.addEventListener('keydown', e => {
-  if (e.key == 'Escape' && document.querySelector('.rc-ov')) rcFechar();
-});
-
 // ---- Segurar o clique para virar ----
 let rcTimer = null,
   rcX = 0,

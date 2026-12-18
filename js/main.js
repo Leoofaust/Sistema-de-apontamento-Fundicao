@@ -18,9 +18,7 @@ document.addEventListener('click', e => {
   } else if (t.act == 'nav') {
     if (t.p == 'form' && !canNew()) return toast('Seu perfil é somente de consulta.');
     go(t.p);
-  } else if (t.act == 'rcexp') rcExpandir(t.m);
-  else if (t.act == 'rcflip') rcVirar(a.closest('.rc'));
-  else if (t.act == 'rcclose') rcFechar();
+  } else if (t.act == 'rcflip') rcVirar(a.closest('.rc'));
   else if (t.act == 'open') go('det', {sel: +t.id, grp: t.ids ? t.ids.split(',').map(Number) : null});
   else if (t.act == 'new') {
     if (!canNew()) return toast('Seu perfil é somente de consulta.');
