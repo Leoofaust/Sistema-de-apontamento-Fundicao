@@ -89,7 +89,7 @@ function vForm() {
       .join(
         ''
       )}</select></label><label class="fl">Máquina <span class="req">*</span><select id="f_mach" ${r || !p0 ? 'disabled' : ''}><option value="" disabled ${m0 ? '' : 'selected'}>Selecione a máquina</option>${(MACH[p0] || []).map(x => `<option ${x == m0 ? 'selected' : ''}>${x}</option>`).join('')}</select></label><p id="hint" class="note wide">Selecione o processo e a máquina para ver os campos do apontamento.</p></div></div>${fields}</div>
- <aside class="card sum"><div class="ch">Resumo do apontamento</div><dl id="sm" data-op="${esc(nm)}"></dl><h3>Ritmo previsto</h3><div id="lv"></div><h3>Pendências</h3><ul class="ck" id="ck"></ul><div class="acts"><button class="sec" data-act="back">Voltar</button><button class="pri pbar" id="savebtn" data-act="save" style="--p:0%"><span class="pf"></span><span class="pt">${r ? 'Salvar alterações' : 'Apontar relatório'}</span><b class="pp" id="savepct">0%</b></button></div></aside></div>`;
+ <aside class="card sum"><div class="ch">Resumo do apontamento</div><dl id="sm" data-op="${esc(nm)}"></dl><h3>Ritmo previsto</h3><div id="lv"></div><h3>Pendências</h3><ul class="ck" id="ck"></ul><div class="acts"><button class="sec" data-act="back">Voltar</button><button class="pri pbar" id="savebtn" data-act="save" style="--p:0%"><span class="pf"></span><span class="pt">${r ? 'Salvar alterações' : 'Apontar relatório'}</span><b class="pp" id="savepct"></b></button></div></aside></div>`;
   live();
 }
 // ---- Listas do formulário: ligas do Lingote e cargas do Vergalhão ----
@@ -365,17 +365,47 @@ function live() {
   ]
     .map(([a, ok]) => `<li class="${ok ? 'ok' : ''}">${ok ? '✓' : '○'} ${a}</li>`)
     .join('');
-  // Botão vira barra de progresso: campos visíveis preenchidos ÷ campos visíveis (só informativo, não bloqueia o envio).
-  const cs = Array.from(document.querySelectorAll('#view .fg:not([hidden]) :is(input,select,textarea)')).filter(
-    e => e.type != 'hidden' && !e.readOnly && !e.disabled && e.offsetParent !== null
-  );
-  const pc = !p || !cs.length ? 0 : Math.round((cs.filter(e => String(e.value).trim() !== '').length / cs.length) * 100);
-  const sb = $('savebtn');
-  if (sb) {
-    sb.style.setProperty('--p', pc + '%');
-    $('savepct').textContent = pc + '%';
-    sb.classList.toggle('full', pc >= 100);
-  }
+}
+// Botão de envio vira barra de progresso: avança sozinho até ~92% enquanto grava e completa em 100% quando dá certo.
+const esperar = ms => new Promise(r => setTimeout(r, ms));
+let envT = 0, envP = 0;
+function envSet(p) {
+  const b = $('savebtn');
+  if (!b) return;
+  envP = p;
+  b.style.setProperty('--p', p + '%');
+  $('savepct').textContent = Math.round(p) + '%';
+}
+function envIniciar() {
+  const b = $('savebtn');
+  if (!b) return;
+  clearInterval(envT);
+  b.classList.add('sending');
+  b.disabled = true;
+  b.querySelector('.pt').dataset.t = b.querySelector('.pt').textContent;
+  b.querySelector('.pt').textContent = 'Enviando…';
+  envSet(6);
+  envT = setInterval(() => envSet(envP + (92 - envP) * 0.1), 120);
+}
+async function envConcluir() {
+  const b = $('savebtn');
+  if (!b) return;
+  clearInterval(envT);
+  envSet(100);
+  b.classList.add('done');
+  b.querySelector('.pt').textContent = 'Enviado ✓';
+  await esperar(550);
+}
+function envParar() {
+  clearInterval(envT);
+  const b = $('savebtn');
+  if (!b) return;
+  const t = b.querySelector('.pt');
+  if (t.dataset.t) t.textContent = t.dataset.t;
+  b.classList.remove('sending', 'done');
+  b.disabled = false;
+  envSet(0);
+  $('savepct').textContent = '';
 }
 // Valida e grava. Novo: cria o registro. Edição: guarda só o que mudou no histórico de alterações.
 async function save() {
@@ -422,7 +452,10 @@ async function save() {
       hist: []
     };
     FF.forEach(([k]) => (n[k] = LISTAS.includes(k) ? (has([k, '', '', LISTAS_P[k]], proc) ? listaArr({[k]: val(k)}, k) : []) : val(k)));
+    envIniciar();
+    await esperar(700);
     recs.push(n);
+    await envConcluir();
     go('det', {sel: n.id});
     return sucesso(n);
   }
@@ -446,19 +479,22 @@ async function save() {
     }
   });
   if (!ch.length) return toast('Nenhuma alteração para salvar.');
+  envIniciar();
+  await esperar(700);
   r.hist.push({by, at: Date.now(), ch});
+  await envConcluir();
   toast('Alterações salvas.');
   go('det', {sel: r.id});
 }
 // Grava no Supabase. Novo: insere. Edição: envia só os campos alterados (o banco gera o histórico).
 async function saveDb(r, date, shift, mach, proc, val) {
-  const btn = document.querySelector('[data-act="save"]');
-  if (btn) btn.disabled = true;
+  envIniciar();
   try {
     if (!r) {
       if (recs.some(x => x.date == date && x.shift == shift && x.mach == mach))
         return toast('Já existe apontamento desta máquina neste turno.');
       const n = await dbInsert(date, shift, mach, proc, val);
+      await envConcluir();
       go('det', {sel: n.id});
       return sucesso(n);
     }
@@ -471,11 +507,12 @@ async function saveDb(r, date, shift, mach, proc, val) {
     });
     if (!Object.keys(patch).length) return toast('Nenhuma alteração para salvar.');
     await dbUpdate(r, patch);
+    await envConcluir();
     toast('Alterações salvas.');
     go('det', {sel: r.id});
   } catch (e) {
     toast(dbErro(e));
   } finally {
-    if (btn) btn.disabled = false;
+    envParar();
   }
 }
