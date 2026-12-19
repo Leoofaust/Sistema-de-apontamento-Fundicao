@@ -89,7 +89,7 @@ function vForm() {
       .join(
         ''
       )}</select></label><label class="fl">Máquina <span class="req">*</span><select id="f_mach" ${r || !p0 ? 'disabled' : ''}><option value="" disabled ${m0 ? '' : 'selected'}>Selecione a máquina</option>${(MACH[p0] || []).map(x => `<option ${x == m0 ? 'selected' : ''}>${x}</option>`).join('')}</select></label><p id="hint" class="note wide">Selecione o processo e a máquina para ver os campos do apontamento.</p></div></div>${fields}</div>
- <aside class="card sum"><div class="ch">Resumo do apontamento</div><dl id="sm" data-op="${esc(nm)}"></dl><h3>Ritmo previsto</h3><div id="lv"></div><h3>Pendências</h3><ul class="ck" id="ck"></ul><div class="acts"><button class="sec" data-act="back">Voltar</button><button class="pri" data-act="save">${r ? 'Salvar alterações' : 'Apontar relatório'}</button></div></aside></div>`;
+ <aside class="card sum"><div class="ch">Resumo do apontamento</div><dl id="sm" data-op="${esc(nm)}"></dl><h3>Ritmo previsto</h3><div id="lv"></div><h3>Pendências</h3><ul class="ck" id="ck"></ul><div class="acts"><button class="sec" data-act="back">Voltar</button><button class="pri pbar" id="savebtn" data-act="save" style="--p:0%"><span class="pf"></span><span class="pt">${r ? 'Salvar alterações' : 'Apontar relatório'}</span><b class="pp" id="savepct">0%</b></button></div></aside></div>`;
   live();
 }
 // ---- Listas do formulário: ligas do Lingote e cargas do Vergalhão ----
@@ -365,6 +365,17 @@ function live() {
   ]
     .map(([a, ok]) => `<li class="${ok ? 'ok' : ''}">${ok ? '✓' : '○'} ${a}</li>`)
     .join('');
+  // Botão vira barra de progresso: campos visíveis preenchidos ÷ campos visíveis (só informativo, não bloqueia o envio).
+  const cs = Array.from(document.querySelectorAll('#view .fg:not([hidden]) :is(input,select,textarea)')).filter(
+    e => e.type != 'hidden' && !e.readOnly && !e.disabled && e.offsetParent !== null
+  );
+  const pc = !p || !cs.length ? 0 : Math.round((cs.filter(e => String(e.value).trim() !== '').length / cs.length) * 100);
+  const sb = $('savebtn');
+  if (sb) {
+    sb.style.setProperty('--p', pc + '%');
+    $('savepct').textContent = pc + '%';
+    sb.classList.toggle('full', pc >= 100);
+  }
 }
 // Valida e grava. Novo: cria o registro. Edição: guarda só o que mudou no histórico de alterações.
 async function save() {

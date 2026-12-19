@@ -787,3 +787,10 @@ label.tipw::after {
   margin: 40px 0 30px;
   border-top: 1px solid var(--line);
 }
+
+/* Botão "Apontar relatório" com barra de progresso do preenchimento */
+.pbar{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;isolation:isolate;background:color-mix(in srgb,var(--accent) 62%,var(--bg))}
+.pbar .pf{position:absolute;inset:0 auto 0 0;width:var(--p,0%);background:var(--accent);z-index:-1;transition:width .35s ease}
+.pbar .pp{font-weight:600;font-size:11px;font-variant-numeric:tabular-nums;opacity:.85}
+.pbar.full .pp{opacity:1}
+@media (prefers-reduced-motion:reduce){.pbar .pf{transition:none}}
