@@ -135,3 +135,27 @@ document.addEventListener('keydown', e => {
 });
 // Início: mostra a tela de login.
 authView('login');
+// Menu de baixo (celular): encolhe ao rolar para baixo e volta ao normal ao rolar para cima ou no topo.
+(() => {
+  let y0 = window.scrollY,
+    tick = false;
+  const rail = document.querySelector('.rail');
+  if (!rail) return;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (tick) return;
+      tick = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY,
+          d = y - y0;
+        if (y < 30) rail.classList.remove('mini');
+        else if (d > 8) rail.classList.add('mini');
+        else if (d < -8) rail.classList.remove('mini');
+        if (Math.abs(d) > 8) y0 = y;
+        tick = false;
+      });
+    },
+    {passive: true}
+  );
+})();
