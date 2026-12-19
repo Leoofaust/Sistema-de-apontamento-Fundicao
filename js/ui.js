@@ -6,10 +6,27 @@
 // Mostra uma mensagem rápida na parte de baixo da tela por ~2,6 segundos.
 function toast(m) {
   const t = $('toast');
+  t.className = 'toast';
   t.textContent = m;
   t.hidden = false;
   clearTimeout(toast.t);
   toast.t = setTimeout(() => (t.hidden = true), 2600);
+}
+
+// Aviso de sucesso discreto (edição salva): pílula verde que sobe, com check desenhado e brilho passando.
+function toastOk(m) {
+  const t = $('toast');
+  clearTimeout(toast.t);
+  t.className = 'toast okt';
+  t.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle class="o-c" cx="12" cy="12" r="10"/><path class="o-t" d="M7 12.5l3.2 3.2L17 9"/></svg><span>${esc(m)}</span>`;
+  t.hidden = false;
+  try {
+    navigator.vibrate && navigator.vibrate(20);
+  } catch (e) {}
+  toast.t = setTimeout(() => {
+    t.hidden = true;
+    t.className = 'toast';
+  }, 2600);
 }
 
 // Retorno visual ao enviar um novo apontamento: check animado, resumo e confete leve.
