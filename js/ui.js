@@ -14,10 +14,11 @@ function toast(m) {
 
 // Retorno visual ao enviar um novo apontamento: check animado, resumo e confete leve.
 // Fecha sozinho em ~3 s ou ao tocar. Com "reduzir movimento" no sistema, aparece sem animação.
-function sucesso(r) {
+// ed = número de campos alterados (edição): muda os textos e usa confete só verde.
+function sucesso(r, ed) {
   const old = document.getElementById('ok-ov');
   if (old) old.remove();
-  const cores = ['#1b2b9e', '#3d7bff', '#22b8d8', '#f5a524', '#22c55e'],
+  const cores = ed ? ['#137a4d', '#22c55e', '#6fd0a0', '#86efac', '#16a34a'] : ['#1b2b9e', '#3d7bff', '#22b8d8', '#f5a524', '#22c55e'],
     conf = Array.from({length: 22}, (_, i) => {
       const a = (i / 22) * 6.283 + (i % 3) * 0.2,
         d = 120 + ((i * 37) % 90);
@@ -29,9 +30,10 @@ function sucesso(r) {
   ov.setAttribute('role', 'status');
   ov.innerHTML = `<div class="ok-card"><div class="ok-conf">${conf}</div>
     <svg class="ok-svg" width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><path class="ok-ring" d="M48 6a42 42 0 1 1 0 84a42 42 0 1 1 0-84"/><path class="ok-tick" d="M29 49l13 13 26-28"/></svg>
-    <div class="ok-t">Apontamento enviado!</div>
+    <div class="ok-t">${ed ? 'Alterações salvas!' : 'Apontamento enviado!'}</div>
     <div class="ok-s">${esc(r.mach)} · Turno ${esc(r.shift)} · ${fmt(r.date)}/${r.date.slice(0, 4)}</div>
-    <div class="ok-h">Obrigado, ${esc(String(r.op || '').split(' ')[0])}. Seu registro já está no painel.</div></div>`;
+    <div class="ok-h">${ed ? `${ed} ${ed == 1 ? 'campo atualizado' : 'campos atualizados'}. Tudo registrado no histórico.` : `Obrigado, ${esc(String(r.op || '').split(' ')[0])}. Seu registro já está no painel.`}</div></div>`;
+  if (ed) ov.classList.add('ed');
   const fecha = () => {
     ov.classList.add('out');
     setTimeout(() => ov.remove(), 250);

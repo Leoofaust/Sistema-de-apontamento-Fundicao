@@ -483,8 +483,8 @@ async function save() {
   await esperar(700);
   r.hist.push({by, at: Date.now(), ch});
   await envConcluir();
-  toast('Alterações salvas.');
   go('det', {sel: r.id});
+  return sucesso(r, ch.length);
 }
 // Grava no Supabase. Novo: insere. Edição: envia só os campos alterados (o banco gera o histórico).
 async function saveDb(r, date, shift, mach, proc, val) {
@@ -508,8 +508,8 @@ async function saveDb(r, date, shift, mach, proc, val) {
     if (!Object.keys(patch).length) return toast('Nenhuma alteração para salvar.');
     await dbUpdate(r, patch);
     await envConcluir();
-    toast('Alterações salvas.');
     go('det', {sel: r.id});
+    return sucesso(r, Object.keys(patch).length);
   } catch (e) {
     toast(dbErro(e));
   } finally {
